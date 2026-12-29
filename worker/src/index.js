@@ -1,10 +1,10 @@
 /**
- * SOC Morning Brief — Cloudflare Worker (KV + Resend)
+ * SOC Morning Brief — Cloudflare Worker (KV + Brevo — NO custom domain required!)
  * Endpoints:
  *   GET  /health                          -> service health check
  *   POST /subscribe  { email, lang }      -> stores new subscriber in KV & sends instant Welcome Email
  *   GET  /unsubscribe?email=...&token=... -> one-click unsubscribe (constant-time token check)
- *   POST /broadcast  { subject, html }    -> Bearer ADMIN_TOKEN; sends twice-daily digest via Resend Batch API
+ *   POST /broadcast  { subject, html }    -> Bearer ADMIN_TOKEN; sends twice-daily digest via Brevo API v3
  * Author: Medhat Fathy (medhattfathy)
  */
 
@@ -106,34 +106,28 @@ function welcomeEmailHtml(siteUrl, unsubUrl, lang) {
 </body></html>`;
 }
 
-async function sendResendEmail(env, payload) {
-  const res = await fetch("https://api.resend.com/emails", {
+async function sendBrevoEmail(env, { to, subject, html, unsubUrl }) {
+  const res = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${env.RESEND_API_KEY}`,
-      "Content-Type": "application/json",
+      accept: "application/json",
+      "content-type": "application/json",
+      "api-key": env.BREVO_API_KEY,
     },
-    body: JSON.stringify(payload),
+    body: JSON.stringify({
+      sender: {
+        name: env.FROM_NAME || "SOC Morning Brief",
+        email: env.FROM_EMAIL,
+      },
+      to: [{ email: to }],
+      subject,
+      htmlContent: html,
+      headers: unsubUrl ? { "List-Unsubscribe": `<${unsubUrl}>` } : undefined,
+    }),
   });
   if (!res.ok) {
     const errText = await res.text();
-    throw new Error(`RESEND_${res.status}: ${errText.slice(0, 200)}`);
-  }
-  return res.json();
-}
-
-async function sendResendBatch(env, items) {
-  const res = await fetch("https://api.resend.com/emails/batch", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${env.RESEND_API_KEY}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(items),
-  });
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`RESEND_BATCH_${res.status}: ${errText.slice(0, 200)}`);
+    throw new Error(`BREVO_${res.status}: ${errText.slice(0, 200)}`);
   }
   return res.json();
 }
@@ -177,12 +171,11 @@ export default {
         const siteUrl = env.SITE_URL || "https://medhattfathy.github.io/soc-morning-brief/";
 
         await env.SUBSCRIBERS.put(key, JSON.stringify(rec));
-        await sendResendEmail(env, {
-          from: env.FROM_EMAIL,
-          to: [email],
+        await sendBrevoEmail(env, {
+          to: email,
           subject: lang === "arz" ? "أهلاً بيك في نشرة الـ SOC اليومية" : "Welcome to SOC Morning Brief",
           html: welcomeEmailHtml(siteUrl, unsubUrl, lang),
-          headers: { "List-Unsubscribe": `<${unsubUrl}>` },
+          unsubUrl,
         });
         console.log(JSON.stringify({ event: "subscribe_ok", lang }));
         return jsonResp({ ok: true, welcomeSent: true }, 200, request, env);
@@ -248,23 +241,23 @@ export default {
         } while (cursor);
 
         let sent = 0, failed = 0;
-        for (let i = 0; i < subs.length; i += 100) {
-          const chunk = subs.slice(i, i + 100).map((s) => {
+        for (let i = 0; i < subs.length; i += 5) {
+          const group = subs.slice(i, i + 5);
+          const results = await Promise.allSettled(group.map((s) => {
             const unsubUrl = `${url.origin}/unsubscribe?email=${encodeURIComponent(s.email)}&token=${encodeURIComponent(s.token)}`;
-            return {
-              from: env.FROM_EMAIL,
-              to: [s.email],
+            return sendBrevoEmail(env, {
+              to: s.email,
               subject,
               html: appendUnsubFooter(baseHtml, unsubUrl),
-              headers: { "List-Unsubscribe": `<${unsubUrl}>` },
-            };
-          });
-          try {
-            await sendResendBatch(env, chunk);
-            sent += chunk.length;
-          } catch (err) {
-            failed += chunk.length;
-            console.error(JSON.stringify({ event: "broadcast_chunk_error", error: String(err?.message || err) }));
+              unsubUrl,
+            });
+          }));
+          for (const r of results) {
+            if (r.status === "fulfilled") sent++;
+            else {
+              failed++;
+              console.error(JSON.stringify({ event: "broadcast_item_error", error: String(r.reason?.message || r.reason) }));
+            }
           }
         }
         console.log(JSON.stringify({ event: "broadcast_done", total: subs.length, sent, failed }));

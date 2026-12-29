@@ -1,47 +1,43 @@
-# دليل تفعيل الإيميل + Welcome Email — SOC Morning Brief
+# دليل تفعيل الإيميل + Welcome Email (بدون دومين خاص!) — **Cloudflare Worker + KV + Brevo**
 
-## الطريقة 1 (الموصى بها — للجميع + إيميل ترحيب فوري): **Cloudflare Worker + KV + Resend**
+> **ميزة Brevo:** مجاني (**300 إيميل يوميًا**!) ويبعت **لأي إيميل زائر** باستخدام **إيميل Gmail بتاعك العادي** — مش محتاج تشتري دومين ولا تضيف DNS records!
 
-الكود جاهز بالكامل في مجلد [`worker/`](worker/)! خطوات التفعيل لمرة واحدة (~3 دقايق):
+---
 
-### 1. حساب مجاني على Resend (لإرسال الإيميلات)
-1. افتح https://resend.com واعمل حساب مجاني (يسمح بـ 100 إيميل يوميًا / 3,000 شهريًا مجانًا).
-2. انسخ الـ **API Key** (`re_...`).
-   > **مهم:** بدون دومين خاص موثّق في Resend، الإرسال باستخدام `onboarding@resend.dev` مسموح **لإيميل حسابك فقط** كـ test. عشان تبعت لأي إيميل زائر في العالم، اربط أي دومين خاص بيك (DNS Records بسيطة) وغيّر `FROM_EMAIL` في `worker/wrangler.jsonc`.
+### 1. حساب مجاني على Brevo + تأكيد الـ Gmail
+1. افتح **https://www.brevo.com** واعمل حساب مجاني.
+2. ادخل على **Senders, Domains & Dedicated IPs → Senders → Add a sender**، واكتب إيميل الـ Gmail بتاعك → أكد كود التفعيل اللي هيوصلك في الـ Inbox.
+3. ادخل على **SMTP & API → API Keys → Generate a new API key** وانسخ الـ **API Key** (`xkeysib-...` — *ماتشاركهوش في أي شات أو GitHub!*).
 
 ### 2. نشر الـ Cloudflare Worker + KV
-من جوه فولدر `worker/` (بعد إنشاء حساب مجاني على https://dash.cloudflare.com):
+اعمل حساب مجاني على **https://dash.cloudflare.com**، ومن التيرمينال جوه فولدر `worker/` شغّل:
 
 ```bash
 npm install -g wrangler
 wrangler login
 wrangler kv namespace create SUBSCRIBERS
 ```
-انسخ الـ `id` اللي هيطلعلك وحطه مكان `REPLACE_WITH_YOUR_KV_NAMESPACE_ID` في `worker/wrangler.jsonc`.
+افتح `worker/wrangler.jsonc` وعدّل قيمتين فقط:
+1. `"FROM_EMAIL"`: حط إيميل الـ Gmail اللي أكدته في Brevo.
+2. `"id"`: حط الـ `id` اللي طلعلك من `kv namespace create`.
 
-بعدها حط الـ Secrets (مش بتتحط في GitHub أبدًا!):
+بعدها حط الـ Secrets بأمان وارفع الـ Worker:
 ```bash
-wrangler secret put RESEND_API_KEY   # الصق مفتاح Resend
-wrangler secret put ADMIN_TOKEN      # أي كلمة سر قوية عشوائية للـ broadcast
+wrangler secret put BREVO_API_KEY   # الصق مفتاح Brevo API Key
+wrangler secret put ADMIN_TOKEN     # اكتب أي باسورد طويل عشوائي
 wrangler deploy
 ```
-هيديك رابط زي: `https://soc-morning-brief-mailer.<subdomain>.workers.dev`
+هيديك رابط زي: `https://soc-morning-brief-mailer.<your-subdomain>.workers.dev`
 
 ### 3. ربط الرابط بالموقع و GitHub Actions
-1. افتح `assets/app.js` وحط الرابط في أول ملف:
+1. افتح `assets/app.js` وحط الرابط في أول سطر:
    ```js
    window.BRIEF_CONFIG = {
-     subscribeEndpoint: "https://soc-morning-brief-mailer.<subdomain>.workers.dev/subscribe",
+     subscribeEndpoint: "https://soc-morning-brief-mailer.<your-subdomain>.workers.dev/subscribe",
    };
    ```
-2. في GitHub: `Settings → Secrets and variables → Actions` ضيف اتنين Secrets:
-   - `WORKER_BROADCAST_URL` = `https://soc-morning-brief-mailer.<subdomain>.workers.dev`
+2. في **GitHub Repo → Settings → Secrets and variables → Actions** ضيف:
+   - `WORKER_BROADCAST_URL` = `https://soc-morning-brief-mailer.<your-subdomain>.workers.dev` *(من غير `/subscribe`)*
    - `WORKER_ADMIN_TOKEN` = نفس قيمة `ADMIN_TOKEN`
 
-**كده خلصت!** أي حد يكتب إيميله في الموقع → يوصله **Welcome Email فوري** (إنجليزي أو مصري حسب اللغة اللي فاتحها!) → وبعدها التقرير أوتوماتيك **6 ص و 6 م بتوقيت القاهرة** مع لينك **Unsubscribe** بضغطة واحدة!
-
----
-
-## الطريقة 2 (لإيميلك الشخصي أو فريقك فقط — بدون Cloudflare)
-ضيف في `GitHub Secrets`:
-`SMTP_HOST` (`smtp.gmail.com`), `SMTP_PORT` (`587`), `SMTP_USER`, `SMTP_PASS` (App Password), `DIGEST_TO` (مفصولة بفاصلة).
+**كده خلصت!** أي حد يكتب إيميله في الموقع → يوصله **Welcome Email فوري** (إنجليزي أو مصري حسب اللغة) → وبعدها التقرير مرتين كل يوم أوتوماتيك (**6 ص و 6 م بتوقيت القاهرة**) مع لينك **Unsubscribe** بضغطة واحدة!
