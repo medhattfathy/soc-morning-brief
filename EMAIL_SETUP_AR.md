@@ -64,6 +64,5 @@ window.BRIEF_CONFIG = {
 
 ---
 
-## البدائل التانية (جاهزة في الريبو برضو)
-- **Cloudflare Worker + KV + Brevo:** موجود في فولدر `worker/` (300 إيميل يوميًا مجانًا بدون دومين خاص، يحتاج `wrangler`).
+## بديل اختياري (جاهز في الريبو)
 - **SMTP مباشر (لإيميلك أو فريقك فقط):** ضيف `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`, `DIGEST_TO` في GitHub Secrets.

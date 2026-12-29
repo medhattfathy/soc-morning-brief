@@ -1,15 +1,13 @@
 #!/usr/bin/env python3
 """Twice-daily email digest sender for GitHub Actions.
-Supports three modes (reads credentials strictly from GitHub Secrets):
+Supports two modes (reads credentials strictly from GitHub Secrets):
   1) Google Apps Script Web App (zero CLI, free Gmail, no domain needed):
        GAS_WEB_APP_URL  (https://script.google.com/macros/s/.../exec)
        GAS_ADMIN_TOKEN
-  2) Cloudflare Worker Broadcast (public subscribers + Welcome Email):
-       WORKER_BROADCAST_URL  (e.g. https://soc-morning-brief-mailer.<you>.workers.dev)
-       WORKER_ADMIN_TOKEN
-  3) Direct SMTP (private inbox / small team):
+  2) Direct SMTP (private inbox / small team):
        SMTP_HOST, SMTP_PORT (default 587), SMTP_USER, SMTP_PASS, DIGEST_TO, DIGEST_FROM (optional)
-If none is configured, exits 0 cleanly without failing the workflow.
+If neither is configured, exits 0 cleanly without failing the workflow.
+(Note: if using Apps Script's built-in Time-Driven Triggers, GitHub Secrets are not needed.)
 """
 from __future__ import annotations
 
@@ -54,24 +52,6 @@ def send_via_gas(url: str, token: str, subject: str, html_body: str) -> None:
             raise RuntimeError(f"GAS broadcast failed: {out}")
 
 
-def send_via_worker(url: str, token: str, subject: str, html_body: str) -> None:
-    endpoint = url.rstrip("/") + "/broadcast"
-    payload = json.dumps({"subject": subject, "html": html_body}).encode("utf-8")
-    req = urllib.request.Request(
-        endpoint,
-        data=payload,
-        method="POST",
-        headers={
-            "Authorization": f"Bearer {token}",
-            "Content-Type": "application/json",
-            "User-Agent": "SOC-Morning-Brief-Actions/1.0",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        out = json.loads(resp.read().decode("utf-8", errors="replace"))
-        print(f"[WORKER BROADCAST] {out}")
-
-
 def send_via_smtp(host: str, port: int, user: str, pwd: str, sender: str, recipients: list[str], subject: str, html_body: str) -> None:
     msg = EmailMessage()
     msg["Subject"] = subject
@@ -107,12 +87,6 @@ def main() -> int:
         send_via_gas(gas_url, gas_tok, subject, html_body)
         return 0
 
-    w_url = os.environ.get("WORKER_BROADCAST_URL", "").strip()
-    w_tok = os.environ.get("WORKER_ADMIN_TOKEN", "").strip()
-    if w_url and w_tok:
-        send_via_worker(w_url, w_tok, subject, html_body)
-        return 0
-
     host = os.environ.get("SMTP_HOST", "").strip()
     user = os.environ.get("SMTP_USER", "").strip()
     pwd = os.environ.get("SMTP_PASS", "").strip()
@@ -124,7 +98,7 @@ def main() -> int:
         send_via_smtp(host, port, user, pwd, sender, recipients, subject, html_body)
         return 0
 
-    print("[SKIP] Neither GAS, Worker, nor SMTP secrets configured — skipping email digest.")
+    print("[SKIP] Neither GAS nor SMTP secrets configured — skipping email digest.")
     return 0
 
 

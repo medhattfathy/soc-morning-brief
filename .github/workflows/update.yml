@@ -36,12 +36,10 @@ jobs:
             git push
           fi
 
-      - name: Send Email Digest (GAS / Cloudflare Worker / SMTP via GitHub Secrets)
+      - name: Send Email Digest (GAS or SMTP via GitHub Secrets)
         env:
           GAS_WEB_APP_URL: ${{ secrets.GAS_WEB_APP_URL }}
           GAS_ADMIN_TOKEN: ${{ secrets.GAS_ADMIN_TOKEN }}
-          WORKER_BROADCAST_URL: ${{ secrets.WORKER_BROADCAST_URL }}
-          WORKER_ADMIN_TOKEN: ${{ secrets.WORKER_ADMIN_TOKEN }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
           SMTP_USER: ${{ secrets.SMTP_USER }}

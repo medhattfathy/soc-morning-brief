@@ -4,7 +4,7 @@ Pure Python stdlib (zero external pip dependencies).
 Pulls 28 public official security news, CVE/KEV, vendor PSIRT, and DFIR/detection blogs.
 Generates:
   - data/brief.json        (7-day rolling archive + source health + stats)
-  - data/digest_email.html (HTML email digest ready for Apps Script / Cloudflare Worker / SMTP)
+  - data/digest_email.html (HTML email digest ready for Apps Script / SMTP)
 Author: Medhat Fathy (medhattfathy)
 """
 from __future__ import annotations

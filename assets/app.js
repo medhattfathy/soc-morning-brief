@@ -1,8 +1,7 @@
 /* SOC Morning Brief — English default (LTR) with live Egyptian Arabic toggle (RTL)
  * Author: Medhat Fathy (medhattfathy)
  * To enable public email subscriptions + instant Welcome Email, set subscribeEndpoint
- * to your Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec)
- * or a Cloudflare Worker POST URL.
+ * to your Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec).
  */
 window.BRIEF_CONFIG = {
   subscribeEndpoint: "https://script.google.com/macros/s/AKfycbxvtSUJE0JLBR4Od3H0Fmm4ngoXgKI3Gnejfmoe0I8N5kM_H88DsMqJOvYLbOjEjogP/exec",
