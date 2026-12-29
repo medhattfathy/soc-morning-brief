@@ -36,8 +36,10 @@ jobs:
             git push
           fi
 
-      - name: Send Email Digest (optional — uses GitHub Secrets)
+      - name: Send Email Digest (Cloudflare Worker or SMTP via GitHub Secrets)
         env:
+          WORKER_BROADCAST_URL: ${{ secrets.WORKER_BROADCAST_URL }}
+          WORKER_ADMIN_TOKEN: ${{ secrets.WORKER_ADMIN_TOKEN }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
           SMTP_USER: ${{ secrets.SMTP_USER }}

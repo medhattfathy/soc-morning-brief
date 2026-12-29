@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "soc-morning-brief-mailer",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-29",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  },
+  "vars": {
+    "ALLOWED_ORIGIN": "https://medhattfathy.github.io",
+    "SITE_URL": "https://medhattfathy.github.io/soc-morning-brief/",
+    "FROM_EMAIL": "SOC Morning Brief <onboarding@resend.dev>"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "SUBSCRIBERS",
+      "id": "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+    }
+  ]
+  // Required secrets (set via CLI, NEVER commit!):
+  //   npx wrangler secret put RESEND_API_KEY
+  //   npx wrangler secret put ADMIN_TOKEN
+}
