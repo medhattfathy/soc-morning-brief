@@ -354,7 +354,7 @@ window.BRIEF_CONFIG = {
             <div class="nc-tags">${cvePills}${tagPills}</div>
             <div class="nc-foot">
               <div class="row">
-                <button type="button" class="btn ghost sm" data-save="${esc(it.id)}">${isSaved ? t.savedBtn : t.saveBtn}</button>
+                <button type="button" class="btn ghost sm${isSaved ? " is-saved" : ""}" data-save="${esc(it.id)}">${isSaved ? t.savedBtn : t.saveBtn}</button>
                 <button type="button" class="btn ghost sm" data-markread="${esc(it.id)}">${isRead ? t.markUnread : t.markRead}</button>
               </div>
               <a class="btn sm" href="${esc(it.url)}" target="_blank" rel="noopener" data-read="${esc(it.id)}">${t.readSrc}</a>
