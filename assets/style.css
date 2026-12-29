@@ -561,6 +561,39 @@ body.is-rtl .news-card:nth-child(even) {
 }
 .pill.crit { color: var(--crit); border-color: var(--crit-line); background: var(--crit-bg); }
 .pill.high { color: var(--high); border-color: var(--high-line); background: var(--high-bg); }
+.pill.rule { color: #34d399; border-color: rgba(52, 211, 153, 0.42); background: rgba(16, 185, 129, 0.12); font-weight: 700; }
+body.light .pill.rule { color: #047857; border-color: #10b981; background: #ecfdf5; }
+.pill.poc { color: #fb923c; border-color: rgba(251, 146, 60, 0.48); background: rgba(249, 115, 22, 0.12); font-weight: 700; }
+body.light .pill.poc { color: #c2410c; border-color: #f97316; background: #fff7ed; }
+.pill.watch { color: #fbbf24; border-color: rgba(251, 191, 36, 0.55); background: rgba(245, 158, 11, 0.14); font-weight: 700; }
+body.light .pill.watch { color: #92400e; border-color: #d97706; background: #fffbeb; }
+.news-card.is-watched { box-shadow: inset 3px 0 0 var(--high); padding-left: 14px; }
+body.is-rtl .news-card.is-watched { box-shadow: inset -3px 0 0 var(--high); padding-left: 22px; padding-right: 14px; }
+.news-card.is-watched:nth-child(even) { padding-left: 22px; }
+.chip.wl-chip { border-color: var(--high-line); color: var(--high); }
+.chip.wl-chip.active { background: var(--high); border-color: var(--high); color: #111214; }
+.wl-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; min-height: 24px; }
+.wl-pill {
+  display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 9px;
+  border-radius: 5px; border: 1px solid var(--high-line); background: var(--high-bg);
+  color: var(--high); font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+}
+.wl-pill button {
+  border: none; background: transparent; color: inherit; cursor: pointer;
+  padding: 0 2px; font-size: 14px; line-height: 1; opacity: .75;
+}
+.wl-pill button:hover { opacity: 1; }
+.exec-body {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;
+}
+.exec-item { padding-bottom: 11px; border-bottom: 1px solid var(--border); }
+.exec-item:last-child { padding-bottom: 0; border-bottom: none; }
+.exec-item .ex-lbl {
+  font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  color: var(--high); margin-bottom: 4px; text-transform: uppercase;
+}
+.exec-item p { margin: 0; font-size: 13px; color: var(--text); line-height: 1.55; }
 .pill.info { text-transform: none; letter-spacing: 0; font-family: var(--sans); font-weight: 500; }
 .pill.cve { color: var(--crit); border-color: var(--crit-line); direction: ltr; }
 a.pill.cve:hover { background: var(--crit-bg); text-decoration: none; }

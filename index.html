@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="alternate" type="application/rss+xml" title="SOC Morning Brief RSS Feed" href="data/feed.xml" />
-  <link rel="stylesheet" href="assets/style.css?v=20261229i" />
+  <link rel="stylesheet" href="assets/style.css?v=20261229j" />
 </head>
 <body>
   <header class="masthead">
@@ -100,6 +100,8 @@
             <option value="score" id="optScore">Priority</option>
             <option value="newest" id="optNewest">Newest</option>
           </select>
+          <button id="watchlistBtn" class="btn ghost sm" type="button" title="Highlight &amp; prioritize your products">Watchlist</button>
+          <button id="execBtn" class="btn ghost sm" type="button" title="5-bullet weekly summary for CISO / Manager">Weekly Exec</button>
           <button id="viewModeBtn" class="btn ghost sm" type="button">List</button>
           <button id="hideReadBtn" class="btn ghost sm" type="button">Hide Read</button>
         </div>
@@ -177,12 +179,44 @@
     </div>
   </div>
 
+  <!-- WATCHLIST MODAL -->
+  <div id="watchModal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="wlTitle">
+    <div class="modal-card" style="width:min(490px,95vw)">
+      <div class="card-head">
+        <h2 id="wlTitle">My Watchlist</h2>
+        <button id="closeWatchBtn" class="link-btn" type="button">Close</button>
+      </div>
+      <p class="modal-note" id="wlNote">Add your products or keywords (comma-separated). Matching stories get highlighted, boosted to the top, and stay private in your browser.</p>
+      <div class="wh-row">
+        <input id="wlInput" type="text" placeholder="Fortinet, PAN-OS, SharePoint, AWS IAM" dir="ltr" />
+        <button id="wlAddBtn" type="button" class="btn primary sm">Add</button>
+      </div>
+      <div id="wlTags" class="wl-tags"></div>
+      <div class="sub-alt" id="wlHint">Tip: Click the Watchlist chip in the toolbar to isolate only your matches.</div>
+    </div>
+  </div>
+
+  <!-- WEEKLY EXECUTIVE SUMMARY MODAL -->
+  <div id="execModal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="execTitle">
+    <div class="modal-card" style="width:min(640px,95vw)">
+      <div class="card-head">
+        <h2 id="execTitle">Weekly Executive Summary</h2>
+        <button id="closeExecBtn" class="link-btn" type="button">Close</button>
+      </div>
+      <p class="modal-note" id="execNote">5-point brief generated from the last 7 days — ready to paste into your Friday CISO / Manager update.</p>
+      <div id="execBody" class="exec-body"></div>
+      <div class="export-grid" style="margin-top:14px;margin-bottom:0">
+        <button type="button" class="btn primary sm" id="execCopyBtn" style="grid-column:1 / -1">Copy Executive Summary</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite">Done</div>
 
   <footer class="footer" id="uiFooter">
     All stories link directly to their official publishers · Site updates hourly · Daily email at 06:00 Cairo · <a href="data/feed.xml" target="_blank" rel="noopener">RSS</a> · <a href="data/digest_email.html" target="_blank" rel="noopener">Email Preview</a> · <a href="https://github.com/medhattfathy/soc-morning-brief" target="_blank" rel="noopener">GitHub</a>
   </footer>
 
-  <script src="assets/app.js?v=20261229i"></script>
+  <script src="assets/app.js?v=20261229j"></script>
 </body>
 </html>

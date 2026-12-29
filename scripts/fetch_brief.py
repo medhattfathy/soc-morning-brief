@@ -134,6 +134,18 @@ STACK_RULES: list[tuple[str, str]] = [
 
 CVE_RE = re.compile(r"\bCVE-\d{4}-\d{4,7}\b", re.IGNORECASE)
 TAG_RE = re.compile(r"<[^>]+>")
+RULE_RE = re.compile(r"\b(sigma\s+rules?|yara\s+rules?|snort\s+rules?|suricata\s+rules?|kql\s+quer(?:y|ies)|spl\s+quer(?:y|ies)|hunting\s+quer(?:y|ies)|detection\s+rules?|analytic\s+rules?|new\s+detections?|detection\s+engineering)\b", re.IGNORECASE)
+POC_RE = re.compile(r"\b(poc|proof[\s-]of[\s-]concept|exploit\s+code|public\s+exploit|github\s+exploit|metasploit\s+module|nuclei\s+template)\b", re.IGNORECASE)
+
+
+def detect_signals(title: str, summary: str, feed_id: str) -> list[str]:
+    blob = f"{title} {summary}"
+    sigs: list[str] = []
+    if feed_id == "sigma-rel" or RULE_RE.search(blob):
+        sigs.append("rule")
+    if POC_RE.search(blob):
+        sigs.append("poc")
+    return sigs
 
 
 def clean_text(raw: str, limit: int = 340) -> str:
@@ -314,6 +326,7 @@ def parse_xml_feed(data: bytes, feed: dict[str, str], now: dt.datetime) -> list[
             "published": pub.isoformat().replace("+00:00", "Z"),
             "cves": cves,
             "tags": tags,
+            "signals": detect_signals(title_c, summary_c, feed["id"]),
             "score": score,
             "severity": sev,
         })

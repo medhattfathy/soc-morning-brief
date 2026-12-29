@@ -15,7 +15,11 @@ window.BRIEF_CONFIG = {
   const THEME_KEY = "soc_brief_theme_v1";
   const LANG_KEY = "soc_brief_lang_v1";
   const WEBHOOK_KEY = "soc_brief_webhook_v1";
+  const WATCH_KEY = "soc_brief_watchlist_v1";
   const RSS_URL = "https://medhattfathy.github.io/soc-morning-brief/data/feed.xml";
+
+  const RULE_RE = /\b(sigma\s+rules?|yara\s+rules?|snort\s+rules?|suricata\s+rules?|kql\s+quer(?:y|ies)|spl\s+quer(?:y|ies)|hunting\s+quer(?:y|ies)|detection\s+rules?|analytic\s+rules?|new\s+detections?|detection\s+engineering)\b/i;
+  const POC_RE = /\b(poc|proof[\s-]of[\s-]concept|exploit\s+code|public\s+exploit|github\s+exploit|metasploit\s+module|nuclei\s+template)\b/i;
 
   const I18N = {
     en: {
@@ -43,6 +47,21 @@ window.BRIEF_CONFIG = {
       toastSlack: "Slack format copied!",
       toastTeams: "Teams / handover text copied!",
       toastJson: "Brief JSON downloaded!",
+      wlBtn: "Watchlist",
+      wlTitle: "My Watchlist",
+      wlNote: "Add your products or keywords (comma-separated). Matching stories get highlighted, boosted to the top, and stay private in your browser.",
+      wlAdd: "Add",
+      wlHint: "Tip: Click the Watchlist chip in the toolbar to isolate only your matches.",
+      wlEmpty: "No keywords yet — add products like Fortinet, PAN-OS, or AWS IAM.",
+      wlBadge: "WATCH",
+      wlChip: "Watchlist",
+      execBtn: "Weekly Exec",
+      execTitle: "Weekly Executive Summary",
+      execNote: "5-point brief generated from the last 7 days — ready to paste into your Friday CISO / Manager update.",
+      execCopy: "Copy Executive Summary",
+      toastExec: "Executive summary copied!",
+      badgeRule: "RULE",
+      badgePoc: "PoC",
       subscribe: "Subscribe",
       sources: "Sources",
       theme: "Light",
@@ -135,6 +154,21 @@ window.BRIEF_CONFIG = {
       toastSlack: "تم نسخ صيغة Slack!",
       toastTeams: "تم نسخ نص Teams!",
       toastJson: "تم تحميل ملف JSON!",
+      wlBtn: "قائمتي",
+      wlTitle: "قائمة المتابعة (Watchlist)",
+      wlNote: "ضيف المنتجات أو الكلمات المهمة لشغلك (مفصولة بفاصلة). الأخبار المطابقة بتتعلّم وتطلع فوق، ومحفوظة في متصفحك فقط.",
+      wlAdd: "إضافة",
+      wlHint: "تلميح: اضغط على chip قائمتي في الشريط عشان تشوف أخبارك بس.",
+      wlEmpty: "مفيش كلمات لسه — ضيف زي Fortinet أو PAN-OS أو AWS IAM.",
+      wlBadge: "متابعة",
+      wlChip: "قائمتي",
+      execBtn: "ملخص الأسبوع",
+      execTitle: "ملخص الأسبوع التنفيذي (للمدير / CISO)",
+      execNote: "5 نقط جاهزة من آخر 7 أيام — انسخها وابعتها يوم الجمعة.",
+      execCopy: "نسخ ملخص الأسبوع",
+      toastExec: "تم نسخ ملخص الأسبوع!",
+      badgeRule: "RULE",
+      badgePoc: "PoC",
       subscribe: "اشترك بالإيميل",
       sources: "المصادر",
       theme: "فاتح",
@@ -230,7 +264,24 @@ window.BRIEF_CONFIG = {
   let data = { items: [], sources: [], top_ids: [], stats: {} };
   let readSet = loadSet(READ_KEY);
   let savedSet = loadSet(SAVE_KEY);
-  let state = { win: "24", cat: "all", tag: "", onlyCrit: false, onlyCve: false, q: "", sort: "score", compact: false, hideRead: false };
+  let watchlist = [];
+  try { const wl = JSON.parse(localStorage.getItem(WATCH_KEY) || "[]"); if (Array.isArray(wl)) watchlist = wl.filter(Boolean).map((x) => String(x).trim()).filter(Boolean); } catch {}
+  let state = { win: "24", cat: "all", tag: "", onlyWatch: false, onlyCrit: false, onlyCve: false, q: "", sort: "score", compact: false, hideRead: false };
+
+  function saveWatchlist() { try { localStorage.setItem(WATCH_KEY, JSON.stringify(watchlist)); } catch {} }
+  function itemBlob(it) { return `${it.title} ${it.summary} ${it.source} ${(it.cves || []).join(" ")} ${(it.tags || []).join(" ")}`.toLowerCase(); }
+  function matchesWatchlist(it) {
+    if (!watchlist.length) return false;
+    const blob = itemBlob(it);
+    return watchlist.some((kw) => blob.includes(kw.toLowerCase()));
+  }
+  function getSignals(it) {
+    const out = new Set(Array.isArray(it.signals) ? it.signals : []);
+    const txt = `${it.title || ""} ${it.summary || ""}`;
+    if (it.source_id === "sigma-rel" || RULE_RE.test(txt)) out.add("rule");
+    if (POC_RE.test(txt)) out.add("poc");
+    return Array.from(out);
+  }
 
   function applyLang() {
     const t = tr();
@@ -253,6 +304,17 @@ window.BRIEF_CONFIG = {
     $("expRssBtn").textContent = t.expRss;
     $("whLbl").textContent = t.whLbl;
     $("whSendBtn").textContent = t.whSend;
+    $("watchlistBtn").textContent = watchlist.length ? `${t.wlBtn} (${watchlist.length})` : t.wlBtn;
+    $("wlTitle").textContent = t.wlTitle;
+    $("closeWatchBtn").textContent = t.close;
+    $("wlNote").textContent = t.wlNote;
+    $("wlAddBtn").textContent = t.wlAdd;
+    $("wlHint").textContent = t.wlHint;
+    $("execBtn").textContent = t.execBtn;
+    $("execTitle").textContent = t.execTitle;
+    $("closeExecBtn").textContent = t.close;
+    $("execNote").textContent = t.execNote;
+    $("execCopyBtn").textContent = t.execCopy;
     $("subOpenBtn").textContent = t.subscribe;
     $("sourcesBtn").textContent = t.sources;
     $("themeBtn").textContent = document.body.classList.contains("light") ? t.themeDark : t.themeLight;
@@ -318,17 +380,17 @@ window.BRIEF_CONFIG = {
       }
       if (state.cat !== "all" && it.cat !== state.cat) return false;
       if (!ignoreTag && state.tag && !(it.tags || []).includes(state.tag)) return false;
+      if (!ignoreTag && state.onlyWatch && !matchesWatchlist(it)) return false;
       if (state.onlyCrit && it.severity !== "critical") return false;
       if (state.onlyCve && !(it.cves || []).length) return false;
       if (state.hideRead && readSet.has(it.id)) return false;
       if (ql) {
-        const blob = `${it.title} ${it.summary} ${it.source} ${(it.cves || []).join(" ")} ${(it.tags || []).join(" ")}`.toLowerCase();
-        if (!blob.includes(ql)) return false;
+        if (!itemBlob(it).includes(ql)) return false;
       }
       return true;
     });
     if (state.sort === "newest") list.sort((a, b) => Date.parse(b.published || "") - Date.parse(a.published || ""));
-    else list.sort((a, b) => (b.score - a.score) || (Date.parse(b.published || "") - Date.parse(a.published || "")));
+    else list.sort((a, b) => (Number(matchesWatchlist(b)) - Number(matchesWatchlist(a))) || (b.score - a.score) || (Date.parse(b.published || "") - Date.parse(a.published || "")));
     return list;
   }
 
@@ -370,14 +432,20 @@ window.BRIEF_CONFIG = {
 
   function renderStackChips() {
     const t = tr();
+    const pool = filteredItems({ ignoreTag: true });
     const counts = {};
-    // Count tags across the currently active window/category/search/read filters (ignoring only tag itself)
-    filteredItems({ ignoreTag: true }).forEach((it) => (it.tags || []).forEach((tg) => { counts[tg] = (counts[tg] || 0) + 1; }));
+    pool.forEach((it) => (it.tags || []).forEach((tg) => { counts[tg] = (counts[tg] || 0) + 1; }));
+    const watchCount = watchlist.length ? pool.filter(matchesWatchlist).length : 0;
     const keys = Object.keys(STACK_LABELS).filter((k) => counts[k] > 0 || state.tag === k);
-    $("stackChips").innerHTML = `<span style="font-size:11px;color:var(--muted)">${t.stackLabel}</span>` +
+    const wlChip = (watchlist.length && (watchCount > 0 || state.onlyWatch))
+      ? `<button type="button" class="chip wl-chip ${state.onlyWatch ? "active" : ""}" id="wlFilterChip">${t.wlChip}<span class="cnt">${watchCount}</span></button>`
+      : "";
+    $("stackChips").innerHTML = `<span style="font-size:11px;color:var(--muted)">${t.stackLabel}</span>` + wlChip +
       (keys.length
         ? keys.map((k) => `<button type="button" class="chip ${state.tag === k ? "active" : ""}" data-tag="${k}">${esc(STACK_LABELS[k])}<span class="cnt">${counts[k] || 0}</span></button>`).join("")
-        : `<span style="font-size:11px;color:var(--muted);opacity:.7">—</span>`);
+        : (wlChip ? "" : `<span style="font-size:11px;color:var(--muted);opacity:.7">—</span>`));
+    const wc = $("wlFilterChip");
+    if (wc) wc.onclick = () => { state.onlyWatch = !state.onlyWatch; renderAll(); };
     $("stackChips").querySelectorAll("[data-tag]").forEach((b) => {
       b.onclick = () => { state.tag = state.tag === b.dataset.tag ? "" : b.dataset.tag; renderAll(); };
     });
@@ -389,20 +457,25 @@ window.BRIEF_CONFIG = {
     const grid = $("newsGrid");
     grid.classList.toggle("compact", state.compact);
     $("shownCount").textContent = t.items(list.length);
-    const hasFilter = state.cat !== "all" || state.tag || state.onlyCrit || state.onlyCve || state.q || state.hideRead;
+    const hasFilter = state.cat !== "all" || state.tag || state.onlyWatch || state.onlyCrit || state.onlyCve || state.q || state.hideRead;
     $("resetFiltersBtn").style.display = hasFilter ? "inline-block" : "none";
 
     grid.innerHTML = list.length
       ? list.map((it) => {
           const isRead = readSet.has(it.id);
           const isSaved = savedSet.has(it.id);
+          const isWatched = matchesWatchlist(it);
+          const sigs = getSignals(it);
           const sevCls = it.severity === "critical" ? "crit" : it.severity === "high" ? "high" : "";
           const sevPill = it.severity === "critical" ? `<span class="pill crit">${t.sevCrit}</span>` : it.severity === "high" ? `<span class="pill high">${t.sevHigh}</span>` : "";
+          const watchPill = isWatched ? `<span class="pill watch">${t.wlBadge}</span>` : "";
+          const rulePill = sigs.includes("rule") ? `<span class="pill rule">${t.badgeRule}</span>` : "";
+          const pocPill = sigs.includes("poc") ? `<span class="pill poc">${t.badgePoc}</span>` : "";
           const cvePills = (it.cves || []).slice(0, 4).map((c) => `<a class="pill cve" href="https://nvd.nist.gov/vuln/detail/${encodeURIComponent(c)}" target="_blank" rel="noopener">${esc(c)}</a>`).join("");
           const tagPills = (it.tags || []).slice(0, 3).map((tg) => `<span class="pill info">${esc(STACK_LABELS[tg] || tg)}</span>`).join("");
-          return `<article class="news-card ${sevCls} ${isRead ? "read" : ""}" data-id="${esc(it.id)}">
+          return `<article class="news-card ${sevCls} ${isWatched ? "is-watched" : ""} ${isRead ? "read" : ""}" data-id="${esc(it.id)}">
             <div class="nc-head">
-              <span>${sevPill} <strong>${esc(it.source)}</strong> · ${esc(t.cats[it.cat] || it.cat)}</span>
+              <span style="display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap">${watchPill}${sevPill}${rulePill}${pocPill}<strong>${esc(it.source)}</strong> · ${esc(t.cats[it.cat] || it.cat)}</span>
               <span>${esc(relTime(it.published))}</span>
             </div>
             <div class="nc-title"><a href="${esc(it.url)}" target="_blank" rel="noopener" data-read="${esc(it.id)}">${esc(it.title)}</a></div>
@@ -535,7 +608,7 @@ window.BRIEF_CONFIG = {
   $("sortSel").onchange = (e) => { state.sort = e.target.value; renderList(); };
   $("viewModeBtn").onclick = () => { state.compact = !state.compact; $("viewModeBtn").textContent = state.compact ? tr().compactOn : tr().compactOff; renderList(); };
   $("hideReadBtn").onclick = () => { state.hideRead = !state.hideRead; $("hideReadBtn").classList.toggle("active", state.hideRead); renderStackChips(); renderList(); };
-  $("resetFiltersBtn").onclick = () => { state = { ...state, cat: "all", tag: "", onlyCrit: false, onlyCve: false, q: "", hideRead: false }; $("searchIn").value = ""; $("hideReadBtn").classList.remove("active"); renderAll(); };
+  $("resetFiltersBtn").onclick = () => { state = { ...state, cat: "all", tag: "", onlyWatch: false, onlyCrit: false, onlyCve: false, q: "", hideRead: false }; $("searchIn").value = ""; $("hideReadBtn").classList.remove("active"); renderAll(); };
   $("kpiAll").onclick = () => { state.win = "168"; state.onlyCrit = false; state.onlyCve = false; renderAll(); };
   $("kpi24h").onclick = () => { state.win = "24"; state.onlyCrit = false; state.onlyCve = false; renderAll(); };
   $("kpiCrit").onclick = () => { state.onlyCrit = !state.onlyCrit; state.onlyCve = false; if (state.onlyCrit && state.win === "saved") state.win = "168"; renderAll(); };
@@ -648,9 +721,86 @@ window.BRIEF_CONFIG = {
   };
   try { if (localStorage.getItem(THEME_KEY) === "light") document.body.classList.add("light"); } catch {}
 
+  // Watchlist modal logic
+  function renderWatchTags() {
+    const t = tr();
+    $("watchlistBtn").textContent = watchlist.length ? `${t.wlBtn} (${watchlist.length})` : t.wlBtn;
+    $("wlTags").innerHTML = watchlist.length
+      ? watchlist.map((kw, i) => `<span class="wl-pill">${esc(kw)}<button type="button" data-rmwl="${i}" aria-label="Remove ${esc(kw)}">×</button></span>`).join("")
+      : `<span style="font-size:12px;color:var(--muted)">${t.wlEmpty}</span>`;
+    $("wlTags").querySelectorAll("[data-rmwl]").forEach((b) => {
+      b.onclick = () => {
+        watchlist.splice(Number(b.dataset.rmwl), 1);
+        saveWatchlist();
+        if (!watchlist.length) state.onlyWatch = false;
+        renderWatchTags();
+        renderAll();
+      };
+    });
+  }
+  function addWatchKeywords() {
+    const raw = ($("wlInput").value || "").trim();
+    if (!raw) return;
+    raw.split(",").map((s) => s.trim()).filter(Boolean).forEach((kw) => {
+      if (!watchlist.some((x) => x.toLowerCase() === kw.toLowerCase())) watchlist.push(kw.slice(0, 40));
+    });
+    $("wlInput").value = "";
+    saveWatchlist();
+    renderWatchTags();
+    renderAll();
+  }
+  $("watchlistBtn").onclick = () => { renderWatchTags(); $("watchModal").classList.add("show"); setTimeout(() => $("wlInput").focus(), 40); };
+  $("wlAddBtn").onclick = addWatchKeywords;
+  $("wlInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); addWatchKeywords(); } });
+
+  // Weekly Executive Summary generator
+  function buildExecBullets() {
+    const items = data.items || [];
+    const total = items.length;
+    const kevs = items.filter((x) => x.source_id === "cisa-kev");
+    const crits = items.filter((x) => x.severity === "critical");
+    const cveSet = new Set(items.flatMap((x) => x.cves || []));
+    const ruleCnt = items.filter((x) => getSignals(x).includes("rule")).length;
+    const pocCnt = items.filter((x) => getSignals(x).includes("poc")).length;
+    const tagCounts = {};
+    items.forEach((it) => (it.tags || []).forEach((tg) => { tagCounts[tg] = (tagCounts[tg] || 0) + 1; }));
+    const topStacks = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${STACK_LABELS[k] || k} (${v})`);
+    const topKevs = (kevs.length ? kevs : crits).slice(0, 3).map((x) => x.cves?.[0] ? `${x.cves[0]} (${x.source})` : x.title.slice(0, 70));
+    const topAction = items.find((x) => getSignals(x).includes("rule") || getSignals(x).includes("poc"));
+
+    if (lang === "arz") {
+      return [
+        { lbl: "1 · ملخص الأسبوع", txt: `اتجمّع ${total} خبر وتقرير من ${data.stats?.sources_ok || 37} مصدر رسمي خلال آخر 7 أيام (${crits.length} حرج، ${kevs.length} ثغرة CISA KEV مستغلة، و${cveSet.size} CVE فريد).` },
+        { lbl: "2 · أهم الثغرات المستغلة فعليًا", txt: topKevs.length ? topKevs.join(" · ") : "مفيش ثغرات KEV جديدة مسجلة الأسبوع ده." },
+        { lbl: "3 · أكتر التقنيات المستهدفة", txt: topStacks.length ? topStacks.join(" · ") : "توزيع طبيعي بين المصادر." },
+        { lbl: "4 · قواعد الكشف والـ PoCs", txt: `اتنشر ${ruleCnt} مقال فيها قواعد كشف (Sigma/YARA/KQL) و${pocCnt} خبر فيها إشارة لـ PoC / Exploit عام${topAction ? ` — أبرزها: ${topAction.title.slice(0, 85)}` : ""}.` },
+        { lbl: "5 · أولوية الـ SOC الأسبوع الجاي", txt: kevs.length ? "تأكيد الـ Patching وتفعيل الـ Hunting للثغرات المضافة لـ CISA KEV ومراجعة التنبيهات على أكتر الأنظمة المستهدفة أعلاه." : "مراجعة الثغرات الحرجة وتحديث قواعد الـ Detection الجديدة والتركيز على محاولات الاستغلال الأولي." },
+      ];
+    }
+    return [
+      { lbl: "1 · Weekly Volume & Posture", txt: `Monitored ${total} items across ${data.stats?.sources_ok || 37} official feeds over the last 7 days (${crits.length} critical, ${kevs.length} CISA KEV active exploits, ${cveSet.size} unique CVEs).` },
+      { lbl: "2 · Priority Exploited Vulnerabilities", txt: topKevs.length ? topKevs.join(" · ") : "No new CISA KEV entries recorded this week." },
+      { lbl: "3 · Most Impacted Platforms", txt: topStacks.length ? topStacks.join(" · ") : "Broad distribution across vendors." },
+      { lbl: "4 · Detection & Exploit Readiness", txt: `${ruleCnt} detection rule write-ups (Sigma/YARA/KQL) and ${pocCnt} public PoC/exploit mentions tracked${topAction ? ` — notable: ${topAction.title.slice(0, 85)}` : ""}.` },
+      { lbl: "5 · Recommended Focus Next Week", txt: kevs.length ? "Verify patch coverage and run retroactive hunts for newly listed CISA KEV CVEs across the top impacted platforms above." : "Review critical vendor PSIRTs, deploy newly released detection content, and audit perimeter/cloud exposure." },
+    ];
+  }
+  function renderExecSummary() {
+    const bullets = buildExecBullets();
+    $("execBody").innerHTML = bullets.map((b) => `<div class="exec-item"><div class="ex-lbl">${esc(b.lbl)}</div><p>${esc(b.txt)}</p></div>`).join("");
+  }
+  $("execBtn").onclick = () => { renderExecSummary(); $("execModal").classList.add("show"); };
+  $("execCopyBtn").onclick = () => {
+    const d = new Date().toISOString().slice(0, 10);
+    const txt = [`SOC Weekly Executive Summary (${d})`, "", ...buildExecBullets().map((b) => `- ${b.lbl}: ${b.txt}`), "", "Live Brief: https://medhattfathy.github.io/soc-morning-brief/"].join("\n");
+    copyText(txt, tr().toastExec);
+  };
+
   // Modals & keyboard shortcuts
   const openSubModal = () => { $("subModal").classList.add("show"); setTimeout(() => $("subEmail").focus(), 40); };
-  const closeModals = () => { $("subModal").classList.remove("show"); $("sourcesModal").classList.remove("show"); $("exportModal").classList.remove("show"); };
+  const closeModals = () => {
+    ["subModal", "sourcesModal", "exportModal", "watchModal", "execModal"].forEach((id) => $(id).classList.remove("show"));
+  };
   const openSourcesModal = () => { renderSourcesModal(); $("sourcesModal").classList.add("show"); };
 
   $("subOpenBtn").onclick = openSubModal;
@@ -658,6 +808,10 @@ window.BRIEF_CONFIG = {
   $("subModal").onclick = (e) => { if (e.target === $("subModal")) closeModals(); };
   $("closeExportBtn").onclick = closeModals;
   $("exportModal").onclick = (e) => { if (e.target === $("exportModal")) closeModals(); };
+  $("closeWatchBtn").onclick = closeModals;
+  $("watchModal").onclick = (e) => { if (e.target === $("watchModal")) closeModals(); };
+  $("closeExecBtn").onclick = closeModals;
+  $("execModal").onclick = (e) => { if (e.target === $("execModal")) closeModals(); };
   $("sourcesBtn").onclick = openSourcesModal;
   $("kpiSources").onclick = openSourcesModal;
   $("closeSourcesBtn").onclick = closeModals;
