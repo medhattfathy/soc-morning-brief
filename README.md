@@ -12,6 +12,6 @@ Automated twice-daily threat brief for **SOC**, **DFIR**, and **Threat Hunting**
 - **Research, DFIR & Detection:** The DFIR Report · Palo Alto Unit 42 · Microsoft Security Blog · CrowdStrike Blog · Cisco Talos · Elastic Security Labs · Huntress · Red Canary · SentinelOne Labs · Rapid7 · Google Cloud Threat Intel · Sophos News · ESET WeLiveSecurity · F5 Labs · AWS Security Blog · SigmaHQ Releases
 
 ## Email Subscription & Twice-Daily Digest
-See [`EMAIL_SETUP_AR.md`](EMAIL_SETUP_AR.md) for setup guides:
+See [`EMAIL_SETUP.md`](EMAIL_SETUP.md) for setup guides:
 1. **Google Apps Script + Gmail (active — zero CLI, no domain, free):** [`google-apps-script/Code.gs`](google-apps-script/Code.gs) — stores subscribers in Google Sheets, sends instant bilingual Welcome Emails, one-click SHA-256 Unsubscribe, and twice-daily broadcasts.
 2. **Direct SMTP via GitHub Secrets:** optional fallback for personal/team inbox delivery.

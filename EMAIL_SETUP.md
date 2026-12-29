@@ -1,0 +1,71 @@
+# Email Subscription Setup Guide — Google Apps Script + Gmail
+
+Free, zero-CLI, no custom domain required. Runs directly on your Gmail account and stores subscribers in a private Google Sheet.
+
+## Highlights
+- **Zero extra accounts or CLI tools** (uses your existing Gmail + Google Sheets).
+- **Private subscriber list** stored in your own Google Sheet (`Subscribers` tab).
+- **Instant bilingual Welcome Email** (English or Egyptian Arabic RTL based on the visitor's active language).
+- **One-click Unsubscribe** secured with SHA-256 hashed tokens.
+- **Sheets Formula Injection protection** + `LockService` duplicate protection.
+- **Daily quota:** Free Gmail allows **100 emails/day** (~50 active subscribers with twice-daily delivery). Google Workspace allows **1,500/day**.
+
+---
+
+## Step 1: Create the Google Sheet & Apps Script
+1. Open [sheets.new](https://sheets.new) and rename the spreadsheet to **`SOC Brief Subscribers`**.
+2. Go to **Extensions → Apps Script**.
+3. Replace the default `Code.gs` content with [`google-apps-script/Code.gs`](google-apps-script/Code.gs).
+4. Rename the Apps Script project to **`SOC Morning Brief Mailer`** and press **Save**.
+
+## Step 2: Initialize the Sheet (Optional Test)
+1. In the function dropdown, select **`setupSheet`** and click **Run**.
+2. Approve permissions (**Review permissions → your Google account → Advanced → Go to SOC Morning Brief Mailer (unsafe) → Allow**).
+3. A **`Subscribers`** tab is created automatically and the execution log shows your remaining daily Gmail quota.
+4. *(Optional)* Run **`testWelcomeToMe`** to send a test welcome email to your own inbox.
+
+## Step 3: Deploy as Web App
+1. Click **Deploy → New deployment**.
+2. Click the gear icon next to *Select type* → choose **Web app**.
+3. Set:
+   - **Description:** `SOC Morning Brief Mailer`
+   - **Execute as:** **`Me`**
+   - **Who has access:** **`Anyone`** *(required so site visitors can subscribe without logging into Google; nobody can view your Sheet, emails, or code)*
+4. Click **Deploy**, complete **Authorize access** if prompted, and copy the **Web app URL** (`https://script.google.com/macros/s/.../exec`).
+
+## Step 4: Connect to the Site
+Set the Web App `/exec` URL in [`assets/app.js`](assets/app.js):
+```js
+window.BRIEF_CONFIG = {
+  subscribeEndpoint: "https://script.google.com/macros/s/.../exec",
+};
+```
+Commit and push to `main`. GitHub Pages automatically deploys the live Subscribe form.
+
+## Step 5: Schedule Twice-Daily Digests
+
+### Option A — Built-in Apps Script Triggers (Zero GitHub Secrets)
+1. Open **Triggers** (clock icon) → **Add Trigger**.
+2. Create two triggers for **`sendLatestDigestFromGitHub`** (`Deployment: Head`, `Time-driven`, `Day timer`):
+   - **6am to 7am** (project timezone: `Africa/Cairo`)
+   - **6pm to 7pm** (project timezone: `Africa/Cairo`)
+
+### Option B — Trigger from GitHub Actions
+1. In Apps Script → **Project Settings → Script Properties**, add `ADMIN_TOKEN` (a long random secret — never commit it).
+2. In **GitHub Repo → Settings → Secrets and variables → Actions**, add:
+   - `GAS_WEB_APP_URL` = your Web App `/exec` URL
+   - `GAS_ADMIN_TOKEN` = the same `ADMIN_TOKEN` value
+
+---
+
+## Where to View Subscribers
+- **Full list (emails, language, status, timestamps):** Open the **`Subscribers`** tab inside your private Google Sheet.
+- **Quick count & remaining quota (no emails exposed):** Open your Web App `/exec` URL in a browser to see JSON:
+  ```json
+  { "ok": true, "service": "soc-morning-brief-gas", "active_subscribers": 0, "remaining_daily_quota": 100 }
+  ```
+
+---
+
+## Optional Fallback: Direct SMTP
+To send digests solely to your own inbox or a small team via GitHub Actions, set `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`, and `DIGEST_TO` (plus optional `SMTP_PORT`, `DIGEST_FROM`) in GitHub Secrets.
