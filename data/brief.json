@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-29T11:40:59.626482Z",
+  "generated_at": "2026-12-29T14:50:42.603394Z",
   "author": "Medhat Fathy (medhattfathy)",
   "stats": {
-    "total": 118,
-    "last_24h": 63,
+    "total": 142,
+    "last_24h": 69,
     "critical": 9,
-    "cves": 34,
-    "sources_ok": 28,
-    "sources_total": 28
+    "cves": 36,
+    "sources_ok": 37,
+    "sources_total": 37
   },
   "top_ids": [
     "4b993fd1318cb7",
@@ -15,11 +15,11 @@
     "e1a5df94d63da2",
     "538006770148f7",
     "10b019e7896d71",
+    "eae6832c990f56",
     "7bf293bf1aeb0a",
     "5da341957bb559",
     "23965fe1f516a7",
-    "393c9561c4e7f4",
-    "0ee2f368f67786"
+    "393c9561c4e7f4"
   ],
   "sources": [
     {
@@ -37,7 +37,7 @@
       "cat": "cve",
       "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
       "ok": true,
-      "count": 3,
+      "count": 2,
       "error": ""
     },
     {
@@ -100,7 +100,7 @@
       "cat": "news",
       "url": "https://www.darkreading.com/rss.xml",
       "ok": true,
-      "count": 11,
+      "count": 13,
       "error": ""
     },
     {
@@ -273,9 +273,274 @@
       "ok": true,
       "count": 2,
       "error": ""
+    },
+    {
+      "id": "palo-psirt",
+      "name": "Palo Alto PSIRT",
+      "cat": "cve",
+      "url": "https://security.paloaltonetworks.com/rss.xml",
+      "ok": true,
+      "count": 3,
+      "error": ""
+    },
+    {
+      "id": "github-sec-blog",
+      "name": "GitHub Security Blog",
+      "cat": "research",
+      "url": "https://github.blog/security/feed/",
+      "ok": true,
+      "count": 2,
+      "error": ""
+    },
+    {
+      "id": "wiz",
+      "name": "Wiz Research",
+      "cat": "cloud",
+      "url": "https://www.wiz.io/feed/rss.xml",
+      "ok": true,
+      "count": 2,
+      "error": ""
+    },
+    {
+      "id": "specterops",
+      "name": "SpecterOps Blog",
+      "cat": "detection",
+      "url": "https://specterops.io/feed/",
+      "ok": true,
+      "count": 0,
+      "error": ""
+    },
+    {
+      "id": "datadog-sec",
+      "name": "Datadog Security Labs",
+      "cat": "cloud",
+      "url": "https://securitylabs.datadoghq.com/rss/feed.xml",
+      "ok": true,
+      "count": 0,
+      "error": ""
+    },
+    {
+      "id": "proofpoint",
+      "name": "Proofpoint Threat Insight",
+      "cat": "research",
+      "url": "https://www.proofpoint.com/us/rss.xml",
+      "ok": true,
+      "count": 1,
+      "error": ""
+    },
+    {
+      "id": "checkpoint",
+      "name": "Check Point Research",
+      "cat": "research",
+      "url": "https://research.checkpoint.com/feed/",
+      "ok": true,
+      "count": 1,
+      "error": ""
+    },
+    {
+      "id": "securelist",
+      "name": "Securelist (Kaspersky)",
+      "cat": "research",
+      "url": "https://securelist.com/feed/",
+      "ok": true,
+      "count": 3,
+      "error": ""
+    },
+    {
+      "id": "arcticwolf",
+      "name": "Arctic Wolf Labs",
+      "cat": "research",
+      "url": "https://arcticwolf.com/feed/",
+      "ok": true,
+      "count": 0,
+      "error": ""
     }
   ],
   "items": [
+    {
+      "id": "b699089abf39ca",
+      "title": "Hidden Claude Code data collector used on less than 10% of users",
+      "summary": "Anthropic confirmed that it removed the device-fingerprinting mechanism in Claude Desktop and is deleting all data collected during the test. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-says-hidden-claude-code-data-collector-impacts-10-percent-of-users/",
+      "source": "BleepingComputer",
+      "source_id": "bleeping",
+      "cat": "news",
+      "published": "2026-12-29T14:43:10Z",
+      "cves": [],
+      "tags": [],
+      "score": 25,
+      "severity": "normal"
+    },
+    {
+      "id": "be34ea6aa5a915",
+      "title": "3 AI Adoption Risks That Can Be Corrected — If You Act Now",
+      "summary": "Rapid deployment of AI has expanded enterprise attack surfaces with insecure MCP servers, over-privileged agents, and other issues that threat actors are all too eager to weaponize.",
+      "url": "https://www.darkreading.com/cybersecurity-operations/ai-adoption-risks-corrected-act-now",
+      "source": "Dark Reading",
+      "source_id": "darkreading",
+      "cat": "news",
+      "published": "2026-12-29T14:30:00Z",
+      "cves": [],
+      "tags": [],
+      "score": 25,
+      "severity": "normal"
+    },
+    {
+      "id": "b83171799849a6",
+      "title": "Panic, Prepare & Nothing Happens: The Paradox of Crisis Prevention",
+      "summary": "Y2K’s real lesson was not that nothing failed, but that early action kept failure contained. The post-quantum transition now calls for that same discipline.",
+      "url": "https://www.darkreading.com/cyber-risk/panic-prepare-nothing-paradox-crisis-prevention",
+      "source": "Dark Reading",
+      "source_id": "darkreading",
+      "cat": "news",
+      "published": "2026-12-29T14:00:00Z",
+      "cves": [],
+      "tags": [],
+      "score": 25,
+      "severity": "normal"
+    },
+    {
+      "id": "61da39fb5c3ff4",
+      "title": "Citrix says breach exposed customers’ device management credentials",
+      "summary": "Citrix said an attacker broke into one of its cloud services on Christmas Eve and stole customer data, potentially exposing the passwords and keys organizations use to manage their employees’ phones and laptops.",
+      "url": "https://therecord.media/citrix-cyberattack-breach-cloud",
+      "source": "The Record",
+      "source_id": "record",
+      "cat": "news",
+      "published": "2026-12-29T13:30:00Z",
+      "cves": [],
+      "tags": [],
+      "score": 33,
+      "severity": "normal"
+    },
+    {
+      "id": "2c91eb7e3b6514",
+      "title": "Yale New Haven Health to pay $7 million for cybersecurity failings leading to 2025 breach",
+      "summary": "The attorneys general of New York, Connecticut and Massachusetts alleged that a hacker gained access to the academic health system — and data for about 5.83 million patients — after a firewall engineer temporarily turned off multifactor identification protocols that protected its virtual private network in October…",
+      "url": "https://therecord.media/yale-new-haven-health-to-pay-7-million-for-breach",
+      "source": "The Record",
+      "source_id": "record",
+      "cat": "news",
+      "published": "2026-12-29T13:27:00Z",
+      "cves": [],
+      "tags": [],
+      "score": 29,
+      "severity": "normal"
+    },
+    {
+      "id": "9d293555d7de71",
+      "title": "CISO Conversations: James Blake, CISO of CISOs",
+      "summary": "James Blake is a British – one could say ‘very British’ – cybersecurity expert. The post CISO Conversations: James Blake, CISO of CISOs appeared first on SecurityWeek .",
+      "url": "https://www.securityweek.com/ciso-conversations-james-blake-ciso-of-cisos/",
+      "source": "SecurityWeek",
+      "source_id": "securityweek",
+      "cat": "news",
+      "published": "2026-12-29T13:02:30Z",
+      "cves": [],
+      "tags": [],
+      "score": 25,
+      "severity": "normal"
+    },
+    {
+      "id": "62c2f8f19d5f02",
+      "title": "Red Hat Investigating Ansible Galaxy Hack",
+      "summary": "A zero-day flaw let an attacker run code during collection imports and expose API tokens, GitHub tokens, and admin credentials in public logs. The post Red Hat Investigating Ansible Galaxy Hack appeared first on SecurityWeek .",
+      "url": "https://www.securityweek.com/red-hat-investigating-ansible-galaxy-hack/",
+      "source": "SecurityWeek",
+      "source_id": "securityweek",
+      "cat": "news",
+      "published": "2026-12-29T13:00:19Z",
+      "cves": [],
+      "tags": [],
+      "score": 37,
+      "severity": "normal"
+    },
+    {
+      "id": "64944d28a85cc9",
+      "title": "Russia arrests cybersecurity executive suspected of spying for Ukraine",
+      "summary": "Russia’s Federal Security Service (FSB) said it arrested the head of a Russian cybersecurity company, accusing him of using his professional access to computer networks to spy for Ukraine.",
+      "url": "https://therecord.media/russia-ukraine-cyber-arrest-fsb",
+      "source": "The Record",
+      "source_id": "record",
+      "cat": "news",
+      "published": "2026-12-29T13:00:00Z",
+      "cves": [],
+      "tags": [],
+      "score": 25,
+      "severity": "normal"
+    },
+    {
+      "id": "bed8313f9c3261",
+      "title": "New \"BunkerBuster\" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules",
+      "summary": "A flaw in the Linux kernel can let traffic from the public IPv6 internet reach an SSH service that the server's own firewall blocks, researchers at Ikotas Labs, a security research firm, demonstrated yesterday. The flaw, called BunkerBuster and tracked as CVE-2026-157642, needs its own fix, separate from an earlier…",
+      "url": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html",
+      "source": "The Hacker News",
+      "source_id": "thn",
+      "cat": "news",
+      "published": "2026-12-29T12:46:39Z",
+      "cves": [
+        "CVE-2026-157642"
+      ],
+      "tags": [],
+      "score": 38,
+      "severity": "normal"
+    },
+    {
+      "id": "eae6832c990f56",
+      "title": "Laravel Livewire Patches Critical Flaw That Could Let Unauthenticated Attackers Execute PHP Code",
+      "summary": "Livewire, a full-stack framework for Laravel, has released patches for a critical security flaw that, if successfully exploited, could result in remote code execution. The vulnerability, which does not have a CVE identifier, is tracked by the GitHub Security Advisories (GHSA) identifier GHSA-cj62-77f8-5j8p. It has…",
+      "url": "https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html",
+      "source": "The Hacker News",
+      "source_id": "thn",
+      "cat": "news",
+      "published": "2026-12-29T12:31:15Z",
+      "cves": [],
+      "tags": [],
+      "score": 65,
+      "severity": "high"
+    },
+    {
+      "id": "d9ccec841de65d",
+      "title": "Red Hat takes Ansible Galaxy offline following security breach",
+      "summary": "Red Hat has taken its Ansible Galaxy community hub offline while it investigates a security breach that cybersecurity firm Lava reported over the weekend. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/",
+      "source": "BleepingComputer",
+      "source_id": "bleeping",
+      "cat": "news",
+      "published": "2026-12-29T12:28:42Z",
+      "cves": [],
+      "tags": [],
+      "score": 29,
+      "severity": "normal"
+    },
+    {
+      "id": "4370c708615bc4",
+      "title": "A Defensive Framework to Mitigate Agentic Attacks",
+      "summary": "The intrusion attack no longer needs a person Attackers now hand the whole intrusion to software. Agentic offensive frameworks give AI agents a goal and a set of ordinary hacking tools. The agents scan, try, read the result and try again, day and night, with a planner assigning each one its next job. To understand…",
+      "url": "https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html",
+      "source": "The Hacker News",
+      "source_id": "thn",
+      "cat": "news",
+      "published": "2026-12-29T12:15:11Z",
+      "cves": [],
+      "tags": [],
+      "score": 25,
+      "severity": "normal"
+    },
+    {
+      "id": "5c20871dabb918",
+      "title": "CISA Warns of Active Attacks Exploiting SonicWall, Movable Type and Rocket Software Flaws",
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Monday added three security flaws impacting Six Apart Movable Type, SonicWall Secure Mobile Access 1000 (SMA 1000) series appliances, and Rocket Software Rocket Terminal Emulator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence…",
+      "url": "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html",
+      "source": "The Hacker News",
+      "source_id": "thn",
+      "cat": "news",
+      "published": "2026-12-29T12:03:05Z",
+      "cves": [],
+      "tags": [],
+      "score": 41,
+      "severity": "normal"
+    },
     {
       "id": "605100386dbc99",
       "title": "Scan or Attack? 51 ToolShell Requests Hit My Honeypot [Guest Diary], (Tue, Dec 29th)",
@@ -1061,6 +1326,20 @@
       "severity": "normal"
     },
     {
+      "id": "fd9c32f41659fc",
+      "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+      "summary": "When an internal DNS lookup failed at GitHub, identifying the root cause wasn't always straightforward. A problem in the resolver, authoritative DNS server, or record synchronization system could pro… The post Re-architecting GitHub’s DNS: Building a simpler, more resilient stack appeared first on The GitHub Blog .",
+      "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+      "source": "GitHub Security Blog",
+      "source_id": "github-sec-blog",
+      "cat": "research",
+      "published": "2026-12-28T16:00:00Z",
+      "cves": [],
+      "tags": [],
+      "score": 28,
+      "severity": "normal"
+    },
+    {
       "id": "ef7a1a5b4d10f7",
       "title": "Google Bans Use of Gemini to Crack Encryption Following OpenAI and Anthropic",
       "summary": "Google on Sunday said it has started rolling out safeguards into its latest Gemini artificial intelligence (AI) models to prevent them from being used to crack widely-used cryptographic schemes, following similar moves by Anthropic and OpenAI. To that end, the company has updated its Generative AI Prohibited Use…",
@@ -1134,6 +1413,22 @@
         "paloalto"
       ],
       "score": 46,
+      "severity": "normal"
+    },
+    {
+      "id": "44abdfee4bc2e3",
+      "title": "28th December– Threat Intelligence Report",
+      "summary": "For the latest discoveries in cyber research for the week of 28th December, please download our Threat Intelligence Bulletin. TOP ATTACKS AND BREACHES Cryptocurrency exchange Coinbase confirmed that attackers exploited a platform bug to steal corporate funds. The theft was estimated at $85.6 million across 40…",
+      "url": "https://research.checkpoint.com/2026/28th-december-threat-intelligence-report-2/",
+      "source": "Check Point Research",
+      "source_id": "checkpoint",
+      "cat": "research",
+      "published": "2026-12-28T14:50:18Z",
+      "cves": [],
+      "tags": [
+        "microsoft"
+      ],
+      "score": 40,
       "severity": "normal"
     },
     {
@@ -1258,6 +1553,20 @@
       "severity": "critical"
     },
     {
+      "id": "45946b4a730b4f",
+      "title": "What happens after infection? A look at common C2 communication methods",
+      "summary": "Kaspersky experts looked at how malware talks to C2 servers, from common methods to rare ones: proxies, beaconing, LOLC2, and dead drop resolvers. We explain how these methods are used in real attacks and how to detect them with KATA.",
+      "url": "https://securelist.com/tr/how-malware-communicates-with-c2-servers/122579/",
+      "source": "Securelist (Kaspersky)",
+      "source_id": "securelist",
+      "cat": "research",
+      "published": "2026-12-28T11:00:16Z",
+      "cves": [],
+      "tags": [],
+      "score": 26,
+      "severity": "normal"
+    },
+    {
       "id": "c112095b172cee",
       "title": "UK Telecommunications Company Vodafone Says Digital Business Hit by a Cyberattack",
       "summary": "The company said “limited information” about some customers was accessed and that affected users were told by email. The post UK Telecommunications Company Vodafone Says Digital Business Hit by a Cyberattack appeared first on SecurityWeek .",
@@ -1311,6 +1620,20 @@
       "cves": [],
       "tags": [],
       "score": 30,
+      "severity": "normal"
+    },
+    {
+      "id": "5cd7541798e0e8",
+      "title": "Proofpoint Completes Acquisition of Varonis",
+      "summary": "",
+      "url": "https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-completes-acquisition-varonis",
+      "source": "Proofpoint Threat Insight",
+      "source_id": "proofpoint",
+      "cat": "research",
+      "published": "2026-12-28T06:00:00Z",
+      "cves": [],
+      "tags": [],
+      "score": 22,
       "severity": "normal"
     },
     {
@@ -1642,6 +1965,38 @@
       "severity": "normal"
     },
     {
+      "id": "c10f059314227f",
+      "title": "PAN-SA-2026-0006 Informational Bulletin: Impact assessment of OSS CVEs in PAN-OS (Severity: INFORMATIONAL)",
+      "summary": "",
+      "url": "https://security.paloaltonetworks.com/PAN-SA-2026-0006",
+      "source": "Palo Alto PSIRT",
+      "source_id": "palo-psirt",
+      "cat": "cve",
+      "published": "2026-12-24T10:14:00Z",
+      "cves": [],
+      "tags": [
+        "paloalto"
+      ],
+      "score": 30,
+      "severity": "normal"
+    },
+    {
+      "id": "0fca584551892b",
+      "title": "Detecting OS vulnerabilities: the problems we faced and how we solved them in Kaspersky VM",
+      "summary": "Here's how we built the logic that lets Kaspersky Vulnerability Management detect Windows and Linux vulnerabilities, and the challenges we ran into.",
+      "url": "https://securelist.com/operation-system-vulnerability-management/122477/",
+      "source": "Securelist (Kaspersky)",
+      "source_id": "securelist",
+      "cat": "research",
+      "published": "2026-12-24T08:00:08Z",
+      "cves": [],
+      "tags": [
+        "microsoft"
+      ],
+      "score": 28,
+      "severity": "normal"
+    },
+    {
       "id": "d2d7e756ebeba9",
       "title": "2026 Wrapped: Unit 42 Insights Edition",
       "summary": "Unit 42 recaps its five most popular Insights blogs and offers strategies for security teams planning for 2027. The post 2026 Wrapped: Unit 42 Insights Edition appeared first on Unit 42 .",
@@ -1735,6 +2090,20 @@
       "severity": "normal"
     },
     {
+      "id": "487a124c5476b3",
+      "title": "Cyber Incident Velocity in the Age of AI-Enabled Attackers",
+      "summary": "Vetting the AI-powered attack surge with Wiz Research & CIRT telemetry, public data, and AI capability release timelines.",
+      "url": "https://www.wiz.io/blog/ai-cyber-incident-trends-data",
+      "source": "Wiz Research",
+      "source_id": "wiz",
+      "cat": "cloud",
+      "published": "2026-12-23T16:46:14Z",
+      "cves": [],
+      "tags": [],
+      "score": 10,
+      "severity": "normal"
+    },
+    {
       "id": "2ce0cd81cec8cb",
       "title": "When the Plan Becomes Real: An MSP's Incident Response Playbook",
       "summary": "Your incident response plan is written, but what happens when you actually have to use it? Learn incident response best practices and what MSPs can expect during and after an incident.",
@@ -1746,6 +2115,20 @@
       "cves": [],
       "tags": [],
       "score": 18,
+      "severity": "normal"
+    },
+    {
+      "id": "5c79ff6a91cfff",
+      "title": "Santa’s Second List: Which AI Agents Are Naughty or Nice?",
+      "summary": "How Wiz keeps Santa on schedule this holiday season",
+      "url": "https://www.wiz.io/blog/naughty-nice-list-ai-agents",
+      "source": "Wiz Research",
+      "source_id": "wiz",
+      "cat": "cloud",
+      "published": "2026-12-23T13:45:55Z",
+      "cves": [],
+      "tags": [],
+      "score": 10,
       "severity": "normal"
     },
     {
@@ -1765,6 +2148,20 @@
       "tags": [],
       "score": 55,
       "severity": "high"
+    },
+    {
+      "id": "da7695acea4258",
+      "title": "The signed checkpoint that told two different stories: the Verus-Ethereum incident",
+      "summary": "A Kaspersky GERT expert describes the Web3 incident: how valid notary signatures, different parsers, and weak value checks in the Verus-Ethereum bridge led to millions in losses.",
+      "url": "https://securelist.com/a-dfir-look-on-the-verus-ethereum-cross-chain-incident/122509/",
+      "source": "Securelist (Kaspersky)",
+      "source_id": "securelist",
+      "cat": "research",
+      "published": "2026-12-23T10:00:34Z",
+      "cves": [],
+      "tags": [],
+      "score": 18,
+      "severity": "normal"
     },
     {
       "id": "148d684ced81d1",
@@ -1913,6 +2310,43 @@
       ],
       "score": 100,
       "severity": "critical"
+    },
+    {
+      "id": "5a1a2dfba343cf",
+      "title": "CVE-2026-109618 Impact of Critical Vulnerabilities in PHP (CVE-2026-109618, CVE-2026-109619) on Palo Alto Networks Products (Severity: CRITICAL)",
+      "summary": "",
+      "url": "https://security.paloaltonetworks.com/CVE-2026-109618",
+      "source": "Palo Alto PSIRT",
+      "source_id": "palo-psirt",
+      "cat": "cve",
+      "published": "2026-12-23T00:00:00Z",
+      "cves": [
+        "CVE-2026-109618",
+        "CVE-2026-109619"
+      ],
+      "tags": [
+        "paloalto"
+      ],
+      "score": 46,
+      "severity": "normal"
+    },
+    {
+      "id": "4490e418e8c736",
+      "title": "CVE-2026-111497 Portfolio Status: Impact of Brotli Vulnerability (CVE-2026-111497) on Palo Alto Networks Products (Severity: CRITICAL)",
+      "summary": "",
+      "url": "https://security.paloaltonetworks.com/CVE-2026-111497",
+      "source": "Palo Alto PSIRT",
+      "source_id": "palo-psirt",
+      "cat": "cve",
+      "published": "2026-12-23T00:00:00Z",
+      "cves": [
+        "CVE-2026-111497"
+      ],
+      "tags": [
+        "paloalto"
+      ],
+      "score": 43,
+      "severity": "normal"
     },
     {
       "id": "48f9136918e4b4",
@@ -2076,6 +2510,20 @@
       "severity": "high"
     },
     {
+      "id": "dbd5e947011a76",
+      "title": "What if your data analytics agent can learn in between requests?",
+      "summary": "This is a first step toward a self-improving analytics agent. The post What if your data analytics agent can learn in between requests? appeared first on The GitHub Blog .",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+      "source": "GitHub Security Blog",
+      "source_id": "github-sec-blog",
+      "cat": "research",
+      "published": "2026-12-22T16:00:00Z",
+      "cves": [],
+      "tags": [],
+      "score": 18,
+      "severity": "normal"
+    },
+    {
       "id": "a9c81dd8ebe701",
       "title": "Hunting AI agent abuse with NVIDIA OpenShell and Elastic Security",
       "summary": "Follow an AI agent request through NVIDIA OpenShell policy and see which audit fields Elastic Security uses to detect signs of AI agent abuse, including blocked API writes and suspicious egress.",
@@ -2090,25 +2538,6 @@
       ],
       "score": 18,
       "severity": "normal"
-    },
-    {
-      "id": "cf9436cdbd7c17",
-      "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
-      "summary": "CISA has added two new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-138442 ServiceNow AI Platform Unsafe Reflection Vulnerability CVE-2026-145459 Apple iOS and iPadOS SQL Injection Vulnerability These types of vulnerabilities are a frequent…",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
-      "source": "CISA Advisories",
-      "source_id": "cisa-adv",
-      "cat": "cve",
-      "published": "2026-12-22T12:00:00Z",
-      "cves": [
-        "CVE-2026-138442",
-        "CVE-2026-145459"
-      ],
-      "tags": [
-        "waf-web"
-      ],
-      "score": 52,
-      "severity": "high"
     }
   ]
 }
