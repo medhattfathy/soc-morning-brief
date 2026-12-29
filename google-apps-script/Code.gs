@@ -15,12 +15,16 @@
  *       A) Built-in Apps Script Time-Driven Triggers calling sendLatestDigestFromGitHub() (Zero GitHub Secrets!)
  *       B) GitHub Actions POSTing { action: "broadcast", token: ADMIN_TOKEN, subject, html }
  *
- * Security:
- *   - No secrets hardcoded in this file (reads ADMIN_TOKEN from Script Properties if using Mode B)
- *   - LockService prevents duplicate race-condition rows
- *   - SHA-256 hashed confirm/unsubscribe tokens + constant-time equality check
- *   - Google Sheets formula-injection protection on stored strings
- *   - doGet() never leaks subscriber emails or tokens
+ *   - Dual mail provider (automatic!):
+ *       * Default: Gmail (MailApp, 100 emails/day free)
+ *       * Optional upgrade: set BREVO_API_KEY + BREVO_FROM_EMAIL in Script Properties
+ *         to switch automatically to Brevo API v3 (300 emails/day free, no custom domain needed!)
+ *   - Security:
+ *       * No secrets hardcoded in this file (reads BREVO_API_KEY / BREVO_FROM_EMAIL / ADMIN_TOKEN from Script Properties)
+ *       * LockService prevents duplicate race-condition rows
+ *       * SHA-256 hashed confirm/unsubscribe tokens + constant-time equality check
+ *       * Google Sheets formula-injection protection on stored strings
+ *       * doGet() never leaks subscriber emails, API keys, or tokens
  */
 
 var CONFIG = {
@@ -32,7 +36,8 @@ var CONFIG = {
   MAX_EMAIL_LEN: 254,
   PENDING_TTL_HOURS: 48,
   EMAIL_COOLDOWN_SEC: 600,       // 10 min per-email resend cooldown
-  MAX_PENDING_EMAILS_DAY: 30,    // protect daily Gmail quota from spam floods
+  MAX_PENDING_EMAILS_DAY: 30,    // Gmail default; automatically 60 when Brevo is enabled
+  MAX_PENDING_BREVO_DAY: 60,
 };
 
 var HEADERS = ["Email", "Language", "SubscribedAt", "TokenHash", "Status", "LastSentAt", "Source"];
@@ -50,6 +55,7 @@ var BLOCKED_DOMAINS = {
 function setupSheet() {
   var sheet = getSheet_();
   Logger.log("Sheet ready: " + sheet.getName() + " | Rows: " + sheet.getLastRow());
+  Logger.log("Mail provider: " + getMailProvider_());
   Logger.log("Remaining daily Gmail quota: " + MailApp.getRemainingDailyQuota());
 }
 
@@ -97,12 +103,14 @@ function doGet(e) {
     return handleUnsubscribe_(params.email, params.token);
   }
   var sheet = getSheet_();
+  var provider = getMailProvider_();
   return jsonOut_({
     ok: true,
     service: "soc-morning-brief-gas",
+    provider: provider,
     active_subscribers: countByStatus_(sheet, "active"),
     pending_subscribers: countByStatus_(sheet, "pending"),
-    remaining_daily_quota: MailApp.getRemainingDailyQuota(),
+    remaining_daily_quota: provider === "brevo" ? "300/day (Brevo)" : MailApp.getRemainingDailyQuota(),
     double_opt_in: true,
   });
 }
@@ -155,10 +163,12 @@ function handleSubscribe_(payload) {
       }
     }
 
-    // Protect daily Gmail quota from spam floods of fake-looking real domains
+    // Protect daily mail quota from spam floods of fake-looking real domains
+    var provider = getMailProvider_();
+    var pendingCap = provider === "brevo" ? CONFIG.MAX_PENDING_BREVO_DAY : CONFIG.MAX_PENDING_EMAILS_DAY;
     var dayKey = "pcnt_" + Utilities.formatDate(new Date(), "UTC", "yyyyMMdd");
     var sentToday = parseInt(cache.get(dayKey) || "0", 10);
-    if (sentToday >= CONFIG.MAX_PENDING_EMAILS_DAY || MailApp.getRemainingDailyQuota() <= 0) {
+    if (sentToday >= pendingCap || !hasSendQuota_(provider)) {
       return jsonOut_({ ok: false, error: "rate_limited" });
     }
 
@@ -281,9 +291,10 @@ function broadcastDigest_(subject, htmlBody) {
     var sheet = getSheet_();
     pruneExpiredPending_(sheet);
 
+    var provider = getMailProvider_();
     var lastRow = sheet.getLastRow();
     if (lastRow < 2) {
-      return { ok: true, sent: 0, skipped: 0, total_active: 0, remaining_quota: MailApp.getRemainingDailyQuota() };
+      return { ok: true, provider: provider, sent: 0, skipped: 0, total_active: 0, remaining_quota: provider === "brevo" ? "300/day (Brevo)" : MailApp.getRemainingDailyQuota() };
     }
 
     var values = sheet.getRange(2, 1, lastRow - 1, HEADERS.length).getValues();
@@ -298,7 +309,7 @@ function broadcastDigest_(subject, htmlBody) {
       if (status !== "active" || !isValidEmail_(email)) continue;
       totalActive++;
 
-      if (MailApp.getRemainingDailyQuota() <= 0) {
+      if (!hasSendQuota_(provider)) {
         skippedQuota++;
         continue;
       }
@@ -313,12 +324,12 @@ function broadcastDigest_(subject, htmlBody) {
       var plain = "SOC Morning Brief\nView online: " + CONFIG.SITE_URL + "\nUnsubscribe: " + unsubUrl;
 
       try {
-        MailApp.sendEmail({
+        sendEmail_({
           to: email,
           subject: subject,
           body: plain,
           htmlBody: personalizedHtml,
-          name: CONFIG.SENDER_NAME,
+          unsubUrl: unsubUrl,
         });
         sheet.getRange(i + 2, 4).setValue(safeCell_(unsubHash));
         sheet.getRange(i + 2, 6).setValue(safeCell_(nowIso));
@@ -330,11 +341,12 @@ function broadcastDigest_(subject, htmlBody) {
 
     return {
       ok: true,
+      provider: provider,
       sent: sent,
       failed: failed,
       skipped_quota: skippedQuota,
       total_active: totalActive,
-      remaining_quota: MailApp.getRemainingDailyQuota(),
+      remaining_quota: provider === "brevo" ? "300/day (Brevo)" : MailApp.getRemainingDailyQuota(),
     };
   } finally {
     lock.releaseLock();
@@ -392,11 +404,68 @@ function sendConfirmEmail_(email, lang, rawToken) {
     ? "أكّد اشتراكك في نشرة الـ SOC اليومية:\n" + confirmUrl + "\nلو مطلبتش الاشتراك تجاهل الرسالة."
     : "Confirm your SOC Morning Brief subscription:\n" + confirmUrl + "\nIf you didn't request this, ignore this email.";
 
-  MailApp.sendEmail({
+  sendEmail_({
     to: email,
     subject: subject,
     body: plain,
     htmlBody: html,
+  });
+}
+
+/**
+ * Dual-provider mail sender:
+ *   - Uses Brevo API v3 (300/day free, no custom domain needed) when BOTH Script Properties are set:
+ *       BREVO_API_KEY     (from Brevo -> SMTP & API -> API Keys)
+ *       BREVO_FROM_EMAIL  (verified sender email in Brevo)
+ *   - Otherwise falls back cleanly to Gmail MailApp (100/day free).
+ */
+function getMailProvider_() {
+  var props = PropertiesService.getScriptProperties();
+  var key = String(props.getProperty("BREVO_API_KEY") || "").trim();
+  var from = String(props.getProperty("BREVO_FROM_EMAIL") || "").trim();
+  return (key && from) ? "brevo" : "gmail";
+}
+
+function hasSendQuota_(provider) {
+  if (provider === "brevo") return true;
+  return MailApp.getRemainingDailyQuota() > 0;
+}
+
+function sendEmail_(opts) {
+  var props = PropertiesService.getScriptProperties();
+  var apiKey = String(props.getProperty("BREVO_API_KEY") || "").trim();
+  var fromEmail = String(props.getProperty("BREVO_FROM_EMAIL") || "").trim();
+
+  if (apiKey && fromEmail) {
+    var payload = {
+      sender: { name: CONFIG.SENDER_NAME, email: fromEmail },
+      to: [{ email: opts.to }],
+      subject: opts.subject,
+      htmlContent: opts.htmlBody,
+      textContent: opts.body,
+    };
+    if (opts.unsubUrl) {
+      payload.headers = { "List-Unsubscribe": "<" + opts.unsubUrl + ">" };
+    }
+    var resp = UrlFetchApp.fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "post",
+      contentType: "application/json",
+      headers: { accept: "application/json", "api-key": apiKey },
+      payload: JSON.stringify(payload),
+      muteHttpExceptions: true,
+    });
+    var code = resp.getResponseCode();
+    if (code < 200 || code >= 300) {
+      throw new Error("Brevo HTTP " + code + ": " + String(resp.getContentText() || "").slice(0, 200));
+    }
+    return;
+  }
+
+  MailApp.sendEmail({
+    to: opts.to,
+    subject: opts.subject,
+    body: opts.body,
+    htmlBody: opts.htmlBody,
     name: CONFIG.SENDER_NAME,
   });
 }

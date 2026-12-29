@@ -68,5 +68,17 @@ Commit and push to `main`. GitHub Pages automatically deploys the live Subscribe
 
 ---
 
+## Optional Upgrade: 300 Emails/Day Free via Brevo (Zero Code Change!)
+The same Apps Script automatically switches from Gmail (`100/day`) to **Brevo API v3 (`300/day`, free forever, no custom domain needed)** as soon as you add two Script Properties:
+1. Sign up free at [brevo.com](https://www.brevo.com/) (**Sign up free** — skip paid plans).
+2. Verify your Gmail address under **Senders, Domains & Dedicated IPs → Senders**.
+3. Create an API key under **SMTP & API → API Keys** *(never commit or paste it in chat!)*.
+4. In **Apps Script → Project Settings → Script Properties**, add:
+   - `BREVO_API_KEY` = your Brevo API key
+   - `BREVO_FROM_EMAIL` = your verified sender Gmail address
+5. Open your Web App `/exec` URL — JSON now shows `"provider": "brevo"`!
+
+---
+
 ## Optional Fallback: Direct SMTP
 To send digests solely to your own inbox or a small team via GitHub Actions, set `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`, and `DIGEST_TO` (plus optional `SMTP_PORT`, `DIGEST_FROM`) in GitHub Secrets.
