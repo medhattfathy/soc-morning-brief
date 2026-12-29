@@ -429,20 +429,55 @@ window.BRIEF_CONFIG = {
     const t = tr();
     const byId = new Map((data.items || []).map((x) => [x.id, x]));
     const tops = (data.top_ids || []).map((id) => byId.get(id)).filter(Boolean);
-    $("topGrid").innerHTML = tops.length
-      ? tops.map((it, idx) => {
-          const sevCls = it.severity === "critical" ? "crit" : it.severity === "high" ? "high" : "";
-          const badge = it.severity === "critical" ? `<span class="pill crit">${t.sevCrit}</span>` : it.severity === "high" ? `<span class="pill high">${t.sevHigh}</span>` : "";
-          const rank = String(idx + 1).padStart(2, "0");
-          return `<div class="top-item ${sevCls}">
-            <div class="top-rank">${rank}</div>
-            <div class="top-body">
-              <a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
-              <div class="top-meta">${badge}<span>${esc(it.source)}</span><span class="dot">·</span><span>${esc(relTime(it.published))}</span></div>
-            </div>
-          </div>`;
-        }).join("")
-      : `<div class="empty">${t.emptyTop}</div>`;
+    const box = $("topGrid");
+    if (!tops.length) {
+      box.className = "";
+      box.innerHTML = `<div class="empty">${t.emptyTop}</div>`;
+      return;
+    }
+    const hero = tops[0];
+    const side = tops.slice(1, 5);
+    const more = tops.slice(5, 10);
+    const badgeFor = (it) => it.severity === "critical"
+      ? `<span class="pill crit">${t.sevCrit}</span>`
+      : it.severity === "high"
+      ? `<span class="pill high">${t.sevHigh}</span>`
+      : "";
+    const heroCls = hero.severity === "high" ? " is-high" : "";
+    const heroCves = (hero.cves || []).slice(0, 3).map((c) => `<a class="pill cve" href="https://nvd.nist.gov/vuln/detail/${encodeURIComponent(c)}" target="_blank" rel="noopener">${esc(c)}</a>`).join("");
+    const sideHtml = side.map((it, i) => {
+      const sevCls = it.severity === "critical" ? "crit" : it.severity === "high" ? "high" : "";
+      const rank = String(i + 2).padStart(2, "0");
+      return `<div class="side-item ${sevCls}">
+        <div class="top-rank">${rank}</div>
+        <div class="side-body">
+          <a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
+          <div class="top-meta">${badgeFor(it)}<span>${esc(it.source)}</span><span class="dot">·</span><span>${esc(relTime(it.published))}</span></div>
+        </div>
+      </div>`;
+    }).join("");
+    const moreHtml = more.length ? `<div class="lead-more">${more.map((it, i) => {
+      const sevCls = it.severity === "critical" ? "crit" : it.severity === "high" ? "high" : "";
+      const rank = String(i + 6).padStart(2, "0");
+      return `<div class="mini-item ${sevCls}">
+        <div class="mini-head"><span class="top-rank">${rank}</span><span>${esc(relTime(it.published))}</span></div>
+        <a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
+        <div class="top-meta">${badgeFor(it)}<span>${esc(it.source)}</span></div>
+      </div>`;
+    }).join("")}</div>` : "";
+    box.className = "";
+    box.innerHTML = `<div class="lead-layout">
+      <article class="hero-card${heroCls}">
+        <div class="hero-meta">${badgeFor(hero)}<strong>${esc(hero.source)}</strong><span class="dot">·</span><span>${esc(relTime(hero.published))}</span></div>
+        <h3 class="hero-title"><a href="${esc(hero.url)}" target="_blank" rel="noopener">${esc(hero.title)}</a></h3>
+        ${hero.summary ? `<p class="hero-sum">${esc(hero.summary)}</p>` : ""}
+        <div class="hero-foot">
+          <div class="nc-tags">${heroCves}</div>
+          <a class="hero-read" href="${esc(hero.url)}" target="_blank" rel="noopener">${t.readSrc}</a>
+        </div>
+      </article>
+      <div class="side-stack">${sideHtml}</div>
+    </div>${moreHtml}`;
   }
 
   function renderStackChips() {
@@ -649,7 +684,7 @@ window.BRIEF_CONFIG = {
   $("toggleTopBtn").onclick = () => {
     const g = $("topGrid");
     const hide = g.style.display !== "none";
-    g.style.display = hide ? "none" : "grid";
+    g.style.display = hide ? "none" : "block";
     $("toggleTopBtn").textContent = hide ? tr().show : tr().hide;
   };
 
