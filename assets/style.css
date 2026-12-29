@@ -306,35 +306,41 @@ body.is-rtl .section-head h2 { font-family: var(--ar); font-size: 18px; letter-s
   margin-bottom: 9px;
 }
 .cve-strip-hint { font-size: 11px; color: var(--muted); }
-.cve-strip { display: flex; flex-wrap: wrap; gap: 6px; }
+.cve-strip { display: flex; flex-wrap: wrap; gap: 7px; }
 .cve-trend-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 27px;
-  padding: 0 9px;
-  border-radius: 5px;
-  border: 1px solid var(--border);
+  gap: 7px;
+  height: 31px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
   background: var(--surface);
-  color: var(--text-2);
+  color: var(--text);
   font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 500;
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
   direction: ltr;
-  transition: border-color .12s, color .12s, background .12s;
+  transition: border-color .12s, color .12s, background .12s, transform .08s;
 }
-.cve-trend-btn:hover { border-color: var(--border-strong); color: var(--text); background: var(--surface-hover); }
-.cve-trend-btn.is-kev { border-color: var(--crit-line); background: var(--crit-bg); color: var(--crit); }
-.cve-trend-btn.is-crit { border-color: var(--high-line); color: var(--high); }
-.cve-trend-btn.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.cve-trend-btn:hover { border-color: var(--text); background: var(--surface-hover); }
+.cve-trend-btn:active { transform: translateY(1px); }
+.cve-trend-btn.is-kev { border-color: #dc2626; background: rgba(220, 38, 38, 0.14); color: #ff6b72; }
+body.light .cve-trend-btn.is-kev { border-color: #dc2626; background: #fef2f2; color: #991b1b; }
+.cve-trend-btn.is-crit { border-color: rgba(245, 165, 36, 0.55); background: rgba(245, 165, 36, 0.12); color: #fbbf24; }
+body.light .cve-trend-btn.is-crit { border-color: #d97706; background: #fffbeb; color: #92400e; }
+.cve-trend-btn.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
 .cve-trend-btn .cve-meta {
   font-size: 9.5px;
   font-weight: 700;
-  opacity: .8;
-  padding-left: 5px;
-  border-left: 1px solid currentColor;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  letter-spacing: 0.04em;
 }
+.cve-trend-btn.is-kev .cve-meta { background: #dc2626; color: #ffffff; }
+.cve-trend-btn.active .cve-meta { background: var(--accent-ink); color: var(--accent); }
 
 /* ---------- EXPORT MODAL ---------- */
 .export-grid {

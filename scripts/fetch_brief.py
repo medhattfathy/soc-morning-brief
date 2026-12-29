@@ -358,16 +358,30 @@ def build_email_html(brief: dict[str, Any]) -> str:
     top_cves = sorted(cve_counts.items(), key=lambda kv: (kv[1]["kev"], kv[1]["count"], kv[1]["crit"]), reverse=True)[:6]
     cve_bar_html = ""
     if top_cves:
-        chips = " ".join(
-            f'<a href="https://nvd.nist.gov/vuln/detail/{html.escape(c)}" style="display:inline-block;padding:3px 8px;margin:0 4px 5px 0;'
-            f'border:1px solid {"#f5c2c7" if meta["kev"] else "#e2e0d8"};background:{"#fef2f2" if meta["kev"] else "#f7f6f2"};'
-            f'color:{"#b91c1c" if meta["kev"] else "#27272a"};border-radius:4px;font-family:Consolas,Menlo,monospace;font-size:11px;text-decoration:none">'
-            f'{html.escape(c)}{" · KEV" if meta["kev"] else ""}</a>'
-            for c, meta in top_cves
-        )
+        chip_parts = []
+        for c, meta in top_cves:
+            is_k = meta["kev"]
+            bdr = "#dc2626" if is_k else "#27272a"
+            bg = "#fef2f2" if is_k else "#f4f4f5"
+            fg = "#991b1b" if is_k else "#18181b"
+            kev_badge = (
+                '<span style="display:inline-block;background:#dc2626;color:#ffffff;font-size:10px;'
+                'font-weight:700;padding:1px 5px;border-radius:3px;margin-left:7px;letter-spacing:0.5px;'
+                'vertical-align:middle">KEV</span>'
+                if is_k else ""
+            )
+            chip_parts.append(
+                f'<a href="https://nvd.nist.gov/vuln/detail/{html.escape(c)}" '
+                f'style="display:inline-block;padding:6px 12px;margin:0 7px 7px 0;'
+                f'border:1px solid {bdr};background:{bg};color:{fg};border-radius:6px;'
+                f'font-family:Consolas,Menlo,monospace;font-size:12px;font-weight:700;'
+                f'line-height:1.25;text-decoration:none;vertical-align:middle">'
+                f'{html.escape(c)}{kev_badge}</a>'
+            )
+        chips = " ".join(chip_parts)
         cve_bar_html = f"""
-        <tr><td style="padding:14px 24px 10px;background:#faf9f6;border-bottom:1px solid #e4e2da">
-          <div style="font-family:Consolas,Menlo,monospace;font-size:10px;font-weight:700;letter-spacing:1.4px;color:#73767e;margin-bottom:8px">TRENDING CVES</div>
+        <tr><td style="padding:16px 24px 12px;background:#faf9f6;border-bottom:1px solid #e4e2da">
+          <div style="font-family:Consolas,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:1.3px;color:#b91c1c;margin-bottom:10px">&#9679;&nbsp;TRENDING CVES</div>
           <div>{chips}</div>
         </td></tr>"""
 
