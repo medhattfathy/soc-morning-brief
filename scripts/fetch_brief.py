@@ -145,6 +145,8 @@ def detect_signals(title: str, summary: str, feed_id: str) -> list[str]:
         sigs.append("rule")
     if POC_RE.search(blob):
         sigs.append("poc")
+    if re.search(r"ransomware:\s*known", blob, re.IGNORECASE):
+        sigs.append("ransom")
     return sigs
 
 
@@ -269,6 +271,7 @@ def parse_cisa_kev(data: bytes, feed: dict[str, str], now: dt.datetime) -> list[
             "published": pub.isoformat().replace("+00:00", "Z"),
             "cves": [cve] if cve else [],
             "tags": tags,
+            "signals": detect_signals(title, summary, feed["id"]),
             "score": score,
             "severity": sev,
         })

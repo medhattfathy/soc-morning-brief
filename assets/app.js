@@ -29,7 +29,7 @@ window.BRIEF_CONFIG = {
       sub: 'by <a href="https://medhattfathy.github.io/" target="_blank" rel="noopener">Medhat Fathy</a> · Site updates hourly · Daily email at 06:00 Cairo',
       copyBrief: "Export",
       cveTrendLbl: "TRENDING CVES",
-      cveTrendHint: "Click any CVE to filter across all 37 sources",
+      cveTrendHint: "Click to filter",
       expTitle: "Export & Shift Handover",
       expNote: "Copy the top 10 brief formatted for your team chat, wiki, or SOC handover — or subscribe via RSS.",
       expMd: "Copy Markdown",
@@ -62,6 +62,8 @@ window.BRIEF_CONFIG = {
       toastExec: "Executive summary copied!",
       badgeRule: "RULE",
       badgePoc: "PoC",
+      badgeRansom: "RANSOMWARE",
+      srcFilterLbl: "Source",
       subscribe: "Subscribe",
       sources: "Sources",
       theme: "Light",
@@ -136,7 +138,7 @@ window.BRIEF_CONFIG = {
       sub: 'إعداد <a href="https://medhattfathy.github.io/" target="_blank" rel="noopener">Medhat Fathy</a> · الموقع بيتحدّث كل ساعة · الإيميل مرة يوميًا (6 ص القاهرة)',
       copyBrief: "تصدير / مشاركة",
       cveTrendLbl: "أهم الـ CVEs",
-      cveTrendHint: "اضغط على أي CVE للفلترة في كل الـ 37 مصدر",
+      cveTrendHint: "اضغط للفلترة",
       expTitle: "تصدير و Shift Handover",
       expNote: "انسخ أهم 10 أخبار بصيغة جاهزة لـ Slack أو Teams أو Notion — أو اشترك بالـ RSS.",
       expMd: "نسخ Markdown",
@@ -169,6 +171,8 @@ window.BRIEF_CONFIG = {
       toastExec: "تم نسخ ملخص الأسبوع!",
       badgeRule: "RULE",
       badgePoc: "PoC",
+      badgeRansom: "RANSOMWARE",
+      srcFilterLbl: "المصدر",
       subscribe: "اشترك بالإيميل",
       sources: "المصادر",
       theme: "فاتح",
@@ -266,7 +270,7 @@ window.BRIEF_CONFIG = {
   let savedSet = loadSet(SAVE_KEY);
   let watchlist = [];
   try { const wl = JSON.parse(localStorage.getItem(WATCH_KEY) || "[]"); if (Array.isArray(wl)) watchlist = wl.filter(Boolean).map((x) => String(x).trim()).filter(Boolean); } catch {}
-  let state = { win: "24", cat: "all", tag: "", onlyWatch: false, onlyCrit: false, onlyCve: false, q: "", sort: "score", compact: false, hideRead: false };
+  let state = { win: "24", cat: "all", tag: "", sourceId: "", sourceName: "", onlyWatch: false, onlyCrit: false, onlyCve: false, q: "", sort: "score", compact: false, hideRead: false };
 
   function saveWatchlist() { try { localStorage.setItem(WATCH_KEY, JSON.stringify(watchlist)); } catch {} }
   function itemBlob(it) { return `${it.title} ${it.summary} ${it.source} ${(it.cves || []).join(" ")} ${(it.tags || []).join(" ")}`.toLowerCase(); }
@@ -280,6 +284,7 @@ window.BRIEF_CONFIG = {
     const txt = `${it.title || ""} ${it.summary || ""}`;
     if (it.source_id === "sigma-rel" || RULE_RE.test(txt)) out.add("rule");
     if (POC_RE.test(txt)) out.add("poc");
+    if (/ransomware:\s*known/i.test(txt)) out.add("ransom");
     return Array.from(out);
   }
 
@@ -379,6 +384,7 @@ window.BRIEF_CONFIG = {
         if (ep && (now - ep) > hrs * 3600000) return false;
       }
       if (state.cat !== "all" && it.cat !== state.cat) return false;
+      if (state.sourceId && it.source_id !== state.sourceId) return false;
       if (!ignoreTag && state.tag && !(it.tags || []).includes(state.tag)) return false;
       if (!ignoreTag && state.onlyWatch && !matchesWatchlist(it)) return false;
       if (state.onlyCrit && it.severity !== "critical") return false;
@@ -396,10 +402,19 @@ window.BRIEF_CONFIG = {
 
   function renderStats() {
     const st = data.stats || {};
-    $("stTotal").textContent = st.total ?? data.items.length;
-    $("st24h").textContent = st.last_24h ?? 0;
-    $("stCrit").textContent = st.critical ?? 0;
-    $("stCves").textContent = st.cves ?? 0;
+    const items = data.items || [];
+    const now = Date.now();
+    // Live client-side 24h count so KPI always matches the rendered list exactly
+    const live24h = items.filter((it) => {
+      const ep = Date.parse(it.published || "");
+      return !ep || (now - ep) <= 24 * 3600000;
+    }).length;
+    const liveCrit = items.filter((it) => it.severity === "critical").length;
+    const liveCves = new Set(items.flatMap((it) => it.cves || [])).size;
+    $("stTotal").textContent = items.length;
+    $("st24h").textContent = live24h;
+    $("stCrit").textContent = liveCrit;
+    $("stCves").textContent = liveCves;
     $("stSaved").textContent = savedSet.size;
     $("stSources").textContent = `${st.sources_ok ?? 0}/${st.sources_total ?? 0}`;
     $("stUpdated").textContent = data.generated_at ? relTime(data.generated_at) : "—";
@@ -440,10 +455,15 @@ window.BRIEF_CONFIG = {
     const wlChip = (watchlist.length && (watchCount > 0 || state.onlyWatch))
       ? `<button type="button" class="chip wl-chip ${state.onlyWatch ? "active" : ""}" id="wlFilterChip">${t.wlChip}<span class="cnt">${watchCount}</span></button>`
       : "";
-    $("stackChips").innerHTML = `<span style="font-size:11px;color:var(--muted)">${t.stackLabel}</span>` + wlChip +
+    const srcChip = state.sourceId
+      ? `<button type="button" class="chip active" id="srcFilterChip">${esc(t.srcFilterLbl)}: ${esc(state.sourceName || state.sourceId)} ×</button>`
+      : "";
+    $("stackChips").innerHTML = `<span style="font-size:11px;color:var(--muted)">${t.stackLabel}</span>` + srcChip + wlChip +
       (keys.length
         ? keys.map((k) => `<button type="button" class="chip ${state.tag === k ? "active" : ""}" data-tag="${k}">${esc(STACK_LABELS[k])}<span class="cnt">${counts[k] || 0}</span></button>`).join("")
-        : (wlChip ? "" : `<span style="font-size:11px;color:var(--muted);opacity:.7">—</span>`));
+        : ((wlChip || srcChip) ? "" : `<span style="font-size:11px;color:var(--muted);opacity:.7">—</span>`));
+    const sc = $("srcFilterChip");
+    if (sc) sc.onclick = () => { state.sourceId = ""; state.sourceName = ""; renderAll(); };
     const wc = $("wlFilterChip");
     if (wc) wc.onclick = () => { state.onlyWatch = !state.onlyWatch; renderAll(); };
     $("stackChips").querySelectorAll("[data-tag]").forEach((b) => {
@@ -457,7 +477,7 @@ window.BRIEF_CONFIG = {
     const grid = $("newsGrid");
     grid.classList.toggle("compact", state.compact);
     $("shownCount").textContent = t.items(list.length);
-    const hasFilter = state.cat !== "all" || state.tag || state.onlyWatch || state.onlyCrit || state.onlyCve || state.q || state.hideRead;
+    const hasFilter = state.cat !== "all" || state.tag || state.sourceId || state.onlyWatch || state.onlyCrit || state.onlyCve || state.q || state.hideRead;
     $("resetFiltersBtn").style.display = hasFilter ? "inline-block" : "none";
 
     grid.innerHTML = list.length
@@ -469,13 +489,14 @@ window.BRIEF_CONFIG = {
           const sevCls = it.severity === "critical" ? "crit" : it.severity === "high" ? "high" : "";
           const sevPill = it.severity === "critical" ? `<span class="pill crit">${t.sevCrit}</span>` : it.severity === "high" ? `<span class="pill high">${t.sevHigh}</span>` : "";
           const watchPill = isWatched ? `<span class="pill watch">${t.wlBadge}</span>` : "";
+          const ransomPill = sigs.includes("ransom") ? `<span class="pill ransom">${t.badgeRansom}</span>` : "";
           const rulePill = sigs.includes("rule") ? `<span class="pill rule">${t.badgeRule}</span>` : "";
           const pocPill = sigs.includes("poc") ? `<span class="pill poc">${t.badgePoc}</span>` : "";
           const cvePills = (it.cves || []).slice(0, 4).map((c) => `<a class="pill cve" href="https://nvd.nist.gov/vuln/detail/${encodeURIComponent(c)}" target="_blank" rel="noopener">${esc(c)}</a>`).join("");
           const tagPills = (it.tags || []).slice(0, 3).map((tg) => `<span class="pill info">${esc(STACK_LABELS[tg] || tg)}</span>`).join("");
           return `<article class="news-card ${sevCls} ${isWatched ? "is-watched" : ""} ${isRead ? "read" : ""}" data-id="${esc(it.id)}">
             <div class="nc-head">
-              <span style="display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap">${watchPill}${sevPill}${rulePill}${pocPill}<strong>${esc(it.source)}</strong> · ${esc(t.cats[it.cat] || it.cat)}</span>
+              <span style="display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap">${watchPill}${ransomPill}${sevPill}${rulePill}${pocPill}<strong>${esc(it.source)}</strong> · ${esc(t.cats[it.cat] || it.cat)}</span>
               <span>${esc(relTime(it.published))}</span>
             </div>
             <div class="nc-title"><a href="${esc(it.url)}" target="_blank" rel="noopener" data-read="${esc(it.id)}">${esc(it.title)}</a></div>
@@ -531,11 +552,21 @@ window.BRIEF_CONFIG = {
     const ok = srcs.filter((s) => s.ok).length;
     $("srcHealthCount").textContent = `${ok}/${srcs.length}`;
     $("sourcesBody").innerHTML = srcs.map((s) => `<tr>
-      <td><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></td>
+      <td><button type="button" class="src-filter-btn" data-srcid="${esc(s.id)}" data-srcname="${esc(s.name)}" title="Filter feed to ${esc(s.name)}">${esc(s.name)}</button><a class="src-ext" href="${esc(s.url)}" target="_blank" rel="noopener" title="Open RSS feed">↗</a></td>
       <td>${esc(t.cats[s.cat] || s.cat)}</td>
-      <td>${s.ok ? `<span class="pill" style="color:var(--green)">${t.stOk}</span>` : `<span class="pill crit" title="${esc(s.error || "")}">${t.stFail}</span>`}</td>
-      <td style="font-family:var(--mono)">${s.count ?? 0}</td>
+      <td>${s.ok ? `<span class="pill rule">${t.stOk}</span>` : `<span class="pill crit" title="${esc(s.error || "")}">${t.stFail}</span>`}</td>
+      <td class="mono">${s.count ?? 0}</td>
     </tr>`).join("");
+    $("sourcesBody").querySelectorAll("[data-srcid]").forEach((b) => {
+      b.onclick = () => {
+        state.sourceId = b.dataset.srcid;
+        state.sourceName = b.dataset.srcname;
+        state.win = "168";
+        state.cat = "all";
+        closeModals();
+        renderAll();
+      };
+    });
   }
 
   function renderTrendingCves() {
@@ -608,7 +639,7 @@ window.BRIEF_CONFIG = {
   $("sortSel").onchange = (e) => { state.sort = e.target.value; renderList(); };
   $("viewModeBtn").onclick = () => { state.compact = !state.compact; $("viewModeBtn").textContent = state.compact ? tr().compactOn : tr().compactOff; renderList(); };
   $("hideReadBtn").onclick = () => { state.hideRead = !state.hideRead; $("hideReadBtn").classList.toggle("active", state.hideRead); renderStackChips(); renderList(); };
-  $("resetFiltersBtn").onclick = () => { state = { ...state, cat: "all", tag: "", onlyWatch: false, onlyCrit: false, onlyCve: false, q: "", hideRead: false }; $("searchIn").value = ""; $("hideReadBtn").classList.remove("active"); renderAll(); };
+  $("resetFiltersBtn").onclick = () => { state = { ...state, cat: "all", tag: "", sourceId: "", sourceName: "", onlyWatch: false, onlyCrit: false, onlyCve: false, q: "", hideRead: false }; $("searchIn").value = ""; $("hideReadBtn").classList.remove("active"); renderAll(); };
   $("kpiAll").onclick = () => { state.win = "168"; state.onlyCrit = false; state.onlyCve = false; renderAll(); };
   $("kpi24h").onclick = () => { state.win = "24"; state.onlyCrit = false; state.onlyCve = false; renderAll(); };
   $("kpiCrit").onclick = () => { state.onlyCrit = !state.onlyCrit; state.onlyCve = false; if (state.onlyCrit && state.win === "saved") state.win = "168"; renderAll(); };
