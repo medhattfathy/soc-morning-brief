@@ -323,40 +323,140 @@ def parse_xml_feed(data: bytes, feed: dict[str, str], now: dt.datetime) -> list[
 def build_email_html(brief: dict[str, Any]) -> str:
     items = brief.get("items", [])
     top = items[:12]
-    cairo_dt = dt.datetime.now(dt.timezone(dt.timedelta(hours=2))).strftime("%Y-%m-%d %H:%M")
+    now_cairo = dt.datetime.now(dt.timezone(dt.timedelta(hours=2)))
+    date_long = now_cairo.strftime("%A, %d %b %Y")
+    time_str = now_cairo.strftime("%H:%M")
+    stats = brief.get("stats", {})
+
+    # Collect top CVEs mentioned across rolling archive
+    cve_counts: dict[str, dict[str, Any]] = {}
+    for it in items:
+        for c in it.get("cves", []):
+            cu = c.upper()
+            rec = cve_counts.setdefault(cu, {"count": 0, "kev": False, "crit": False})
+            rec["count"] += 1
+            if it.get("source_id") == "cisa-kev":
+                rec["kev"] = True
+            if it.get("severity") == "critical":
+                rec["crit"] = True
+    top_cves = sorted(cve_counts.items(), key=lambda kv: (kv[1]["kev"], kv[1]["count"], kv[1]["crit"]), reverse=True)[:6]
+    cve_bar_html = ""
+    if top_cves:
+        chips = " ".join(
+            f'<a href="https://nvd.nist.gov/vuln/detail/{html.escape(c)}" style="display:inline-block;padding:3px 8px;margin:0 4px 5px 0;'
+            f'border:1px solid {"#f5c2c7" if meta["kev"] else "#e2e0d8"};background:{"#fef2f2" if meta["kev"] else "#f7f6f2"};'
+            f'color:{"#b91c1c" if meta["kev"] else "#27272a"};border-radius:4px;font-family:Consolas,Menlo,monospace;font-size:11px;text-decoration:none">'
+            f'{html.escape(c)}{" · KEV" if meta["kev"] else ""}</a>'
+            for c, meta in top_cves
+        )
+        cve_bar_html = f"""
+        <tr><td style="padding:14px 24px 10px;background:#faf9f6;border-bottom:1px solid #e4e2da">
+          <div style="font-family:Consolas,Menlo,monospace;font-size:10px;font-weight:700;letter-spacing:1.4px;color:#73767e;margin-bottom:8px">TRENDING CVES</div>
+          <div>{chips}</div>
+        </td></tr>"""
+
     rows_html = []
     for idx, it in enumerate(top, 1):
-        sev_color = "#dc2626" if it["severity"] == "critical" else "#d97706" if it["severity"] == "high" else "#0284c7"
-        sev_lbl = "CRITICAL" if it["severity"] == "critical" else "HIGH" if it["severity"] == "high" else "INFO"
+        rank = f"{idx:02d}"
+        is_crit = it["severity"] == "critical"
+        is_high = it["severity"] == "high"
+        rank_color = "#dc2626" if is_crit else "#b45309" if is_high else "#73767e"
+        badge_html = ""
+        if is_crit:
+            badge_html = '<span style="display:inline-block;border:1px solid #f5c2c7;background:#fef2f2;color:#b91c1c;font-family:Consolas,Menlo,monospace;font-size:9.5px;font-weight:700;letter-spacing:0.6px;border-radius:3px;padding:1px 6px;margin-right:6px">CRITICAL</span>'
+        elif is_high:
+            badge_html = '<span style="display:inline-block;border:1px solid #fde68a;background:#fffbeb;color:#b45309;font-family:Consolas,Menlo,monospace;font-size:9.5px;font-weight:700;letter-spacing:0.6px;border-radius:3px;padding:1px 6px;margin-right:6px">HIGH</span>'
+
         cves_html = " ".join(
-            f'<span style="display:inline-block;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:4px;padding:1px 6px;font-size:11px;font-family:monospace;margin-right:4px">{html.escape(c)}</span>'
+            f'<a href="https://nvd.nist.gov/vuln/detail/{html.escape(c)}" style="display:inline-block;border:1px solid #f5c2c7;color:#b91c1c;background:#fff5f5;border-radius:3px;padding:1px 6px;font-size:10.5px;font-family:Consolas,Menlo,monospace;text-decoration:none;margin-right:4px">{html.escape(c)}</a>'
             for c in it.get("cves", [])[:4]
         )
+        border_bottom = "1px solid #e4e2da" if idx < len(top) else "none"
+        summary_txt = html.escape(it.get("summary", ""))
+        summary_div = f'<div style="color:#4a4c52;font-size:13px;line-height:1.55;margin:5px 0 8px">{summary_txt}</div>' if summary_txt else ""
+        row_bg = "#fffbfa" if is_crit else "#ffffff"
         rows_html.append(f"""
-        <tr><td style="padding:12px 16px;border-bottom:1px solid #e2e8f0;background:#ffffff">
-          <div style="margin-bottom:5px">
-            <span style="display:inline-block;background:{sev_color};color:#fff;font-size:10px;font-weight:700;border-radius:99px;padding:2px 8px;margin-right:6px;letter-spacing:.3px">{sev_lbl}</span>
-            <span style="color:#64748b;font-size:11px">{html.escape(it['source'])} · {html.escape(it['published'][:16].replace('T',' '))} UTC</span>
-          </div>
-          <div style="font-size:14px;font-weight:700;margin:4px 0;line-height:1.4">
-            <a href="{html.escape(it['url'])}" style="color:#0f172a;text-decoration:none">{idx}. {html.escape(it['title'])}</a>
-          </div>
-          <div style="color:#475569;font-size:12px;line-height:1.55;margin-bottom:6px">{html.escape(it['summary'])}</div>
-          <div>{cves_html}</div>
+        <tr><td style="padding:16px 24px;border-bottom:{border_bottom};background:{row_bg}">
+          <table role="presentation" width="100%" style="border-collapse:collapse">
+            <tr>
+              <td width="34" valign="top" style="font-family:Consolas,Menlo,monospace;font-size:12px;font-weight:700;color:{rank_color};padding-top:2px">{rank}</td>
+              <td valign="top">
+                <div style="margin-bottom:5px;font-size:11px;color:#73767e">
+                  {badge_html}<strong style="color:#3f3f46;font-weight:600">{html.escape(it['source'])}</strong>
+                  &nbsp;&middot;&nbsp;{html.escape(it['published'][:10])}
+                </div>
+                <div style="font-size:15px;font-weight:700;line-height:1.38;margin:0 0 2px">
+                  <a href="{html.escape(it['url'])}" style="color:#161618;text-decoration:none">{html.escape(it['title'])}</a>
+                </div>
+                {summary_div}
+                <div style="margin-top:4px">{cves_html}<a href="{html.escape(it['url'])}" style="font-size:11.5px;font-weight:600;color:#161618;text-decoration:underline;margin-left:{'6px' if cves_html else '0'}">Read source &rarr;</a></div>
+              </td>
+            </tr>
+          </table>
         </td></tr>""")
-    stats = brief.get("stats", {})
+
     return f"""<!DOCTYPE html>
 <html lang="en" dir="ltr">
-<head><meta charset="utf-8" /></head>
-<body style="margin:0;padding:18px;background:#f1f5f9;font-family:'Segoe UI',Tahoma,Arial,sans-serif;direction:ltr;text-align:left">
-  <table role="presentation" width="100%" style="max-width:660px;margin:0 auto;border-collapse:collapse;border-radius:12px;overflow:hidden;border:1px solid #cbd5e1">
-    <tr><td style="background:#0f172a;color:#f8fafc;padding:20px 22px">
-      <div style="font-size:19px;font-weight:800">SOC Morning Brief — Top Security Stories</div>
-      <div style="font-size:12px;color:#94a3b8;margin-top:4px">Curated by Medhat Fathy (medhattfathy) · {cairo_dt} Cairo · {stats.get('total', 0)} stories · {stats.get('critical', 0)} critical · {stats.get('cves', 0)} CVEs</div>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SOC Morning Brief — {date_long}</title>
+</head>
+<body style="margin:0;padding:24px 12px;background:#f4f3ee;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;direction:ltr;text-align:left;color:#161618">
+  <table role="presentation" width="100%" style="max-width:640px;margin:0 auto;border-collapse:collapse;background:#ffffff;border:1px solid #dfddd4;border-radius:10px;overflow:hidden">
+    <!-- EDITORIAL MASTHEAD -->
+    <tr><td style="background:#111214;color:#f4f4f0;padding:26px 24px 20px">
+      <div style="font-family:Consolas,Menlo,monospace;font-size:10px;letter-spacing:1.6px;color:#a1a1aa;margin-bottom:8px">
+        <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#e5484d;margin-right:6px;vertical-align:middle"></span>
+        {date_long.upper()} &nbsp;&middot;&nbsp; {time_str} CAIRO
+      </div>
+      <div style="font-family:Georgia,'Times New Roman',serif;font-size:28px;font-weight:700;letter-spacing:-0.4px;line-height:1.1;color:#ffffff">SOC Morning Brief</div>
+      <div style="font-size:12.5px;color:#b4b7bf;margin-top:6px">Daily security news, CISA KEV alerts &amp; DFIR research from {stats.get('sources_ok', 37)} official feeds</div>
     </td></tr>
+
+    <!-- METRIC STRIP -->
+    <tr><td style="background:#18191d;border-top:1px solid #26282e;padding:0">
+      <table role="presentation" width="100%" style="border-collapse:collapse">
+        <tr>
+          <td width="25%" align="center" style="padding:11px 6px;border-right:1px solid #26282e">
+            <div style="font-family:Consolas,Menlo,monospace;font-size:16px;font-weight:700;color:#ffffff">{stats.get('total', 0)}</div>
+            <div style="font-size:10px;color:#8b909a;letter-spacing:0.6px;margin-top:2px">7-DAY FEED</div>
+          </td>
+          <td width="25%" align="center" style="padding:11px 6px;border-right:1px solid #26282e">
+            <div style="font-family:Consolas,Menlo,monospace;font-size:16px;font-weight:700;color:#ffffff">{stats.get('last_24h', 0)}</div>
+            <div style="font-size:10px;color:#8b909a;letter-spacing:0.6px;margin-top:2px">LAST 24H</div>
+          </td>
+          <td width="25%" align="center" style="padding:11px 6px;border-right:1px solid #26282e">
+            <div style="font-family:Consolas,Menlo,monospace;font-size:16px;font-weight:700;color:#f87171">{stats.get('critical', 0)}</div>
+            <div style="font-size:10px;color:#8b909a;letter-spacing:0.6px;margin-top:2px">CRITICAL</div>
+          </td>
+          <td width="25%" align="center" style="padding:11px 6px">
+            <div style="font-family:Consolas,Menlo,monospace;font-size:16px;font-weight:700;color:#ffffff">{stats.get('cves', 0)}</div>
+            <div style="font-size:10px;color:#8b909a;letter-spacing:0.6px;margin-top:2px">CVES</div>
+          </td>
+        </tr>
+      </table>
+    </td></tr>
+
+    {cve_bar_html}
+
+    <!-- SECTION LABEL -->
+    <tr><td style="padding:18px 24px 10px;background:#ffffff;border-bottom:2px solid #161618">
+      <span style="font-family:Consolas,Menlo,monospace;font-size:10px;font-weight:700;letter-spacing:1.4px;color:#dc2626">LEAD WIRE</span>
+      <span style="font-family:Georgia,'Times New Roman',serif;font-size:18px;font-weight:700;color:#161618;margin-left:8px">Today's Top 12</span>
+    </td></tr>
+
+    <!-- STORIES -->
     {''.join(rows_html)}
-    <tr><td style="background:#f8fafc;padding:14px 20px;font-size:12px;color:#475569;text-align:center">
-      Open the live interactive dashboard (with filters &amp; Egyptian Arabic toggle): <a href="https://medhattfathy.github.io/soc-morning-brief/" style="color:#0284c7;font-weight:700">SOC Morning Brief</a>
+
+    <!-- CTA FOOTER -->
+    <tr><td style="background:#faf9f6;padding:20px 24px;border-top:1px solid #e4e2da;text-align:center">
+      <a href="https://medhattfathy.github.io/soc-morning-brief/" style="display:inline-block;background:#111214;color:#ffffff;font-size:12.5px;font-weight:600;text-decoration:none;padding:10px 22px;border-radius:6px">Open Live Dashboard &rarr;</a>
+      <div style="font-size:11.5px;color:#73767e;margin-top:12px">
+        Curated by <strong style="color:#3f3f46">Medhat Fathy</strong> &nbsp;&middot;&nbsp;
+        <a href="https://medhattfathy.github.io/soc-morning-brief/data/feed.xml" style="color:#4a4c52;text-decoration:underline">RSS Feed</a> &nbsp;&middot;&nbsp;
+        <a href="https://github.com/medhattfathy/soc-morning-brief" style="color:#4a4c52;text-decoration:underline">GitHub</a>
+      </div>
     </td></tr>
   </table>
 </body></html>"""
