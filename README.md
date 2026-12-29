@@ -1,16 +1,18 @@
-# نشرة الـ SOC اليومية — SOC Morning Brief
+# SOC Morning Brief — نشرة الـ SOC اليومية
 
-موقع عربي (RTL) مخصص لمحللي الـ **SOC** و **DFIR** و **Threat Hunting** يجمع أهم أخبار الأمن السيبراني والثغرات المستغلة فعليًا (`CISA KEV`) وتقارير الباحثين في مكان واحد — **يتحدث تلقائيًا مرتين يوميًا** (6:00 ص و 6:00 م بتوقيت القاهرة) عبر **GitHub Actions**، مجانًا وبدون أي سيرفر!
+Automated twice-daily threat brief for **SOC**, **DFIR**, and **Threat Hunting** analysts — aggregating **28 official security news, CISA KEV, vendor PSIRT, and DFIR research feeds** via **GitHub Actions** (**06:00 & 18:00 Cairo**), free and serverless.
 
-**الرابط المباشر:** https://medhattfathy.github.io/soc-morning-brief/  
-**إعداد:** Medhat Fathy (`medhattfathy`)
+**Live Site:** https://medhattfathy.github.io/soc-morning-brief/  
+**Language:** English default (LTR) with one-click **`مصري`** (Egyptian Arabic RTL) toggle  
+**Author:** Medhat Fathy (`medhattfathy`)
 
-## المصادر الرسمية (28 مصدر)
-- **ثغرات & Advisories:** CISA KEV (JSON) · CISA Advisories · Microsoft MSRC · Zero Day Initiative (ZDI) · Fortinet PSIRT
-- **أخبار عاجلة:** The Hacker News · BleepingComputer · Krebs on Security · Dark Reading · SecurityWeek · The Record · SANS ISC
-- **أبحاث و DFIR و Detection:** The DFIR Report · Palo Alto Unit 42 · Microsoft Security Blog · CrowdStrike Blog · Cisco Talos · Elastic Security Labs · Huntress · Red Canary · SentinelOne Labs · Rapid7 · Google Cloud Threat Intel · Sophos News · ESET WeLiveSecurity · F5 Labs · AWS Security Blog · SigmaHQ Releases
+## Official Sources (28 Feeds)
+- **Vulns & Advisories:** CISA KEV (JSON) · CISA Advisories · Microsoft MSRC · Zero Day Initiative (ZDI) · Fortinet PSIRT
+- **Breaking News:** The Hacker News · BleepingComputer · Krebs on Security · Dark Reading · SecurityWeek · The Record · SANS ISC
+- **Research, DFIR & Detection:** The DFIR Report · Palo Alto Unit 42 · Microsoft Security Blog · CrowdStrike Blog · Cisco Talos · Elastic Security Labs · Huntress · Red Canary · SentinelOne Labs · Rapid7 · Google Cloud Threat Intel · Sophos News · ESET WeLiveSecurity · F5 Labs · AWS Security Blog · SigmaHQ Releases
 
-## إعداد الإرسال عبر الإيميل
-راجع [`EMAIL_SETUP_AR.md`](EMAIL_SETUP_AR.md) لتفعيل:
-1. إرسال التقرير لإيميلك الشخصي أو فريقك عبر **GitHub Secrets (SMTP)** مجانًا في دقيقتين.
-2. فتح نموذج الاشتراك للزوار العامّين عبر Formspree / Brevo / Buttondown أو Cloudflare Worker.
+## Email Subscription & Twice-Daily Digest
+See [`EMAIL_SETUP_AR.md`](EMAIL_SETUP_AR.md) for setup guides:
+1. **Google Apps Script + Gmail (recommended — zero CLI, no domain, free):** [`google-apps-script/Code.gs`](google-apps-script/Code.gs) — stores subscribers in Google Sheets, sends instant bilingual Welcome Emails, one-click SHA-256 Unsubscribe, and twice-daily broadcasts.
+2. **Cloudflare Worker + KV + Brevo:** [`worker/`](worker/) (300 emails/day free, requires Wrangler).
+3. **Direct SMTP via GitHub Secrets:** for personal/team inbox delivery.

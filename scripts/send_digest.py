@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Twice-daily email digest sender for GitHub Actions.
-Supports two modes (reads credentials strictly from GitHub Secrets):
-  1) Cloudflare Worker Broadcast (public subscribers + Welcome Email):
+Supports three modes (reads credentials strictly from GitHub Secrets):
+  1) Google Apps Script Web App (zero CLI, free Gmail, no domain needed):
+       GAS_WEB_APP_URL  (https://script.google.com/macros/s/.../exec)
+       GAS_ADMIN_TOKEN
+  2) Cloudflare Worker Broadcast (public subscribers + Welcome Email):
        WORKER_BROADCAST_URL  (e.g. https://soc-morning-brief-mailer.<you>.workers.dev)
        WORKER_ADMIN_TOKEN
-  2) Direct SMTP (private inbox / small team):
+  3) Direct SMTP (private inbox / small team):
        SMTP_HOST, SMTP_PORT (default 587), SMTP_USER, SMTP_PASS, DIGEST_TO, DIGEST_FROM (optional)
-If neither is configured, exits 0 cleanly without failing the workflow.
+If none is configured, exits 0 cleanly without failing the workflow.
 """
 from __future__ import annotations
 
@@ -21,6 +24,34 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DIGEST_HTML = ROOT / "data" / "digest_email.html"
+
+
+def send_via_gas(url: str, token: str, subject: str, html_body: str) -> None:
+    payload = json.dumps({
+        "action": "broadcast",
+        "token": token,
+        "subject": subject,
+        "html": html_body,
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        url.strip(),
+        data=payload,
+        method="POST",
+        headers={
+            "Content-Type": "text/plain;charset=utf-8",
+            "Accept": "application/json",
+            "User-Agent": "SOC-Morning-Brief-Actions/1.0",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        raw = resp.read().decode("utf-8", errors="replace")
+        try:
+            out = json.loads(raw)
+        except json.JSONDecodeError:
+            out = {"raw": raw[:300]}
+        print(f"[GAS BROADCAST] {out}")
+        if isinstance(out, dict) and out.get("ok") is False:
+            raise RuntimeError(f"GAS broadcast failed: {out}")
 
 
 def send_via_worker(url: str, token: str, subject: str, html_body: str) -> None:
@@ -70,6 +101,12 @@ def main() -> int:
     subject = f"SOC Morning Brief — {cairo_date} Cairo"
     html_body = DIGEST_HTML.read_text(encoding="utf-8")
 
+    gas_url = os.environ.get("GAS_WEB_APP_URL", "").strip()
+    gas_tok = os.environ.get("GAS_ADMIN_TOKEN", "").strip()
+    if gas_url and gas_tok:
+        send_via_gas(gas_url, gas_tok, subject, html_body)
+        return 0
+
     w_url = os.environ.get("WORKER_BROADCAST_URL", "").strip()
     w_tok = os.environ.get("WORKER_ADMIN_TOKEN", "").strip()
     if w_url and w_tok:
@@ -87,7 +124,7 @@ def main() -> int:
         send_via_smtp(host, port, user, pwd, sender, recipients, subject, html_body)
         return 0
 
-    print("[SKIP] Neither Worker nor SMTP secrets configured — skipping email digest.")
+    print("[SKIP] Neither GAS, Worker, nor SMTP secrets configured — skipping email digest.")
     return 0
 
 

@@ -1,7 +1,8 @@
 /* SOC Morning Brief — English default (LTR) with live Egyptian Arabic toggle (RTL)
  * Author: Medhat Fathy (medhattfathy)
  * To enable public email subscriptions + instant Welcome Email, set subscribeEndpoint
- * to your Cloudflare Worker / Resend / Brevo / Formspree POST URL.
+ * to your Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec)
+ * or a Cloudflare Worker POST URL.
  */
 window.BRIEF_CONFIG = {
   subscribeEndpoint: "",
@@ -71,10 +72,11 @@ window.BRIEF_CONFIG = {
       subNote: "Enter your email once — once connected to an email backend, you'll receive an instant Welcome Email plus the top 12 stories & CVEs twice daily (06:00 & 18:00 Cairo).",
       subEmailLbl: "Email Address",
       subSubmit: "Subscribe Now",
-      subNoEp: 'Public subscribe needs a lightweight backend endpoint (because GitHub Pages is static).<br/>Connect a free <strong>Cloudflare Worker + KV + Brevo</strong> URL (no custom domain needed!) in <code>window.BRIEF_CONFIG.subscribeEndpoint</code> for instant Welcome Emails + automated twice-daily delivery.',
+      subNoEp: 'Public subscribe needs a lightweight backend endpoint (because GitHub Pages is static).<br/>Connect the free <strong>Google Apps Script Web App</strong> URL (zero CLI, uses your Gmail directly!) in <code>window.BRIEF_CONFIG.subscribeEndpoint</code> for instant Welcome Emails + automated twice-daily delivery.',
       subOk: "Subscribed! Check your inbox for the welcome email.",
+      subAlready: "You're already subscribed — check your inbox for the latest brief!",
       subErr: "Could not subscribe right now — please try again shortly.",
-      subAlt: '<strong>Email Setup:</strong><ul><li><strong>Your own inbox / team (ready now):</strong> add <code>SMTP_HOST</code>, <code>SMTP_USER</code>, <code>SMTP_PASS</code>, <code>DIGEST_TO</code> in GitHub Secrets — see <a href="https://github.com/medhattfathy/soc-morning-brief/blob/main/EMAIL_SETUP_AR.md" target="_blank" rel="noopener">Email Setup Guide</a>.</li><li><strong>Public sign-ups + instant Welcome Email:</strong> wire a Cloudflare Worker / Resend / Brevo POST URL into <code>assets/app.js</code>.</li></ul>',
+      subAlt: '<strong>Free Email Setup (No CLI / No Domain):</strong><ul><li><strong>Recommended — Google Apps Script + Gmail:</strong> paste <code>google-apps-script/Code.gs</code> into a Google Sheet, deploy as Web App, and set the URL in <code>assets/app.js</code> — see <a href="https://github.com/medhattfathy/soc-morning-brief/blob/main/EMAIL_SETUP_AR.md" target="_blank" rel="noopener">Setup Guide</a>.</li><li><strong>Alternative — Cloudflare Worker + Brevo or SMTP:</strong> also supported out of the box.</li></ul>',
       srcModalTitle: "Official Sources",
       thSrc: "Source", thCat: "Category", thSt: "Status", thCnt: "Items",
       stOk: "Live", stFail: "Retry pending",
@@ -137,10 +139,11 @@ window.BRIEF_CONFIG = {
       subNote: "اكتب إيميلك مرة واحدة وبس — لما نربط خدمة الإيميل هيجيلك رسالة ترحيب فورًا وبعدها التقرير مرتين في اليوم (6 ص و 6 م بتوقيت القاهرة).",
       subEmailLbl: "الإيميل بتاعك",
       subSubmit: "اشترك دلوقتي",
-      subNoEp: 'عشان الموقع static على GitHub Pages، لازم نربط رابط سيرفر خفيف مجاني زي <strong>Cloudflare Worker + KV + Brevo</strong> (بدون دومين خاص!) في <code>window.BRIEF_CONFIG.subscribeEndpoint</code> عشان يبعت إيميل الترحيب والتقرير اليومي أوتوماتيك لكل الناس.',
+      subNoEp: 'عشان الموقع static على GitHub Pages، لازم نربط رابط سيرفر خفيف مجاني زي <strong>Google Apps Script</strong> (مربوط بحساب Gmail بتاعك — بدون CLI ولا دومين!) في <code>window.BRIEF_CONFIG.subscribeEndpoint</code> عشان يبعت إيميل الترحيب والتقرير اليومي أوتوماتيك لكل الناس.',
       subOk: "تم الاشتراك! شيك على الإيميل بتاعك هتلاقي رسالة الترحيب.",
+      subAlready: "إنت مشترك بالفعل! استنى النشرة الجاية في ميعادها.",
       subErr: "في مشكلة مؤقتة في الاشتراك — جرّب تاني بعد شوية.",
-      subAlt: '<strong>إزاي تشغّل الإيميل:</strong><ul><li><strong>لإيميلك إنت أو تيمك (جاهز دلوقتي):</strong> ضيف <code>SMTP_HOST</code>, <code>SMTP_USER</code>, <code>SMTP_PASS</code>, <code>DIGEST_TO</code> في GitHub Secrets — شوف <a href="https://github.com/medhattfathy/soc-morning-brief/blob/main/EMAIL_SETUP_AR.md" target="_blank" rel="noopener">دليل الإعداد</a>.</li><li><strong>لأي زائر يكتب إيميله + إيميل ترحيب فوري:</strong> اربط رابط Cloudflare Worker أو Resend / Brevo في <code>assets/app.js</code>.</li></ul>',
+      subAlt: '<strong>إزاي تشغّل الإيميل مجانًا (بدون دومين ولا CLI):</strong><ul><li><strong>الأسهل — Google Apps Script + Gmail:</strong> انسخ <code>google-apps-script/Code.gs</code> جوه Google Sheet، واعمل Deploy → Web App، وحط الرابط في <code>assets/app.js</code> — شوف <a href="https://github.com/medhattfathy/soc-morning-brief/blob/main/EMAIL_SETUP_AR.md" target="_blank" rel="noopener">دليل الإعداد</a>.</li><li><strong>بدائل تانية:</strong> Cloudflare Worker + Brevo أو GitHub Secrets SMTP.</li></ul>',
       srcModalTitle: "المصادر الرسمية",
       thSrc: "المصدر", thCat: "التصنيف", thSt: "الحالة", thCnt: "العدد",
       stOk: "شغّال", stFail: "بيعوّض بعدين",
@@ -456,14 +459,23 @@ window.BRIEF_CONFIG = {
       return;
     }
     try {
+      // Google Apps Script Web Apps do not answer CORS preflight (OPTIONS),
+      // so use text/plain;charset=utf-8 (CORS simple request) when posting to script.google.com.
+      const isGas = /^https:\/\/script\.google\.com\//i.test(ep);
       const r = await fetch(ep, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ email, lang, source: "soc-morning-brief" }),
+        headers: {
+          "Content-Type": isGas ? "text/plain;charset=utf-8" : "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({ action: "subscribe", email, lang, source: "soc-morning-brief" }),
       });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      let res = null;
+      try { res = await r.json(); } catch {}
+      if (res && res.ok === false) throw new Error(res.error || "subscribe_failed");
       st.className = "sub-status ok";
-      st.textContent = t.subOk;
+      st.textContent = (res && res.status === "already_subscribed") ? t.subAlready : t.subOk;
       $("subEmail").value = "";
     } catch {
       st.className = "sub-status err";
