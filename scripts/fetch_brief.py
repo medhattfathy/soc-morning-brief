@@ -322,7 +322,23 @@ def parse_xml_feed(data: bytes, feed: dict[str, str], now: dt.datetime) -> list[
 
 def build_email_html(brief: dict[str, Any]) -> str:
     items = brief.get("items", [])
-    top = items[:12]
+    by_id = {x["id"]: x for x in items}
+    top: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for tid in brief.get("top_ids", []):
+        it = by_id.get(tid)
+        if it and tid not in seen:
+            top.append(it)
+            seen.add(tid)
+    # Fill remaining slots (up to 12) by highest priority score then recency
+    if len(top) < 12:
+        ranked = sorted(items, key=lambda x: (x.get("score", 0), x.get("published", "")), reverse=True)
+        for it in ranked:
+            if it["id"] not in seen:
+                top.append(it)
+                seen.add(it["id"])
+                if len(top) >= 12:
+                    break
     now_cairo = dt.datetime.now(dt.timezone(dt.timedelta(hours=2)))
     date_long = now_cairo.strftime("%A, %d %b %Y")
     time_str = now_cairo.strftime("%H:%M")
