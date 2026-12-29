@@ -217,7 +217,7 @@ function handleConfirm_(emailRaw, tokenRaw) {
     }
     var status = String(sheet.getRange(row, 5).getValue() || "").toLowerCase();
     if (status === "active") {
-      return htmlStatusPage_(true, "Your email is already confirmed! You'll receive the brief at 06:00 & 18:00 Cairo.", "إيميلك متأكد بالفعل! هتوصلك النشرة الساعة 6 ص و 6 م بتوقيت القاهرة.");
+      return htmlStatusPage_(true, "Your email is already confirmed! You'll receive the daily brief at 06:00 Cairo.", "إيميلك متأكد بالفعل! هتوصلك النشرة يوميًا الساعة 6 ص بتوقيت القاهرة.");
     }
     var storedHash = String(sheet.getRange(row, 4).getValue() || "");
     if (!storedHash || !safeEqual_(storedHash, sha256Hex_(token))) {
@@ -232,8 +232,8 @@ function handleConfirm_(emailRaw, tokenRaw) {
 
     return htmlStatusPage_(
       true,
-      "Subscription confirmed! You'll receive SOC Morning Brief twice daily (06:00 & 18:00 Cairo).",
-      "تم تأكيد اشتراكك بنجاح! هتوصلك نشرة الـ SOC اليومية مرتين كل يوم (6 ص و 6 م بتوقيت القاهرة)."
+      "Subscription confirmed! You'll receive SOC Morning Brief once daily at 06:00 Cairo.",
+      "تم تأكيد اشتراكك بنجاح! هتوصلك نشرة الـ SOC اليومية مرة واحدة كل يوم (6 ص بتوقيت القاهرة)."
     );
   } finally {
     lock.releaseLock();
@@ -385,7 +385,7 @@ function sendConfirmEmail_(email, lang, rawToken) {
   var html = isAr
     ? '<div dir="rtl" style="font-family:Segoe UI,Tahoma,Arial,sans-serif;max-width:600px;margin:0 auto;background:#0b1220;color:#e5eefb;padding:28px;border-radius:14px;border:1px solid #1e2d45">' +
       '<h1 style="margin:0 0 10px;color:#38bdf8;font-size:21px">خطوة أخيرة — أكّد إيميلك</h1>' +
-      '<p style="color:#cbd5e1;line-height:1.7;font-size:15px">اضغط الزرار اللي تحت عشان تأكّد اشتراكك في <strong>نشرة الـ SOC اليومية</strong> (مرتين يوميًا: 6:00 ص و 6:00 م بتوقيت القاهرة).</p>' +
+      '<p style="color:#cbd5e1;line-height:1.7;font-size:15px">اضغط الزرار اللي تحت عشان تأكّد اشتراكك في <strong>نشرة الـ SOC اليومية</strong> (مرة واحدة يوميًا: 6:00 ص بتوقيت القاهرة).</p>' +
       '<p style="margin:22px 0"><a href="' + escapeHtml_(confirmUrl) + '" style="display:inline-block;background:#0ea5e9;color:#ffffff;text-decoration:none;font-weight:700;padding:12px 24px;border-radius:9px">تأكيد الاشتراك ✓</a></p>' +
       '<p style="font-size:12.5px;color:#94a3b8;line-height:1.6">لو إنت مطلبتش الاشتراك ده، تجاهل الرسالة تمامًا ومش هيوصلك أي حاجة. اللينك صالح لمدة 48 ساعة.</p>' +
       '<hr style="border:none;border-top:1px solid #1e2d45;margin:18px 0"/>' +
@@ -393,7 +393,7 @@ function sendConfirmEmail_(email, lang, rawToken) {
       '</div>'
     : '<div dir="ltr" style="font-family:Segoe UI,Tahoma,Arial,sans-serif;max-width:600px;margin:0 auto;background:#0b1220;color:#e5eefb;padding:28px;border-radius:14px;border:1px solid #1e2d45">' +
       '<h1 style="margin:0 0 10px;color:#38bdf8;font-size:21px">One quick step — confirm your email</h1>' +
-      '<p style="color:#cbd5e1;line-height:1.65;font-size:15px">Click the button below to confirm your subscription to <strong>SOC Morning Brief</strong> (top 12 security news, CISA KEV &amp; DFIR updates twice daily at 06:00 &amp; 18:00 Cairo).</p>' +
+      '<p style="color:#cbd5e1;line-height:1.65;font-size:15px">Click the button below to confirm your subscription to <strong>SOC Morning Brief</strong> (top 12 security news, CISA KEV &amp; DFIR updates once daily at 06:00 Cairo).</p>' +
       '<p style="margin:22px 0"><a href="' + escapeHtml_(confirmUrl) + '" style="display:inline-block;background:#0ea5e9;color:#ffffff;text-decoration:none;font-weight:700;padding:12px 24px;border-radius:9px">Confirm Subscription ✓</a></p>' +
       '<p style="font-size:12.5px;color:#94a3b8;line-height:1.6">If you didn\'t request this, safely ignore this email — you will not be subscribed. This link expires in 48 hours.</p>' +
       '<hr style="border:none;border-top:1px solid #1e2d45;margin:18px 0"/>' +

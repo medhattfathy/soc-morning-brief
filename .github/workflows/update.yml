@@ -36,7 +36,7 @@ jobs:
             git push
           fi
 
-      - name: Send Email Digest (only at 04:00 & 16:00 UTC if GAS/SMTP secrets configured)
+      - name: Send Email Digest (only at 04:00 UTC / 06:00 Cairo if GAS/SMTP secrets configured)
         env:
           GAS_WEB_APP_URL: ${{ secrets.GAS_WEB_APP_URL }}
           GAS_ADMIN_TOKEN: ${{ secrets.GAS_ADMIN_TOKEN }}
@@ -48,8 +48,8 @@ jobs:
           DIGEST_FROM: ${{ secrets.DIGEST_FROM }}
         run: |
           UTC_HR=$(date -u +%H)
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$UTC_HR" = "04" ] || [ "$UTC_HR" = "16" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$UTC_HR" = "04" ]; then
             python scripts/send_digest.py
           else
-            echo "[SKIP] Hourly site refresh (email digest only runs at 04:00 & 16:00 UTC)."
+            echo "[SKIP] Hourly site refresh (email digest only runs once daily at 04:00 UTC)."
           fi

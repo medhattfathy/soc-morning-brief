@@ -1,6 +1,6 @@
 # SOC Morning Brief — نشرة الـ SOC اليومية
 
-Automated threat brief for **SOC**, **DFIR**, and **Threat Hunting** analysts — aggregating **28 official security news, CISA KEV, vendor PSIRT, and DFIR research feeds** via **GitHub Actions** (**site updates hourly · email digest every 12h at 06:00 & 18:00 Cairo**), free and serverless.
+Automated threat brief for **SOC**, **DFIR**, and **Threat Hunting** analysts — aggregating **28 official security news, CISA KEV, vendor PSIRT, and DFIR research feeds** via **GitHub Actions** (**site updates hourly · email digest once daily at 06:00 Cairo**), free and serverless.
 
 **Live Site:** https://medhattfathy.github.io/soc-morning-brief/  
 **Language:** English default (LTR) with one-click **`مصري`** (Egyptian Arabic RTL) toggle  
