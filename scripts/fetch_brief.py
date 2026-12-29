@@ -86,7 +86,7 @@ FEEDS: list[dict[str, str]] = [
     {"id": "mandiant", "name": "Google Cloud Threat Intel", "cat": "research", "type": "xml",
      "url": "https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/"},
     {"id": "sophos-news", "name": "Sophos News", "cat": "research", "type": "xml",
-     "url": "https://news.sophos.com/en-us/feed/"},
+     "url": "https://news.sophos.com/feed/"},
     {"id": "welivesec", "name": "ESET WeLiveSecurity", "cat": "research", "type": "xml",
      "url": "https://www.welivesecurity.com/en/rss/feed/"},
     {"id": "sigma-rel", "name": "SigmaHQ Releases", "cat": "detection", "type": "xml",
@@ -155,7 +155,7 @@ def fetch_url(url: str) -> bytes:
     ctx = ssl.create_default_context()
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/rss+xml, application/atom+xml, application/xml, application/json, text/xml, */*"})
     with urllib.request.urlopen(req, timeout=TIMEOUT, context=ctx) as resp:
-        return resp.read(5_000_000)
+        return resp.read(20_000_000)
 
 
 def local_tag(el: ET.Element) -> str:

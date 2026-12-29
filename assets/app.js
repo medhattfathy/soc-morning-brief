@@ -1,7 +1,7 @@
-/* SOC Morning Brief — Arabic RTL Frontend
+/* SOC Morning Brief — English default (LTR) with live Egyptian Arabic toggle (RTL)
  * Author: Medhat Fathy (medhattfathy)
- * To enable public email subscriptions, set subscribeEndpoint to your
- * Formspree / Brevo / Buttondown / Cloudflare Worker POST URL.
+ * To enable public email subscriptions + instant Welcome Email, set subscribeEndpoint
+ * to your Cloudflare Worker / Resend / Brevo / Formspree POST URL.
  */
 window.BRIEF_CONFIG = {
   subscribeEndpoint: "",
@@ -13,6 +13,142 @@ window.BRIEF_CONFIG = {
   const READ_KEY = "soc_brief_read_v1";
   const SAVE_KEY = "soc_brief_saved_v1";
   const THEME_KEY = "soc_brief_theme_v1";
+  const LANG_KEY = "soc_brief_lang_v1";
+
+  const I18N = {
+    en: {
+      dir: "ltr",
+      langBtn: "مصري",
+      title: "SOC Morning Brief",
+      sub: 'by <a href="https://medhattfathy.github.io/" target="_blank" rel="noopener">Medhat Fathy (medhattfathy)</a> · Auto-updated twice daily (06:00 &amp; 18:00 Cairo)',
+      copyBrief: "Copy Daily Brief",
+      subscribe: "Subscribe",
+      sources: "Sources",
+      theme: "Theme",
+      lblTotal: "Total (7 Days)",
+      lbl24h: "New (Last 24h)",
+      lblCrit: "Critical / KEV",
+      lblCve: "Unique CVEs",
+      lblSaved: "Saved Items",
+      lblSources: "Sources",
+      topTitle: "Morning Top 10",
+      hide: "Hide",
+      show: "Show",
+      w24: "Last 24h",
+      w48: "48h",
+      w168: "7 Days",
+      wSaved: "Saved",
+      cAll: "All",
+      cCve: "Vulns / KEV",
+      cNews: "News",
+      cRes: "Research & DFIR",
+      cDet: "Detection",
+      cCloud: "Cloud",
+      searchPh: "Search title, CVE, vendor, or source...",
+      optScore: "Highest Priority",
+      optNewest: "Newest First",
+      compactOn: "Card View",
+      compactOff: "Compact View",
+      hideRead: "Hide Read",
+      stackLabel: "Filter by stack:",
+      resetFilters: "Reset filters",
+      items: (n) => `${n} item${n === 1 ? "" : "s"}`,
+      sevCrit: "Critical",
+      sevHigh: "High",
+      saveBtn: "☆ Save",
+      savedBtn: "★ Saved",
+      markRead: "Mark read",
+      markUnread: "Unread",
+      readSrc: "Read Source ↗",
+      toastSaved: "Saved for later!",
+      toastRemoved: "Removed from saved",
+      toastCopied: "Daily brief copied (Markdown)!",
+      toastCopyFail: "Clipboard copy failed",
+      emptyTop: "No stories loaded yet — wait for GitHub Actions to run or refresh in a minute.",
+      emptyList: "No matching items for the current filters — try '7 Days' or clear your search.",
+      subTitle: "Subscribe via Email",
+      close: "Close",
+      subNote: "Enter your email once — once connected to an email backend, you'll receive an instant Welcome Email plus the top 12 stories & CVEs twice daily (06:00 & 18:00 Cairo).",
+      subEmailLbl: "Email Address",
+      subSubmit: "Subscribe Now",
+      subNoEp: 'Public subscribe needs a lightweight backend endpoint (because GitHub Pages is static).<br/>Connect a free <strong>Cloudflare Worker + Email</strong> or <strong>Brevo / Resend</strong> URL in <code>window.BRIEF_CONFIG.subscribeEndpoint</code> for instant Welcome Emails + automated twice-daily delivery.',
+      subOk: "Subscribed! Check your inbox for the welcome email.",
+      subErr: "Could not subscribe right now — please try again shortly.",
+      subAlt: '<strong>Email Setup:</strong><ul><li><strong>Your own inbox / team (ready now):</strong> add <code>SMTP_HOST</code>, <code>SMTP_USER</code>, <code>SMTP_PASS</code>, <code>DIGEST_TO</code> in GitHub Secrets — see <a href="https://github.com/medhattfathy/soc-morning-brief/blob/main/EMAIL_SETUP_AR.md" target="_blank" rel="noopener">Email Setup Guide</a>.</li><li><strong>Public sign-ups + instant Welcome Email:</strong> wire a Cloudflare Worker / Resend / Brevo POST URL into <code>assets/app.js</code>.</li></ul>',
+      srcModalTitle: "Official Sources",
+      thSrc: "Source", thCat: "Category", thSt: "Status", thCnt: "Items",
+      stOk: "Live", stFail: "Retry pending",
+      footer: 'All articles link directly to their original official publishers · Auto-fetched via <a href="https://github.com/medhattfathy/soc-morning-brief" target="_blank" rel="noopener">GitHub Actions</a> · <a href="data/digest_email.html" target="_blank" rel="noopener">Preview Email Digest</a>',
+      relMin: (m) => `${m}m ago`, relHr: (h) => `${h}h ago`, relDay: (d) => `${d}d ago`,
+      cats: { cve: "Vulns / KEV", news: "News", research: "Research & DFIR", detection: "Detection", cloud: "Cloud" },
+    },
+    arz: {
+      dir: "rtl",
+      langBtn: "English",
+      title: "نشرة الـ SOC اليومية",
+      sub: 'إعداد <a href="https://medhattfathy.github.io/" target="_blank" rel="noopener">Medhat Fathy (medhattfathy)</a> · بتتحدّث أوتوماتيك مرتين كل يوم (6 ص و 6 م بتوقيت القاهرة)',
+      copyBrief: "انسخ ملخص اليوم",
+      subscribe: "اشترك بالإيميل",
+      sources: "المصادر",
+      theme: "الثيم",
+      lblTotal: "كل الأخبار (7 أيام)",
+      lbl24h: "جديد آخر 24 ساعة",
+      lblCrit: "حرج / KEV",
+      lblCve: "عدد الـ CVEs",
+      lblSaved: "المحفوظة لبعدين",
+      lblSources: "المصادر",
+      topTitle: "أهم 10 أخبار الصبح",
+      hide: "إخفاء",
+      show: "إظهار",
+      w24: "آخر 24 ساعة",
+      w48: "48 ساعة",
+      w168: "آخر 7 أيام",
+      wSaved: "المحفوظة",
+      cAll: "الكل",
+      cCve: "ثغرات / KEV",
+      cNews: "أخبار",
+      cRes: "أبحاث و DFIR",
+      cDet: "Detection",
+      cCloud: "Cloud",
+      searchPh: "دوّر بعنوان، CVE، فيندر، أو مصدر...",
+      optScore: "الأهم الأول",
+      optNewest: "الأحدث الأول",
+      compactOn: "عرض البطاقات",
+      compactOff: "عرض مضغوط",
+      hideRead: "خبّي المقروء",
+      stackLabel: "فلتر بالـ Stack:",
+      resetFilters: "امسح الفلاتر",
+      items: (n) => `${n} خبر`,
+      sevCrit: "حرج",
+      sevHigh: "مهم",
+      saveBtn: "☆ حفظ",
+      savedBtn: "★ محفوظ",
+      markRead: "قرأته",
+      markUnread: "رجّعه غير مقروء",
+      readSrc: "افتح المصدر ↗",
+      toastSaved: "اتحفظ عندك للمراجعة!",
+      toastRemoved: "اتشال من المحفوظة",
+      toastCopied: "اتنسخ ملخص اليوم (Markdown)!",
+      toastCopyFail: "ماقدرتش أنسخ تلقائيًا",
+      emptyTop: "لسه مفيش أخبار متحمّلة — استنى GitHub Actions أو اعمل ريفريش بعد دقيقة.",
+      emptyList: "مفيش أخبار ماشية مع الفلتر ده — جرّب «آخر 7 أيام» أو امسح البحث.",
+      subTitle: "اشترك عشان يجيلك ع الإيميل",
+      close: "قفل",
+      subNote: "اكتب إيميلك مرة واحدة وبس — لما نربط خدمة الإيميل هيجيلك رسالة ترحيب فورًا وبعدها التقرير مرتين في اليوم (6 ص و 6 م بتوقيت القاهرة).",
+      subEmailLbl: "الإيميل بتاعك",
+      subSubmit: "اشترك دلوقتي",
+      subNoEp: 'عشان الموقع static على GitHub Pages، لازم نربط رابط سيرفر خفيف زي <strong>Cloudflare Worker + Email</strong> أو <strong>Brevo / Resend</strong> في <code>window.BRIEF_CONFIG.subscribeEndpoint</code> عشان يبعت إيميل الترحيب والتقرير اليومي أوتوماتيك لكل الناس.',
+      subOk: "تم الاشتراك! شيك على الإيميل بتاعك هتلاقي رسالة الترحيب.",
+      subErr: "في مشكلة مؤقتة في الاشتراك — جرّب تاني بعد شوية.",
+      subAlt: '<strong>إزاي تشغّل الإيميل:</strong><ul><li><strong>لإيميلك إنت أو تيمك (جاهز دلوقتي):</strong> ضيف <code>SMTP_HOST</code>, <code>SMTP_USER</code>, <code>SMTP_PASS</code>, <code>DIGEST_TO</code> في GitHub Secrets — شوف <a href="https://github.com/medhattfathy/soc-morning-brief/blob/main/EMAIL_SETUP_AR.md" target="_blank" rel="noopener">دليل الإعداد</a>.</li><li><strong>لأي زائر يكتب إيميله + إيميل ترحيب فوري:</strong> اربط رابط Cloudflare Worker أو Resend / Brevo في <code>assets/app.js</code>.</li></ul>',
+      srcModalTitle: "المصادر الرسمية",
+      thSrc: "المصدر", thCat: "التصنيف", thSt: "الحالة", thCnt: "العدد",
+      stOk: "شغّال", stFail: "بيعوّض بعدين",
+      footer: 'كل الأخبار من مصادرها الرسمية الأصلية · بتتجمع تلقائي عبر <a href="https://github.com/medhattfathy/soc-morning-brief" target="_blank" rel="noopener">GitHub Actions</a> · <a href="data/digest_email.html" target="_blank" rel="noopener">معاينة نسخة الإيميل</a>',
+      relMin: (m) => `منذ ${m} د`, relHr: (h) => `منذ ${h} س`, relDay: (d) => `منذ ${d} يوم`,
+      cats: { cve: "ثغرات / KEV", news: "أخبار", research: "أبحاث و DFIR", detection: "Detection", cloud: "Cloud" },
+    },
+  };
 
   const STACK_LABELS = {
     microsoft: "Microsoft / MDE",
@@ -27,40 +163,79 @@ window.BRIEF_CONFIG = {
     "waf-web": "Web / WAF",
     ransomware: "Ransomware / Phishing",
   };
-  const CAT_LABELS = {
-    cve: "ثغرات / KEV",
-    news: "أخبار",
-    research: "أبحاث و DFIR",
-    detection: "Detection",
-    cloud: "Cloud",
-  };
 
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const loadSet = (k) => { try { return new Set(JSON.parse(localStorage.getItem(k) || "[]")); } catch { return new Set(); } };
   const saveSet = (k, s) => { try { localStorage.setItem(k, JSON.stringify(Array.from(s))); } catch {} };
 
+  let lang = "en";
+  try { const sl = localStorage.getItem(LANG_KEY); if (sl === "en" || sl === "arz") lang = sl; } catch {}
+  const tr = () => I18N[lang];
+
   let data = { items: [], sources: [], top_ids: [], stats: {} };
   let readSet = loadSet(READ_KEY);
   let savedSet = loadSet(SAVE_KEY);
   let state = { win: "24", cat: "all", tag: "", onlyCrit: false, onlyCve: false, q: "", sort: "score", compact: false, hideRead: false };
 
+  function applyLang() {
+    const t = tr();
+    document.documentElement.lang = lang === "arz" ? "ar" : "en";
+    document.documentElement.dir = t.dir;
+    document.body.classList.toggle("is-rtl", t.dir === "rtl");
+    $("langBtn").textContent = t.langBtn;
+    $("uiTitle").textContent = t.title;
+    $("uiSub").innerHTML = t.sub;
+    $("copyBriefBtn").textContent = t.copyBrief;
+    $("subOpenBtn").textContent = t.subscribe;
+    $("sourcesBtn").textContent = t.sources;
+    $("themeBtn").textContent = t.theme;
+    $("lblTotal").textContent = t.lblTotal;
+    $("lbl24h").textContent = t.lbl24h;
+    $("lblCrit").textContent = t.lblCrit;
+    $("lblCve").textContent = t.lblCve;
+    $("lblSaved").textContent = t.lblSaved;
+    $("lblSources").textContent = t.lblSources;
+    $("uiTopTitle").textContent = t.topTitle;
+    $("toggleTopBtn").textContent = $("topGrid").style.display === "none" ? t.show : t.hide;
+    $("w24").textContent = t.w24; $("w48").textContent = t.w48; $("w168").textContent = t.w168; $("wSaved").textContent = t.wSaved;
+    $("cAll").textContent = t.cAll; $("cCve").textContent = t.cCve; $("cNews").textContent = t.cNews; $("cRes").textContent = t.cRes; $("cDet").textContent = t.cDet; $("cCloud").textContent = t.cCloud;
+    $("searchIn").placeholder = t.searchPh;
+    $("optScore").textContent = t.optScore; $("optNewest").textContent = t.optNewest;
+    $("viewModeBtn").textContent = state.compact ? t.compactOn : t.compactOff;
+    $("hideReadBtn").textContent = t.hideRead;
+    $("resetFiltersBtn").textContent = t.resetFilters;
+    $("subTitle").textContent = t.subTitle;
+    $("closeSubBtn").textContent = t.close;
+    $("subNote").textContent = t.subNote;
+    $("subEmailLbl").textContent = t.subEmailLbl;
+    $("subSubmitBtn").textContent = t.subSubmit;
+    $("subAlt").innerHTML = t.subAlt;
+    $("srcModalTitle").textContent = t.srcModalTitle;
+    $("closeSourcesBtn").textContent = t.close;
+    $("thSrc").textContent = t.thSrc; $("thCat").textContent = t.thCat; $("thSt").textContent = t.thSt; $("thCnt").textContent = t.thCnt;
+    $("uiFooter").innerHTML = t.footer;
+    renderTop10();
+    renderAll();
+  }
+
   function toast(msg) {
-    const t = $("toast");
-    t.textContent = msg;
-    t.classList.add("show");
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
     clearTimeout(toast._t);
-    toast._t = setTimeout(() => t.classList.remove("show"), 1800);
+    toast._t = setTimeout(() => el.classList.remove("show"), 1800);
   }
 
   function relTime(iso) {
     const ep = Date.parse(iso || "");
     if (!ep) return "";
+    const t = tr();
     const mins = Math.max(0, Math.round((Date.now() - ep) / 60000));
-    if (mins < 60) return `منذ ${mins} د`;
+    if (mins < 60) return t.relMin(mins);
     const hrs = Math.round(mins / 60);
-    if (hrs < 24) return `منذ ${hrs} س`;
-    return `منذ ${Math.round(hrs / 24)} يوم`;
+    if (hrs < 24) return t.relHr(hrs);
+    return t.relDay(Math.round(hrs / 24));
   }
 
   function filteredItems() {
@@ -107,25 +282,27 @@ window.BRIEF_CONFIG = {
   }
 
   function renderTop10() {
+    const t = tr();
     const byId = new Map((data.items || []).map((x) => [x.id, x]));
     const tops = (data.top_ids || []).map((id) => byId.get(id)).filter(Boolean);
     $("topGrid").innerHTML = tops.length
       ? tops.map((it, idx) => {
           const sevCls = it.severity === "critical" ? "crit" : it.severity === "high" ? "high" : "";
-          const badge = it.severity === "critical" ? `<span class="pill crit">حرج</span>` : it.severity === "high" ? `<span class="pill high">مهم</span>` : `<span class="pill info">#${idx + 1}</span>`;
+          const badge = it.severity === "critical" ? `<span class="pill crit">${t.sevCrit}</span>` : it.severity === "high" ? `<span class="pill high">${t.sevHigh}</span>` : `<span class="pill info">#${idx + 1}</span>`;
           return `<div class="top-item ${sevCls}">
             <div class="top-meta"><span>${badge} ${esc(it.source)}</span><span>${esc(relTime(it.published))}</span></div>
             <a href="${esc(it.url)}" target="_blank" rel="noopener">${idx + 1}. ${esc(it.title)}</a>
           </div>`;
         }).join("")
-      : `<div class="empty">لا توجد أخبار محمّلة بعد — انتظر تشغيل GitHub Actions أو حدّث الصفحة بعد دقيقة.</div>`;
+      : `<div class="empty">${t.emptyTop}</div>`;
   }
 
   function renderStackChips() {
+    const t = tr();
     const counts = {};
-    (data.items || []).forEach((it) => (it.tags || []).forEach((t) => { counts[t] = (counts[t] || 0) + 1; }));
+    (data.items || []).forEach((it) => (it.tags || []).forEach((tg) => { counts[tg] = (counts[tg] || 0) + 1; }));
     const keys = Object.keys(STACK_LABELS).filter((k) => counts[k]);
-    $("stackChips").innerHTML = `<span style="font-size:11px;color:var(--muted)">تصفية بالـ Stack:</span>` +
+    $("stackChips").innerHTML = `<span style="font-size:11px;color:var(--muted)">${t.stackLabel}</span>` +
       keys.map((k) => `<button type="button" class="chip ${state.tag === k ? "active" : ""}" data-tag="${k}">${esc(STACK_LABELS[k])}<span class="cnt">${counts[k]}</span></button>`).join("");
     $("stackChips").querySelectorAll("[data-tag]").forEach((b) => {
       b.onclick = () => { state.tag = state.tag === b.dataset.tag ? "" : b.dataset.tag; renderAll(); };
@@ -133,10 +310,11 @@ window.BRIEF_CONFIG = {
   }
 
   function renderList() {
+    const t = tr();
     const list = filteredItems();
     const grid = $("newsGrid");
     grid.classList.toggle("compact", state.compact);
-    $("shownCount").textContent = `${list.length} خبر`;
+    $("shownCount").textContent = t.items(list.length);
     const hasFilter = state.cat !== "all" || state.tag || state.onlyCrit || state.onlyCve || state.q || state.hideRead;
     $("resetFiltersBtn").style.display = hasFilter ? "inline-block" : "none";
 
@@ -145,12 +323,12 @@ window.BRIEF_CONFIG = {
           const isRead = readSet.has(it.id);
           const isSaved = savedSet.has(it.id);
           const sevCls = it.severity === "critical" ? "crit" : it.severity === "high" ? "high" : "";
-          const sevPill = it.severity === "critical" ? `<span class="pill crit">حرج</span>` : it.severity === "high" ? `<span class="pill high">مهم</span>` : "";
+          const sevPill = it.severity === "critical" ? `<span class="pill crit">${t.sevCrit}</span>` : it.severity === "high" ? `<span class="pill high">${t.sevHigh}</span>` : "";
           const cvePills = (it.cves || []).slice(0, 4).map((c) => `<a class="pill cve" href="https://nvd.nist.gov/vuln/detail/${encodeURIComponent(c)}" target="_blank" rel="noopener">${esc(c)}</a>`).join("");
-          const tagPills = (it.tags || []).slice(0, 3).map((t) => `<span class="pill info">${esc(STACK_LABELS[t] || t)}</span>`).join("");
+          const tagPills = (it.tags || []).slice(0, 3).map((tg) => `<span class="pill info">${esc(STACK_LABELS[tg] || tg)}</span>`).join("");
           return `<article class="news-card ${sevCls} ${isRead ? "read" : ""}" data-id="${esc(it.id)}">
             <div class="nc-head">
-              <span>${sevPill} <strong>${esc(it.source)}</strong> · ${esc(CAT_LABELS[it.cat] || it.cat)}</span>
+              <span>${sevPill} <strong>${esc(it.source)}</strong> · ${esc(t.cats[it.cat] || it.cat)}</span>
               <span>${esc(relTime(it.published))}</span>
             </div>
             <div class="nc-title"><a href="${esc(it.url)}" target="_blank" rel="noopener" data-read="${esc(it.id)}">${esc(it.title)}</a></div>
@@ -158,20 +336,20 @@ window.BRIEF_CONFIG = {
             <div class="nc-tags">${cvePills}${tagPills}</div>
             <div class="nc-foot">
               <div class="row">
-                <button type="button" class="btn ghost sm" data-save="${esc(it.id)}">${isSaved ? "★ محفوظ" : "☆ حفظ"}</button>
-                <button type="button" class="btn ghost sm" data-markread="${esc(it.id)}">${isRead ? "غير مقروء" : "تمت القراءة"}</button>
+                <button type="button" class="btn ghost sm" data-save="${esc(it.id)}">${isSaved ? t.savedBtn : t.saveBtn}</button>
+                <button type="button" class="btn ghost sm" data-markread="${esc(it.id)}">${isRead ? t.markUnread : t.markRead}</button>
               </div>
-              <a class="btn sm" href="${esc(it.url)}" target="_blank" rel="noopener" data-read="${esc(it.id)}">قراءة المصدر ↗</a>
+              <a class="btn sm" href="${esc(it.url)}" target="_blank" rel="noopener" data-read="${esc(it.id)}">${t.readSrc}</a>
             </div>
           </article>`;
         }).join("")
-      : `<div class="empty">لا توجد نتائج مطابقة للفلاتر الحالية — جرّب «آخر 7 أيام» أو امسح البحث.</div>`;
+      : `<div class="empty">${t.emptyList}</div>`;
 
     grid.querySelectorAll("[data-save]").forEach((b) => {
       b.onclick = () => {
         const id = b.dataset.save;
-        if (savedSet.has(id)) { savedSet.delete(id); toast("اتمسح من المحفوظة"); }
-        else { savedSet.add(id); toast("اتحفظ للمراجعة!"); }
+        if (savedSet.has(id)) { savedSet.delete(id); toast(t.toastRemoved); }
+        else { savedSet.add(id); toast(t.toastSaved); }
         saveSet(SAVE_KEY, savedSet);
         renderStats(); renderList();
       };
@@ -190,13 +368,14 @@ window.BRIEF_CONFIG = {
   }
 
   function renderSourcesModal() {
+    const t = tr();
     const srcs = data.sources || [];
     const ok = srcs.filter((s) => s.ok).length;
     $("srcHealthCount").textContent = `${ok}/${srcs.length}`;
     $("sourcesBody").innerHTML = srcs.map((s) => `<tr>
       <td><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></td>
-      <td>${esc(CAT_LABELS[s.cat] || s.cat)}</td>
-      <td>${s.ok ? `<span class="pill" style="color:var(--green)">متصل</span>` : `<span class="pill crit" title="${esc(s.error || "")}">تعذّر مؤقتًا</span>`}</td>
+      <td>${esc(t.cats[s.cat] || s.cat)}</td>
+      <td>${s.ok ? `<span class="pill" style="color:var(--green)">${t.stOk}</span>` : `<span class="pill crit" title="${esc(s.error || "")}">${t.stFail}</span>`}</td>
       <td style="font-family:var(--mono)">${s.count ?? 0}</td>
     </tr>`).join("");
   }
@@ -210,11 +389,16 @@ window.BRIEF_CONFIG = {
   }
 
   // Wiring
+  $("langBtn").onclick = () => {
+    lang = lang === "en" ? "arz" : "en";
+    try { localStorage.setItem(LANG_KEY, lang); } catch {}
+    applyLang();
+  };
   document.querySelectorAll(".seg-btn").forEach((b) => { b.onclick = () => { state.win = b.dataset.win; renderAll(); }; });
   document.querySelectorAll(".cat-btn").forEach((b) => { b.onclick = () => { state.cat = b.dataset.cat; renderAll(); }; });
   $("searchIn").oninput = (e) => { state.q = e.target.value; renderList(); };
   $("sortSel").onchange = (e) => { state.sort = e.target.value; renderList(); };
-  $("viewModeBtn").onclick = () => { state.compact = !state.compact; $("viewModeBtn").textContent = state.compact ? "عرض البطاقات" : "عرض مضغوط"; renderList(); };
+  $("viewModeBtn").onclick = () => { state.compact = !state.compact; $("viewModeBtn").textContent = state.compact ? tr().compactOn : tr().compactOff; renderList(); };
   $("hideReadBtn").onclick = () => { state.hideRead = !state.hideRead; $("hideReadBtn").classList.toggle("active", state.hideRead); renderList(); };
   $("resetFiltersBtn").onclick = () => { state = { ...state, cat: "all", tag: "", onlyCrit: false, onlyCve: false, q: "", hideRead: false }; $("searchIn").value = ""; $("hideReadBtn").classList.remove("active"); renderAll(); };
   $("kpiAll").onclick = () => { state.win = "168"; state.onlyCrit = false; state.onlyCve = false; renderAll(); };
@@ -227,22 +411,22 @@ window.BRIEF_CONFIG = {
     const g = $("topGrid");
     const hide = g.style.display !== "none";
     g.style.display = hide ? "none" : "grid";
-    $("toggleTopBtn").textContent = hide ? "إظهار" : "إخفاء";
+    $("toggleTopBtn").textContent = hide ? tr().show : tr().hide;
   };
 
   $("copyBriefBtn").onclick = async () => {
     const byId = new Map((data.items || []).map((x) => [x.id, x]));
     const tops = (data.top_ids || []).map((id) => byId.get(id)).filter(Boolean);
     const md = [
-      `# نشرة الـ SOC اليومية (${new Date().toISOString().slice(0, 10)})`,
-      `> ${data.stats?.total || 0} خبر · ${data.stats?.critical || 0} حرج · ${data.stats?.cves || 0} CVE`,
+      `# SOC Morning Brief (${new Date().toISOString().slice(0, 10)})`,
+      `> ${data.stats?.total || 0} stories · ${data.stats?.critical || 0} critical · ${data.stats?.cves || 0} CVEs`,
       "",
       ...tops.map((it, i) => `${i + 1}. **[${it.title}](${it.url})** — *${it.source}*${it.cves?.length ? ` (\`${it.cves.join(", ")}\`)` : ""}`),
       "",
-      `المصدر: https://medhattfathy.github.io/soc-morning-brief/`,
+      `Source: https://medhattfathy.github.io/soc-morning-brief/`,
     ].join("\n");
-    try { await navigator.clipboard.writeText(md); toast("تم نسخ ملخص اليوم (Markdown)!"); }
-    catch { toast("تعذّر النسخ التلقائي"); }
+    try { await navigator.clipboard.writeText(md); toast(tr().toastCopied); }
+    catch { toast(tr().toastCopyFail); }
   };
 
   $("themeBtn").onclick = () => {
@@ -261,32 +445,34 @@ window.BRIEF_CONFIG = {
 
   $("subForm").onsubmit = async (e) => {
     e.preventDefault();
+    const t = tr();
     const email = ($("subEmail").value || "").trim();
     const st = $("subStatus");
     const ep = (window.BRIEF_CONFIG?.subscribeEndpoint || "").trim();
     st.style.display = "block";
     if (!ep) {
       st.className = "sub-status";
-      st.innerHTML = `بما إن الموقع شغّال Static على GitHub Pages، ربط الإيميل للزوار يحتاج Endpoint خارجي (Formspree / Brevo / Cloudflare Worker).<br/>لإيميلك الشخصي أو فريقك، فعّل <strong>SMTP GitHub Secrets</strong> مباشرة — هيوصلك التقرير مرتين يوميًا مجانًا.`;
+      st.innerHTML = t.subNoEp;
       return;
     }
     try {
       const r = await fetch(ep, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ email, source: "soc-morning-brief" }),
+        body: JSON.stringify({ email, lang, source: "soc-morning-brief" }),
       });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       st.className = "sub-status ok";
-      st.textContent = "تم تسجيل بريدك بنجاح! هيوصلك التقرير اليومي في الموعد القادم.";
+      st.textContent = t.subOk;
       $("subEmail").value = "";
     } catch {
       st.className = "sub-status err";
-      st.textContent = "تعذّر تسجيل الإيميل حاليًا — حاول مرة تانية بعد قليل.";
+      st.textContent = t.subErr;
     }
   };
 
   async function init() {
+    applyLang();
     try {
       const res = await fetch(`data/brief.json?t=${Math.floor(Date.now() / 60000)}`);
       if (!res.ok) throw new Error("fetch failed");
@@ -296,7 +482,6 @@ window.BRIEF_CONFIG = {
     }
     renderTop10();
     renderAll();
-    // If last 24h is empty (e.g. first run), show 7 days automatically
     if (state.win === "24" && filteredItems().length === 0 && (data.items || []).length > 0) {
       state.win = "168";
       renderAll();
