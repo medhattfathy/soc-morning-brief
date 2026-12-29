@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """SOC Morning Brief — Official RSS / Atom / JSON Feed Aggregator.
 Pure Python stdlib (zero external pip dependencies).
-Pulls 25+ public official security news, CVE/KEV, vendor PSIRT, and DFIR/detection blogs.
+Pulls 28 public official security news, CVE/KEV, vendor PSIRT, and DFIR/detection blogs.
 Generates:
   - data/brief.json        (7-day rolling archive + source health + stats)
-  - data/digest_email.html (RTL Arabic HTML email digest ready for SMTP / Resend)
+  - data/digest_email.html (HTML email digest ready for Apps Script / Cloudflare Worker / SMTP)
 Author: Medhat Fathy (medhattfathy)
 """
 from __future__ import annotations
@@ -306,36 +306,36 @@ def build_email_html(brief: dict[str, Any]) -> str:
     rows_html = []
     for idx, it in enumerate(top, 1):
         sev_color = "#dc2626" if it["severity"] == "critical" else "#d97706" if it["severity"] == "high" else "#0284c7"
-        sev_lbl = "حرج" if it["severity"] == "critical" else "مهم" if it["severity"] == "high" else "عادي"
+        sev_lbl = "CRITICAL" if it["severity"] == "critical" else "HIGH" if it["severity"] == "high" else "INFO"
         cves_html = " ".join(
-            f'<span style="display:inline-block;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:4px;padding:1px 6px;font-size:11px;font-family:monospace;margin-left:4px">{html.escape(c)}</span>'
+            f'<span style="display:inline-block;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:4px;padding:1px 6px;font-size:11px;font-family:monospace;margin-right:4px">{html.escape(c)}</span>'
             for c in it.get("cves", [])[:4]
         )
         rows_html.append(f"""
-        <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background:#ffffff">
-          <div style="margin-bottom:4px">
-            <span style="display:inline-block;background:{sev_color};color:#fff;font-size:10px;font-weight:700;border-radius:99px;padding:2px 8px;margin-left:6px">{sev_lbl}</span>
+        <tr><td style="padding:12px 16px;border-bottom:1px solid #e2e8f0;background:#ffffff">
+          <div style="margin-bottom:5px">
+            <span style="display:inline-block;background:{sev_color};color:#fff;font-size:10px;font-weight:700;border-radius:99px;padding:2px 8px;margin-right:6px;letter-spacing:.3px">{sev_lbl}</span>
             <span style="color:#64748b;font-size:11px">{html.escape(it['source'])} · {html.escape(it['published'][:16].replace('T',' '))} UTC</span>
           </div>
-          <div style="direction:ltr;text-align:left;font-size:14px;font-weight:700;margin:4px 0">
+          <div style="font-size:14px;font-weight:700;margin:4px 0;line-height:1.4">
             <a href="{html.escape(it['url'])}" style="color:#0f172a;text-decoration:none">{idx}. {html.escape(it['title'])}</a>
           </div>
-          <div style="direction:ltr;text-align:left;color:#475569;font-size:12px;line-height:1.5;margin-bottom:5px">{html.escape(it['summary'])}</div>
+          <div style="color:#475569;font-size:12px;line-height:1.55;margin-bottom:6px">{html.escape(it['summary'])}</div>
           <div>{cves_html}</div>
         </td></tr>""")
     stats = brief.get("stats", {})
     return f"""<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head><meta charset="utf-8" /></head>
-<body style="margin:0;padding:18px;background:#f1f5f9;font-family:'Segoe UI',Tahoma,Arial,sans-serif;direction:rtl;text-align:right">
+<body style="margin:0;padding:18px;background:#f1f5f9;font-family:'Segoe UI',Tahoma,Arial,sans-serif;direction:ltr;text-align:left">
   <table role="presentation" width="100%" style="max-width:660px;margin:0 auto;border-collapse:collapse;border-radius:12px;overflow:hidden;border:1px solid #cbd5e1">
     <tr><td style="background:#0f172a;color:#f8fafc;padding:20px 22px">
-      <div style="font-size:19px;font-weight:800">نشرة الـ SOC اليومية — أهم الأخبار والثغرات</div>
-      <div style="font-size:12px;color:#94a3b8;margin-top:4px">إعداد: Medhat Fathy (medhattfathy) · {cairo_dt} القاهرة · {stats.get('total', 0)} خبر · {stats.get('critical', 0)} حرج · {stats.get('cves', 0)} CVE</div>
+      <div style="font-size:19px;font-weight:800">SOC Morning Brief — Top Security Stories</div>
+      <div style="font-size:12px;color:#94a3b8;margin-top:4px">Curated by Medhat Fathy (medhattfathy) · {cairo_dt} Cairo · {stats.get('total', 0)} stories · {stats.get('critical', 0)} critical · {stats.get('cves', 0)} CVEs</div>
     </td></tr>
     {''.join(rows_html)}
     <tr><td style="background:#f8fafc;padding:14px 20px;font-size:12px;color:#475569;text-align:center">
-      افتح النشرة الكاملة مع الفلاتر والبحث: <a href="https://medhattfathy.github.io/soc-morning-brief/" style="color:#0284c7;font-weight:700">SOC Morning Brief</a>
+      Open the live interactive dashboard (with filters &amp; Egyptian Arabic toggle): <a href="https://medhattfathy.github.io/soc-morning-brief/" style="color:#0284c7;font-weight:700">SOC Morning Brief</a>
     </td></tr>
   </table>
 </body></html>"""

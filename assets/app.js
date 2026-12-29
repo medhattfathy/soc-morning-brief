@@ -21,7 +21,7 @@ window.BRIEF_CONFIG = {
       dir: "ltr",
       langBtn: "مصري",
       title: "SOC Morning Brief",
-      sub: 'by <a href="https://medhattfathy.github.io/" target="_blank" rel="noopener">Medhat Fathy (medhattfathy)</a> · Auto-updated twice daily (06:00 &amp; 18:00 Cairo)',
+      sub: 'by <a href="https://medhattfathy.github.io/" target="_blank" rel="noopener">Medhat Fathy</a> · Updated twice daily (06:00 &amp; 18:00 Cairo)',
       copyBrief: "Copy Daily Brief",
       subscribe: "Subscribe",
       sources: "Sources",
@@ -45,7 +45,7 @@ window.BRIEF_CONFIG = {
       cRes: "Research & DFIR",
       cDet: "Detection",
       cCloud: "Cloud",
-      searchPh: "Search title, CVE, vendor, or source...",
+      searchPh: "Search title, CVE, vendor, or source... (press /)",
       optScore: "Highest Priority",
       optNewest: "Newest First",
       compactOn: "Card View",
@@ -67,20 +67,21 @@ window.BRIEF_CONFIG = {
       toastCopyFail: "Clipboard copy failed",
       emptyTop: "No stories loaded yet — wait for GitHub Actions to run or refresh in a minute.",
       emptyList: "No matching items for the current filters — try '7 Days' or clear your search.",
-      subTitle: "Subscribe via Email",
+      subTitle: "Get the Daily SOC Brief",
       close: "Close",
-      subNote: "Enter your email once — once connected to an email backend, you'll receive an instant Welcome Email plus the top 12 stories & CVEs twice daily (06:00 & 18:00 Cairo).",
+      subNote: "Enter your email once — get an instant welcome email plus the top 12 security stories, CISA KEV alerts, and DFIR write-ups twice daily (06:00 & 18:00 Cairo).",
       subEmailLbl: "Email Address",
-      subSubmit: "Subscribe Now",
-      subNoEp: 'Public subscribe needs a lightweight backend endpoint (because GitHub Pages is static).<br/>Connect the free <strong>Google Apps Script Web App</strong> URL (zero CLI, uses your Gmail directly!) in <code>window.BRIEF_CONFIG.subscribeEndpoint</code> for instant Welcome Emails + automated twice-daily delivery.',
-      subOk: "Subscribed! Check your inbox for the welcome email.",
-      subAlready: "You're already subscribed — check your inbox for the latest brief!",
-      subErr: "Could not subscribe right now — please try again shortly.",
-      subAlt: '<strong>Free Email Setup (No CLI / No Domain):</strong><ul><li><strong>Recommended — Google Apps Script + Gmail:</strong> paste <code>google-apps-script/Code.gs</code> into a Google Sheet, deploy as Web App, and set the URL in <code>assets/app.js</code> — see <a href="https://github.com/medhattfathy/soc-morning-brief/blob/main/EMAIL_SETUP_AR.md" target="_blank" rel="noopener">Setup Guide</a>.</li><li><strong>Alternative — Cloudflare Worker + Brevo or SMTP:</strong> also supported out of the box.</li></ul>',
+      subSubmit: "Subscribe Free",
+      subSubmitting: "Subscribing...",
+      subNoEp: "Email subscriptions are temporarily unavailable. Please try again later.",
+      subOk: "You're in! Check your inbox for your welcome email (and spam/promotions just in case).",
+      subAlready: "You're already subscribed — the next brief will arrive at 06:00 or 18:00 Cairo.",
+      subErr: "Could not complete your subscription right now. Please check your email and try again.",
+      subAlt: "✓ Free forever · Zero spam · One-click unsubscribe anytime · Direct links to official sources",
       srcModalTitle: "Official Sources",
       thSrc: "Source", thCat: "Category", thSt: "Status", thCnt: "Items",
-      stOk: "Live", stFail: "Retry pending",
-      footer: 'All articles link directly to their original official publishers · Auto-fetched via <a href="https://github.com/medhattfathy/soc-morning-brief" target="_blank" rel="noopener">GitHub Actions</a> · <a href="data/digest_email.html" target="_blank" rel="noopener">Preview Email Digest</a>',
+      stOk: "Live", stFail: "Retrying",
+      footer: 'All stories link directly to their official publishers · Updated twice daily · <a href="data/digest_email.html" target="_blank" rel="noopener">Preview Email Digest</a> · <a href="https://github.com/medhattfathy/soc-morning-brief" target="_blank" rel="noopener">GitHub</a>',
       relMin: (m) => `${m}m ago`, relHr: (h) => `${h}h ago`, relDay: (d) => `${d}d ago`,
       cats: { cve: "Vulns / KEV", news: "News", research: "Research & DFIR", detection: "Detection", cloud: "Cloud" },
     },
@@ -88,7 +89,7 @@ window.BRIEF_CONFIG = {
       dir: "rtl",
       langBtn: "English",
       title: "نشرة الـ SOC اليومية",
-      sub: 'إعداد <a href="https://medhattfathy.github.io/" target="_blank" rel="noopener">Medhat Fathy (medhattfathy)</a> · بتتحدّث أوتوماتيك مرتين كل يوم (6 ص و 6 م بتوقيت القاهرة)',
+      sub: 'إعداد <a href="https://medhattfathy.github.io/" target="_blank" rel="noopener">Medhat Fathy</a> · تحديث أوتوماتيك مرتين كل يوم (6 ص و 6 م القاهرة)',
       copyBrief: "انسخ ملخص اليوم",
       subscribe: "اشترك بالإيميل",
       sources: "المصادر",
@@ -134,20 +135,21 @@ window.BRIEF_CONFIG = {
       toastCopyFail: "ماقدرتش أنسخ تلقائيًا",
       emptyTop: "لسه مفيش أخبار متحمّلة — استنى GitHub Actions أو اعمل ريفريش بعد دقيقة.",
       emptyList: "مفيش أخبار ماشية مع الفلتر ده — جرّب «آخر 7 أيام» أو امسح البحث.",
-      subTitle: "اشترك عشان يجيلك ع الإيميل",
+      subTitle: "اشترك في النشرة اليومية",
       close: "قفل",
-      subNote: "اكتب إيميلك مرة واحدة وبس — لما نربط خدمة الإيميل هيجيلك رسالة ترحيب فورًا وبعدها التقرير مرتين في اليوم (6 ص و 6 م بتوقيت القاهرة).",
-      subEmailLbl: "الإيميل بتاعك",
-      subSubmit: "اشترك دلوقتي",
-      subNoEp: 'عشان الموقع static على GitHub Pages، لازم نربط رابط سيرفر خفيف مجاني زي <strong>Google Apps Script</strong> (مربوط بحساب Gmail بتاعك — بدون CLI ولا دومين!) في <code>window.BRIEF_CONFIG.subscribeEndpoint</code> عشان يبعت إيميل الترحيب والتقرير اليومي أوتوماتيك لكل الناس.',
-      subOk: "تم الاشتراك! شيك على الإيميل بتاعك هتلاقي رسالة الترحيب.",
-      subAlready: "إنت مشترك بالفعل! استنى النشرة الجاية في ميعادها.",
-      subErr: "في مشكلة مؤقتة في الاشتراك — جرّب تاني بعد شوية.",
-      subAlt: '<strong>إزاي تشغّل الإيميل مجانًا (بدون دومين ولا CLI):</strong><ul><li><strong>الأسهل — Google Apps Script + Gmail:</strong> انسخ <code>google-apps-script/Code.gs</code> جوه Google Sheet، واعمل Deploy → Web App، وحط الرابط في <code>assets/app.js</code> — شوف <a href="https://github.com/medhattfathy/soc-morning-brief/blob/main/EMAIL_SETUP_AR.md" target="_blank" rel="noopener">دليل الإعداد</a>.</li><li><strong>بدائل تانية:</strong> Cloudflare Worker + Brevo أو GitHub Secrets SMTP.</li></ul>',
+      subNote: "اكتب إيميلك مرة واحدة وبس — هيجيلك إيميل ترحيب فورًا وبعدها أهم 12 خبر، ثغرات CISA KEV، وتقارير DFIR مرتين يوميًا (6 ص و 6 م بتوقيت القاهرة).",
+      subEmailLbl: "البريد الإلكتروني",
+      subSubmit: "اشترك مجانًا",
+      subSubmitting: "جاري الاشتراك...",
+      subNoEp: "الاشتراك عبر الإيميل متوقف مؤقتًا، جرّب تاني بعد شوية.",
+      subOk: "تم اشتراكك بنجاح! شيك على بريدك هتلاقي رسالة الترحيب (وشوف الـ Spam لو موصلتش للـ Inbox).",
+      subAlready: "إنت مشترك بالفعل — النشرة الجاية هتوصلك 6 ص أو 6 م بتوقيت القاهرة.",
+      subErr: "مقدرناش نكمّل الاشتراك دلوقتي — اتأكد من الإيميل وجرّب تاني.",
+      subAlt: "✓ مجاني تمامًا · بدون إزعاج · إلغاء الاشتراك بضغطة واحدة · روابط مباشرة للمصادر الرسمية",
       srcModalTitle: "المصادر الرسمية",
       thSrc: "المصدر", thCat: "التصنيف", thSt: "الحالة", thCnt: "العدد",
-      stOk: "شغّال", stFail: "بيعوّض بعدين",
-      footer: 'كل الأخبار من مصادرها الرسمية الأصلية · بتتجمع تلقائي عبر <a href="https://github.com/medhattfathy/soc-morning-brief" target="_blank" rel="noopener">GitHub Actions</a> · <a href="data/digest_email.html" target="_blank" rel="noopener">معاينة نسخة الإيميل</a>',
+      stOk: "شغّال", stFail: "إعادة محاولة",
+      footer: 'كل الأخبار مربوطة بمصادرها الرسمية مباشرةً · تحديث مرتين يوميًا · <a href="data/digest_email.html" target="_blank" rel="noopener">معاينة نسخة الإيميل</a> · <a href="https://github.com/medhattfathy/soc-morning-brief" target="_blank" rel="noopener">GitHub</a>',
       relMin: (m) => `منذ ${m} د`, relHr: (h) => `منذ ${h} س`, relDay: (d) => `منذ ${d} يوم`,
       cats: { cve: "ثغرات / KEV", news: "أخبار", research: "أبحاث و DFIR", detection: "Detection", cloud: "Cloud" },
     },
@@ -366,7 +368,17 @@ window.BRIEF_CONFIG = {
       };
     });
     grid.querySelectorAll("[data-read]").forEach((a) => {
-      a.addEventListener("click", () => { readSet.add(a.dataset.read); saveSet(READ_KEY, readSet); });
+      a.addEventListener("click", () => {
+        const id = a.dataset.read;
+        readSet.add(id);
+        saveSet(READ_KEY, readSet);
+        const card = a.closest(".news-card");
+        if (card) {
+          card.classList.add("read");
+          const btn = card.querySelector("[data-markread]");
+          if (btn) btn.textContent = t.markUnread;
+        }
+      });
     });
   }
 
@@ -424,7 +436,7 @@ window.BRIEF_CONFIG = {
       `# SOC Morning Brief (${new Date().toISOString().slice(0, 10)})`,
       `> ${data.stats?.total || 0} stories · ${data.stats?.critical || 0} critical · ${data.stats?.cves || 0} CVEs`,
       "",
-      ...tops.map((it, i) => `${i + 1}. **[${it.title}](${it.url})** — *${it.source}*${it.cves?.length ? ` (\`${it.cves.join(", ")}\`)` : ""}`),
+      ...tops.map((it, i) => `${i + 1}. ${it.severity === "critical" ? "[CRITICAL] " : ""}**[${it.title}](${it.url})** — *${it.source}*${it.cves?.length ? ` (\`${it.cves.join(", ")}\`)` : ""}`),
       "",
       `Source: https://medhattfathy.github.io/soc-morning-brief/`,
     ].join("\n");
@@ -438,26 +450,46 @@ window.BRIEF_CONFIG = {
   };
   try { if (localStorage.getItem(THEME_KEY) === "light") document.body.classList.add("light"); } catch {}
 
-  // Modals
-  $("subOpenBtn").onclick = () => $("subModal").classList.add("show");
-  $("closeSubBtn").onclick = () => $("subModal").classList.remove("show");
-  $("subModal").onclick = (e) => { if (e.target === $("subModal")) $("subModal").classList.remove("show"); };
-  $("sourcesBtn").onclick = () => { renderSourcesModal(); $("sourcesModal").classList.add("show"); };
-  $("closeSourcesBtn").onclick = () => $("sourcesModal").classList.remove("show");
-  $("sourcesModal").onclick = (e) => { if (e.target === $("sourcesModal")) $("sourcesModal").classList.remove("show"); };
+  // Modals & keyboard shortcuts
+  const openSubModal = () => { $("subModal").classList.add("show"); setTimeout(() => $("subEmail").focus(), 40); };
+  const closeModals = () => { $("subModal").classList.remove("show"); $("sourcesModal").classList.remove("show"); };
+  const openSourcesModal = () => { renderSourcesModal(); $("sourcesModal").classList.add("show"); };
+
+  $("subOpenBtn").onclick = openSubModal;
+  $("closeSubBtn").onclick = closeModals;
+  $("subModal").onclick = (e) => { if (e.target === $("subModal")) closeModals(); };
+  $("sourcesBtn").onclick = openSourcesModal;
+  $("kpiSources").onclick = openSourcesModal;
+  $("closeSourcesBtn").onclick = closeModals;
+  $("sourcesModal").onclick = (e) => { if (e.target === $("sourcesModal")) closeModals(); };
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { closeModals(); return; }
+    if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement?.tagName || ""))) {
+      e.preventDefault();
+      $("searchIn").focus();
+    }
+  });
+  $("subEmail").addEventListener("input", () => {
+    const st = $("subStatus");
+    if (st.classList.contains("err")) st.style.display = "none";
+  });
 
   $("subForm").onsubmit = async (e) => {
     e.preventDefault();
     const t = tr();
     const email = ($("subEmail").value || "").trim();
     const st = $("subStatus");
+    const btn = $("subSubmitBtn");
     const ep = (window.BRIEF_CONFIG?.subscribeEndpoint || "").trim();
     st.style.display = "block";
     if (!ep) {
-      st.className = "sub-status";
-      st.innerHTML = t.subNoEp;
+      st.className = "sub-status err";
+      st.textContent = t.subNoEp;
       return;
     }
+    btn.disabled = true;
+    btn.textContent = t.subSubmitting;
+    st.style.display = "none";
     try {
       // Google Apps Script Web Apps do not answer CORS preflight (OPTIONS),
       // so use text/plain;charset=utf-8 (CORS simple request) when posting to script.google.com.
@@ -474,12 +506,22 @@ window.BRIEF_CONFIG = {
       let res = null;
       try { res = await r.json(); } catch {}
       if (res && res.ok === false) throw new Error(res.error || "subscribe_failed");
-      st.className = "sub-status ok";
-      st.textContent = (res && res.status === "already_subscribed") ? t.subAlready : t.subOk;
-      $("subEmail").value = "";
+      st.style.display = "block";
+      if (res && (res.status === "already_subscribed" || res.alreadySubscribed)) {
+        st.className = "sub-status";
+        st.textContent = t.subAlready;
+      } else {
+        st.className = "sub-status ok";
+        st.textContent = t.subOk;
+        $("subEmail").value = "";
+      }
     } catch {
+      st.style.display = "block";
       st.className = "sub-status err";
       st.textContent = t.subErr;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = t.subSubmit;
     }
   };
 

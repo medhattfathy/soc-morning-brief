@@ -8,7 +8,10 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://medhattfathy.github.io/soc-morning-brief/" />
   <meta property="og:title" content="SOC Morning Brief — Medhat Fathy" />
-  <meta property="og:description" content="Automated twice-daily brief of breaking security news, CISA KEV, vendor PSIRTs, and DFIR blogs." />
+  <meta property="og:description" content="Automated twice-daily brief of breaking security news, CISA KEV, vendor PSIRTs, and DFIR blogs. English default with optional Egyptian Arabic toggle." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="SOC Morning Brief — Medhat Fathy" />
+  <meta name="twitter:description" content="28 official security news, CISA KEV, PSIRT &amp; DFIR feeds updated twice daily (06:00 &amp; 18:00 Cairo)." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='11' fill='none' stroke='%2338bdf8' stroke-width='2.5' stroke-dasharray='6 5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23f59e0b'/%3E%3Cpath d='M32 32l12-12' stroke='%2338bdf8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="assets/style.css" />
 </head>
@@ -18,7 +21,7 @@
       <div class="logo" aria-hidden="true">SOC</div>
       <div>
         <h1 id="uiTitle">SOC Morning Brief</h1>
-        <p class="sub" id="uiSub">by <a href="https://medhattfathy.github.io/" target="_blank" rel="noopener">Medhat Fathy (medhattfathy)</a> · Auto-updated twice daily (06:00 &amp; 18:00 Cairo)</p>
+        <p class="sub" id="uiSub">by <a href="https://medhattfathy.github.io/" target="_blank" rel="noopener">Medhat Fathy</a> · Updated twice daily (06:00 &amp; 18:00 Cairo)</p>
       </div>
     </div>
     <div class="top-actions">
@@ -26,7 +29,7 @@
       <button id="copyBriefBtn" class="btn primary sm" type="button">Copy Daily Brief</button>
       <button id="subOpenBtn" class="btn amber sm" type="button">Subscribe</button>
       <button id="sourcesBtn" class="btn ghost sm" type="button">Sources</button>
-      <button id="themeBtn" class="btn ghost sm" type="button">Theme</button>
+      <button id="themeBtn" class="btn ghost sm" type="button" title="Toggle dark/light theme">Theme</button>
     </div>
   </header>
 
@@ -38,7 +41,7 @@
       <button class="stat-card" id="kpiCrit" type="button"><div class="num crit" id="stCrit">0</div><div class="lbl" id="lblCrit">Critical / KEV</div></button>
       <button class="stat-card" id="kpiCve" type="button"><div class="num warn" id="stCves">0</div><div class="lbl" id="lblCve">Unique CVEs</div></button>
       <button class="stat-card" id="kpiSaved" type="button"><div class="num ok" id="stSaved">0</div><div class="lbl" id="lblSaved">Saved Items</div></button>
-      <div class="stat-card static"><div class="num" id="stSources">0/0</div><div class="lbl"><span id="lblSources">Sources</span> · <span id="stUpdated">—</span></div></div>
+      <button class="stat-card" id="kpiSources" type="button" title="View official sources status"><div class="num" id="stSources">0/0</div><div class="lbl"><span id="lblSources">Sources</span> · <span id="stUpdated">—</span></div></button>
     </section>
 
     <!-- MORNING TOP 10 -->
@@ -68,10 +71,10 @@
           <button type="button" class="cat-btn" data-cat="cloud" id="cCloud">Cloud</button>
         </div>
         <div class="search-wrap">
-          <input id="searchIn" type="search" placeholder="Search title, CVE, vendor, or source..." />
+          <input id="searchIn" type="search" aria-label="Search news, CVEs, vendors, or sources" placeholder="Search title, CVE, vendor, or source... (press /)" />
         </div>
         <div class="row">
-          <select id="sortSel" style="width:auto">
+          <select id="sortSel" aria-label="Sort order" style="width:auto">
             <option value="score" id="optScore">Highest Priority</option>
             <option value="newest" id="optNewest">Newest First</option>
           </select>
@@ -93,25 +96,25 @@
   </main>
 
   <!-- EMAIL SUBSCRIBE MODAL -->
-  <div id="subModal" class="modal-bg" role="dialog" aria-label="Subscribe to daily email brief">
+  <div id="subModal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="subTitle">
     <div class="modal-card">
       <div class="card-head">
-        <h2 id="subTitle">Subscribe via Email</h2>
+        <h2 id="subTitle">Get the Daily SOC Brief</h2>
         <button id="closeSubBtn" class="btn ghost sm" type="button">Close</button>
       </div>
-      <p class="modal-note" id="subNote">Enter your email once — you'll get an instant welcome email plus the top 12 security stories &amp; CVEs twice daily (06:00 &amp; 18:00 Cairo).</p>
+      <p class="modal-note" id="subNote">Enter your email once — get an instant welcome email plus the top 12 security stories, CISA KEV alerts, and DFIR write-ups twice daily (06:00 &amp; 18:00 Cairo).</p>
       <form id="subForm" class="sub-form">
         <label for="subEmail" id="subEmailLbl">Email Address</label>
-        <input id="subEmail" type="email" required placeholder="name@example.com" dir="ltr" />
-        <button type="submit" id="subSubmitBtn" class="btn primary" style="width:100%;margin-top:8px">Subscribe Now</button>
+        <input id="subEmail" type="email" required autocomplete="email" placeholder="you@company.com" dir="ltr" />
+        <button type="submit" id="subSubmitBtn" class="btn primary" style="width:100%;margin-top:10px">Subscribe Free</button>
       </form>
-      <div id="subStatus" class="sub-status" style="display:none"></div>
-      <div class="sub-alt" id="subAlt"></div>
+      <div id="subStatus" class="sub-status" role="status" aria-live="polite" style="display:none"></div>
+      <div class="sub-alt" id="subAlt">Free forever · No spam · Unsubscribe anytime in one click</div>
     </div>
   </div>
 
   <!-- SOURCES HEALTH MODAL -->
-  <div id="sourcesModal" class="modal-bg" role="dialog" aria-label="Feed sources status">
+  <div id="sourcesModal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="srcModalTitle">
     <div class="modal-card" style="width:min(760px,94vw)">
       <div class="card-head">
         <h2><span id="srcModalTitle">Official Sources</span> (<span id="srcHealthCount">0/0</span>)</h2>
@@ -126,10 +129,10 @@
     </div>
   </div>
 
-  <div id="toast" class="toast">Done!</div>
+  <div id="toast" class="toast" role="status" aria-live="polite">Done!</div>
 
   <footer class="footer" id="uiFooter">
-    All articles link directly to their original official publishers · Auto-fetched via <a href="https://github.com/medhattfathy/soc-morning-brief" target="_blank" rel="noopener">GitHub Actions</a> · <a href="data/digest_email.html" target="_blank" rel="noopener">Preview Email Digest</a>
+    All stories link directly to their official publishers · Updated twice daily · <a href="data/digest_email.html" target="_blank" rel="noopener">Preview Email Digest</a> · <a href="https://github.com/medhattfathy/soc-morning-brief" target="_blank" rel="noopener">GitHub</a>
   </footer>
 
   <script src="assets/app.js"></script>
