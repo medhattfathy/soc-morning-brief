@@ -5,7 +5,7 @@
  * or a Cloudflare Worker POST URL.
  */
 window.BRIEF_CONFIG = {
-  subscribeEndpoint: "",
+  subscribeEndpoint: "https://script.google.com/macros/s/AKfycbxvtSUJE0JLBR4Od3H0Fmm4ngoXgKI3Gnejfmoe0I8N5kM_H88DsMqJOvYLbOjEjogP/exec",
 };
 
 (function () {
