@@ -24,7 +24,9 @@ window.BRIEF_CONFIG = {
       copyBrief: "Copy Daily Brief",
       subscribe: "Subscribe",
       sources: "Sources",
-      theme: "Theme",
+      theme: "Light",
+      themeLight: "Light",
+      themeDark: "Dark",
       lblTotal: "Total (7 Days)",
       lbl24h: "New (Last 24h)",
       lblCrit: "Critical / KEV",
@@ -47,8 +49,8 @@ window.BRIEF_CONFIG = {
       searchPh: "Search title, CVE, vendor, or source... (press /)",
       optScore: "Highest Priority",
       optNewest: "Newest First",
-      compactOn: "Card View",
-      compactOff: "Compact View",
+      compactOn: "Grid",
+      compactOff: "List",
       hideRead: "Hide Read",
       stackLabel: "Filter by stack:",
       resetFilters: "Reset filters",
@@ -95,7 +97,9 @@ window.BRIEF_CONFIG = {
       copyBrief: "انسخ ملخص اليوم",
       subscribe: "اشترك بالإيميل",
       sources: "المصادر",
-      theme: "الثيم",
+      theme: "فاتح",
+      themeLight: "فاتح",
+      themeDark: "داكن",
       lblTotal: "كل الأخبار (7 أيام)",
       lbl24h: "جديد آخر 24 ساعة",
       lblCrit: "حرج / KEV",
@@ -118,8 +122,8 @@ window.BRIEF_CONFIG = {
       searchPh: "دوّر بعنوان، CVE، فيندر، أو مصدر...",
       optScore: "الأهم الأول",
       optNewest: "الأحدث الأول",
-      compactOn: "عرض البطاقات",
-      compactOff: "عرض مضغوط",
+      compactOn: "شبكة",
+      compactOff: "قائمة",
       hideRead: "خبّي المقروء",
       stackLabel: "فلتر بالـ Stack:",
       resetFilters: "امسح الفلاتر",
@@ -199,7 +203,7 @@ window.BRIEF_CONFIG = {
     $("copyBriefBtn").textContent = t.copyBrief;
     $("subOpenBtn").textContent = t.subscribe;
     $("sourcesBtn").textContent = t.sources;
-    $("themeBtn").textContent = t.theme;
+    $("themeBtn").textContent = document.body.classList.contains("light") ? t.themeDark : t.themeLight;
     $("lblTotal").textContent = t.lblTotal;
     $("lbl24h").textContent = t.lbl24h;
     $("lblCrit").textContent = t.lblCrit;
@@ -298,10 +302,14 @@ window.BRIEF_CONFIG = {
     $("topGrid").innerHTML = tops.length
       ? tops.map((it, idx) => {
           const sevCls = it.severity === "critical" ? "crit" : it.severity === "high" ? "high" : "";
-          const badge = it.severity === "critical" ? `<span class="pill crit">${t.sevCrit}</span>` : it.severity === "high" ? `<span class="pill high">${t.sevHigh}</span>` : `<span class="pill info">#${idx + 1}</span>`;
+          const badge = it.severity === "critical" ? `<span class="pill crit">${t.sevCrit}</span>` : it.severity === "high" ? `<span class="pill high">${t.sevHigh}</span>` : "";
+          const rank = String(idx + 1).padStart(2, "0");
           return `<div class="top-item ${sevCls}">
-            <div class="top-meta"><span>${badge} ${esc(it.source)}</span><span>${esc(relTime(it.published))}</span></div>
-            <a href="${esc(it.url)}" target="_blank" rel="noopener">${idx + 1}. ${esc(it.title)}</a>
+            <div class="top-rank">${rank}</div>
+            <div class="top-body">
+              <a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
+              <div class="top-meta">${badge}<span>${esc(it.source)}</span><span class="dot">·</span><span>${esc(relTime(it.published))}</span></div>
+            </div>
           </div>`;
         }).join("")
       : `<div class="empty">${t.emptyTop}</div>`;
@@ -451,7 +459,9 @@ window.BRIEF_CONFIG = {
 
   $("themeBtn").onclick = () => {
     document.body.classList.toggle("light");
-    try { localStorage.setItem(THEME_KEY, document.body.classList.contains("light") ? "light" : "dark"); } catch {}
+    const isLight = document.body.classList.contains("light");
+    $("themeBtn").textContent = isLight ? tr().themeDark : tr().themeLight;
+    try { localStorage.setItem(THEME_KEY, isLight ? "light" : "dark"); } catch {}
   };
   try { if (localStorage.getItem(THEME_KEY) === "light") document.body.classList.add("light"); } catch {}
 

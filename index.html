@@ -3,66 +3,76 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SOC Morning Brief — Security News, CISA KEV &amp; DFIR Blogs | Medhat Fathy</title>
-  <meta name="description" content="Automated twice-daily SOC threat brief aggregating 28 official security news, CISA KEV, vendor PSIRT, and DFIR research feeds — built for SOC analysts by Medhat Fathy." />
+  <title>SOC Morning Brief — Security News, CISA KEV &amp; DFIR</title>
+  <meta name="description" content="Automated hourly threat brief aggregating 28 official security news, CISA KEV, vendor PSIRT, and DFIR research feeds — curated by Medhat Fathy." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://medhattfathy.github.io/soc-morning-brief/" />
   <meta property="og:title" content="SOC Morning Brief — Medhat Fathy" />
-  <meta property="og:description" content="Automated twice-daily brief of breaking security news, CISA KEV, vendor PSIRTs, and DFIR blogs. English default with optional Egyptian Arabic toggle." />
+  <meta property="og:description" content="Hourly-updated brief of breaking security news, CISA KEV, vendor PSIRTs, and DFIR write-ups. English default with optional Egyptian Arabic toggle." />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="SOC Morning Brief — Medhat Fathy" />
-  <meta name="twitter:description" content="28 official security news, CISA KEV, PSIRT &amp; DFIR feeds updated twice daily (06:00 &amp; 18:00 Cairo)." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='11' fill='none' stroke='%2338bdf8' stroke-width='2.5' stroke-dasharray='6 5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23f59e0b'/%3E%3Cpath d='M32 32l12-12' stroke='%2338bdf8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <meta name="twitter:description" content="28 official security news, CISA KEV, PSIRT &amp; DFIR feeds updated hourly. Daily email digest at 06:00 Cairo." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23111214'/%3E%3Crect x='14' y='16' width='36' height='5' rx='1' fill='%23f4f4f0'/%3E%3Crect x='14' y='28' width='24' height='4' rx='1' fill='%23a1a1aa'/%3E%3Crect x='14' y='38' width='30' height='4' rx='1' fill='%23a1a1aa'/%3E%3Ccircle cx='46' cy='46' r='6' fill='%23e11d48'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="logo" aria-hidden="true">SOC</div>
-      <div>
-        <h1 id="uiTitle">SOC Morning Brief</h1>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <div class="brand-mark">
+          <span class="live-dot" aria-hidden="true"></span>
+          <h1 id="uiTitle">SOC Morning Brief</h1>
+        </div>
         <p class="sub" id="uiSub">by <a href="https://medhattfathy.github.io/" target="_blank" rel="noopener">Medhat Fathy</a> · Site updates hourly · Daily email at 06:00 Cairo</p>
       </div>
+      <nav class="top-actions" aria-label="Primary actions">
+        <button id="langBtn" class="btn ghost sm" type="button" title="Switch language (English / مصري)">مصري</button>
+        <button id="sourcesBtn" class="btn ghost sm" type="button">Sources</button>
+        <button id="themeBtn" class="btn ghost sm" type="button" title="Toggle dark/light theme">Light</button>
+        <button id="copyBriefBtn" class="btn ghost sm" type="button">Copy Brief</button>
+        <button id="subOpenBtn" class="btn primary sm" type="button">Subscribe</button>
+      </nav>
     </div>
-    <div class="top-actions">
-      <button id="langBtn" class="btn ghost sm" type="button" title="Switch language (English / مصري)">مصري</button>
-      <button id="copyBriefBtn" class="btn primary sm" type="button">Copy Daily Brief</button>
-      <button id="subOpenBtn" class="btn amber sm" type="button">Subscribe</button>
-      <button id="sourcesBtn" class="btn ghost sm" type="button">Sources</button>
-      <button id="themeBtn" class="btn ghost sm" type="button" title="Toggle dark/light theme">Theme</button>
+
+    <!-- EDITORIAL METRIC STRIP (clickable inline filters) -->
+    <div class="metrics-bar" aria-label="Brief statistics">
+      <div class="metrics-inner">
+        <button class="metric" id="kpiAll" type="button"><span class="m-num" id="stTotal">0</span><span class="m-lbl" id="lblTotal">Total (7 Days)</span></button>
+        <button class="metric" id="kpi24h" type="button"><span class="m-num" id="st24h">0</span><span class="m-lbl" id="lbl24h">New (Last 24h)</span></button>
+        <button class="metric crit" id="kpiCrit" type="button"><span class="m-num" id="stCrit">0</span><span class="m-lbl" id="lblCrit">Critical / KEV</span></button>
+        <button class="metric" id="kpiCve" type="button"><span class="m-num" id="stCves">0</span><span class="m-lbl" id="lblCve">Unique CVEs</span></button>
+        <button class="metric" id="kpiSaved" type="button"><span class="m-num" id="stSaved">0</span><span class="m-lbl" id="lblSaved">Saved</span></button>
+        <button class="metric metric-right" id="kpiSources" type="button" title="View official sources status"><span class="m-num" id="stSources">0/0</span><span class="m-lbl"><span id="lblSources">Sources</span> · <span id="stUpdated">—</span></span></button>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- KPI CARDS (clickable quick filters) -->
-    <section class="stats-grid" aria-label="Brief statistics">
-      <button class="stat-card" id="kpiAll" type="button"><div class="num" id="stTotal">0</div><div class="lbl" id="lblTotal">Total (7 Days)</div></button>
-      <button class="stat-card" id="kpi24h" type="button"><div class="num accent" id="st24h">0</div><div class="lbl" id="lbl24h">New (Last 24h)</div></button>
-      <button class="stat-card" id="kpiCrit" type="button"><div class="num crit" id="stCrit">0</div><div class="lbl" id="lblCrit">Critical / KEV</div></button>
-      <button class="stat-card" id="kpiCve" type="button"><div class="num warn" id="stCves">0</div><div class="lbl" id="lblCve">Unique CVEs</div></button>
-      <button class="stat-card" id="kpiSaved" type="button"><div class="num ok" id="stSaved">0</div><div class="lbl" id="lblSaved">Saved Items</div></button>
-      <button class="stat-card" id="kpiSources" type="button" title="View official sources status"><div class="num" id="stSources">0/0</div><div class="lbl"><span id="lblSources">Sources</span> · <span id="stUpdated">—</span></div></button>
-    </section>
-
-    <!-- MORNING TOP 10 -->
-    <section class="card" id="topSection">
-      <div class="card-head">
-        <h2 id="uiTopTitle">Morning Top 10</h2>
-        <button id="toggleTopBtn" class="btn ghost sm" type="button">Hide</button>
+    <!-- TOP 10 BRIEFING WIRE -->
+    <section class="wire-section" id="topSection">
+      <div class="section-head">
+        <div class="section-title-row">
+          <span class="eyebrow">LEAD WIRE</span>
+          <h2 id="uiTopTitle">Morning Top 10</h2>
+        </div>
+        <button id="toggleTopBtn" class="link-btn" type="button">Hide</button>
       </div>
-      <div id="topGrid" class="top-grid"></div>
+      <div id="topGrid" class="wire-grid"></div>
     </section>
 
     <!-- FILTER TOOLBAR -->
-    <section class="card toolbar">
+    <section class="toolbar" aria-label="Filters">
       <div class="toolbar-row">
-        <div class="seg" role="group" aria-label="Time window">
-          <button type="button" class="seg-btn active" data-win="24" id="w24">Last 24h</button>
+        <div class="tabs-group" role="group" aria-label="Time window">
+          <button type="button" class="seg-btn active" data-win="24" id="w24">24h</button>
           <button type="button" class="seg-btn" data-win="48" id="w48">48h</button>
           <button type="button" class="seg-btn" data-win="168" id="w168">7 Days</button>
           <button type="button" class="seg-btn" data-win="saved" id="wSaved">Saved</button>
         </div>
-        <div class="seg" role="group" aria-label="Category">
+        <div class="tabs-group" role="group" aria-label="Category">
           <button type="button" class="cat-btn active" data-cat="all" id="cAll">All</button>
           <button type="button" class="cat-btn" data-cat="cve" id="cCve">Vulns / KEV</button>
           <button type="button" class="cat-btn" data-cat="news" id="cNews">News</button>
@@ -71,14 +81,14 @@
           <button type="button" class="cat-btn" data-cat="cloud" id="cCloud">Cloud</button>
         </div>
         <div class="search-wrap">
-          <input id="searchIn" type="search" aria-label="Search news, CVEs, vendors, or sources" placeholder="Search title, CVE, vendor, or source... (press /)" />
+          <input id="searchIn" type="search" aria-label="Search news, CVEs, vendors, or sources" placeholder="Search title, CVE, vendor...  /" />
         </div>
         <div class="row">
-          <select id="sortSel" aria-label="Sort order" style="width:auto">
-            <option value="score" id="optScore">Highest Priority</option>
-            <option value="newest" id="optNewest">Newest First</option>
+          <select id="sortSel" aria-label="Sort order">
+            <option value="score" id="optScore">Priority</option>
+            <option value="newest" id="optNewest">Newest</option>
           </select>
-          <button id="viewModeBtn" class="btn ghost sm" type="button">Compact View</button>
+          <button id="viewModeBtn" class="btn ghost sm" type="button">List</button>
           <button id="hideReadBtn" class="btn ghost sm" type="button">Hide Read</button>
         </div>
       </div>
@@ -89,9 +99,9 @@
     <section>
       <div class="list-meta">
         <span id="shownCount">0 items</span>
-        <button id="resetFiltersBtn" class="btn ghost sm" type="button" style="display:none">Reset filters</button>
+        <button id="resetFiltersBtn" class="link-btn" type="button" style="display:none">Reset filters</button>
       </div>
-      <div id="newsGrid" class="news-grid"></div>
+      <div id="newsGrid" class="news-list"></div>
     </section>
   </main>
 
@@ -100,13 +110,13 @@
     <div class="modal-card">
       <div class="card-head">
         <h2 id="subTitle">Get the Daily SOC Brief</h2>
-        <button id="closeSubBtn" class="btn ghost sm" type="button">Close</button>
+        <button id="closeSubBtn" class="link-btn" type="button">Close</button>
       </div>
       <p class="modal-note" id="subNote">Enter your email once — click the confirmation link we send you to start getting the top 12 security stories, CISA KEV alerts, and DFIR write-ups once daily at 06:00 Cairo.</p>
       <form id="subForm" class="sub-form">
         <label for="subEmail" id="subEmailLbl">Email Address</label>
         <input id="subEmail" type="email" required autocomplete="email" placeholder="you@company.com" dir="ltr" />
-        <button type="submit" id="subSubmitBtn" class="btn primary" style="width:100%;margin-top:10px">Subscribe Free</button>
+        <button type="submit" id="subSubmitBtn" class="btn primary" style="width:100%;margin-top:10px;padding:9px 14px">Subscribe Free</button>
       </form>
       <div id="subStatus" class="sub-status" role="status" aria-live="polite" style="display:none"></div>
       <div class="sub-alt" id="subAlt">Free forever · No spam · Unsubscribe anytime in one click</div>
@@ -117,8 +127,8 @@
   <div id="sourcesModal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="srcModalTitle">
     <div class="modal-card" style="width:min(760px,94vw)">
       <div class="card-head">
-        <h2><span id="srcModalTitle">Official Sources</span> (<span id="srcHealthCount">0/0</span>)</h2>
-        <button id="closeSourcesBtn" class="btn ghost sm" type="button">Close</button>
+        <h2><span id="srcModalTitle">Official Sources</span> <span class="mono muted">(<span id="srcHealthCount">0/0</span>)</span></h2>
+        <button id="closeSourcesBtn" class="link-btn" type="button">Close</button>
       </div>
       <div class="table-wrap">
         <table>
@@ -129,10 +139,10 @@
     </div>
   </div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite">Done!</div>
+  <div id="toast" class="toast" role="status" aria-live="polite">Done</div>
 
   <footer class="footer" id="uiFooter">
-    All stories link directly to their official publishers · Updated twice daily · <a href="data/digest_email.html" target="_blank" rel="noopener">Preview Email Digest</a> · <a href="https://github.com/medhattfathy/soc-morning-brief" target="_blank" rel="noopener">GitHub</a>
+    All stories link directly to their official publishers · Site updates hourly · Daily email at 06:00 Cairo · <a href="data/digest_email.html" target="_blank" rel="noopener">Preview Email Digest</a> · <a href="https://github.com/medhattfathy/soc-morning-brief" target="_blank" rel="noopener">GitHub</a>
   </footer>
 
   <script src="assets/app.js"></script>
