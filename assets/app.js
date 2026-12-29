@@ -68,13 +68,16 @@ window.BRIEF_CONFIG = {
       emptyList: "No matching items for the current filters — try '7 Days' or clear your search.",
       subTitle: "Get the Daily SOC Brief",
       close: "Close",
-      subNote: "Enter your email once — get an instant welcome email plus the top 12 security stories, CISA KEV alerts, and DFIR write-ups twice daily (06:00 & 18:00 Cairo).",
+      subNote: "Enter your email once — click the confirmation link we send you to start getting the top 12 security stories, CISA KEV alerts, and DFIR write-ups twice daily (06:00 & 18:00 Cairo).",
       subEmailLbl: "Email Address",
       subSubmit: "Subscribe Free",
-      subSubmitting: "Subscribing...",
+      subSubmitting: "Checking...",
       subNoEp: "Email subscriptions are temporarily unavailable. Please try again later.",
-      subOk: "You're in! Check your inbox for your welcome email (and spam/promotions just in case).",
+      subPending: "Almost done! Check your inbox and click the confirmation link to activate your subscription (check spam/promotions too).",
+      subOk: "You're in! Check your inbox for your confirmation email.",
       subAlready: "You're already subscribed — the next brief will arrive at 06:00 or 18:00 Cairo.",
+      subInvalidDomain: "That email domain looks invalid or disposable. Please enter a real email address.",
+      subRateLimited: "Too many sign-ups right now. Please try again later today.",
       subErr: "Could not complete your subscription right now. Please check your email and try again.",
       subAlt: "✓ Free forever · Zero spam · One-click unsubscribe anytime · Direct links to official sources",
       srcModalTitle: "Official Sources",
@@ -136,13 +139,16 @@ window.BRIEF_CONFIG = {
       emptyList: "مفيش أخبار ماشية مع الفلتر ده — جرّب «آخر 7 أيام» أو امسح البحث.",
       subTitle: "اشترك في النشرة اليومية",
       close: "قفل",
-      subNote: "اكتب إيميلك مرة واحدة وبس — هيجيلك إيميل ترحيب فورًا وبعدها أهم 12 خبر، ثغرات CISA KEV، وتقارير DFIR مرتين يوميًا (6 ص و 6 م بتوقيت القاهرة).",
+      subNote: "اكتب إيميلك مرة واحدة — افتح رسالة التأكيد واضغط على الرابط عشان تبدأ تستلم أهم 12 خبر، ثغرات CISA KEV، وتقارير DFIR مرتين يوميًا (6 ص و 6 م بتوقيت القاهرة).",
       subEmailLbl: "البريد الإلكتروني",
       subSubmit: "اشترك مجانًا",
-      subSubmitting: "جاري الاشتراك...",
+      subSubmitting: "جاري التحقق...",
       subNoEp: "الاشتراك عبر الإيميل متوقف مؤقتًا، جرّب تاني بعد شوية.",
-      subOk: "تم اشتراكك بنجاح! شيك على بريدك هتلاقي رسالة الترحيب (وشوف الـ Spam لو موصلتش للـ Inbox).",
+      subPending: "خطوة أخيرة! افتح بريدك واضغط على رابط التأكيد لتفعيل الاشتراك (وشيك على الـ Spam لو موصلتش).",
+      subOk: "تم إرسال رسالة التأكيد — افتح بريدك وفعل الاشتراك.",
       subAlready: "إنت مشترك بالفعل — النشرة الجاية هتوصلك 6 ص أو 6 م بتوقيت القاهرة.",
+      subInvalidDomain: "الدومين ده مش حقيقي أو إيميل مؤقت — اكتب إيميلك الحقيقي.",
+      subRateLimited: "في طلبات اشتراك كتير حاليًا — جرّب تاني بعد شوية.",
       subErr: "مقدرناش نكمّل الاشتراك دلوقتي — اتأكد من الإيميل وجرّب تاني.",
       subAlt: "✓ مجاني تمامًا · بدون إزعاج · إلغاء الاشتراك بضغطة واحدة · روابط مباشرة للمصادر الرسمية",
       srcModalTitle: "المصادر الرسمية",
@@ -504,11 +510,22 @@ window.BRIEF_CONFIG = {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       let res = null;
       try { res = await r.json(); } catch {}
-      if (res && res.ok === false) throw new Error(res.error || "subscribe_failed");
+      if (res && res.ok === false) {
+        st.style.display = "block";
+        st.className = "sub-status err";
+        if (res.error === "invalid_domain") st.textContent = t.subInvalidDomain;
+        else if (res.error === "rate_limited") st.textContent = t.subRateLimited;
+        else st.textContent = t.subErr;
+        return;
+      }
       st.style.display = "block";
       if (res && (res.status === "already_subscribed" || res.alreadySubscribed)) {
         st.className = "sub-status";
         st.textContent = t.subAlready;
+      } else if (res && res.status === "pending_confirmation") {
+        st.className = "sub-status ok";
+        st.textContent = t.subPending;
+        $("subEmail").value = "";
       } else {
         st.className = "sub-status ok";
         st.textContent = t.subOk;

@@ -8,7 +8,8 @@ Free, zero-CLI, no custom domain required. Runs directly on your Gmail account a
 - **Instant bilingual Welcome Email** (English or Egyptian Arabic RTL based on the visitor's active language).
 - **One-click Unsubscribe** secured with SHA-256 hashed tokens.
 - **Sheets Formula Injection protection** + `LockService` duplicate protection.
-- **Daily quota:** Free Gmail allows **100 emails/day** (~50 active subscribers with twice-daily delivery). Google Workspace allows **1,500/day**.
+- **Fake-email protection (Double Opt-In + DNS MX):** Validates syntax, blocks disposable domains, verifies domain MX records via `dns.google` before spending quota, and stores new signups as `pending` until the user clicks the confirmation link in their real inbox (unconfirmed rows auto-expire after 48h). Includes a 10-minute resend cooldown and daily pending email cap.
+- **Daily quota:** Free Gmail allows **100 sent emails/day** (resets every 24h — NOT 100 total subscribers). With twice-daily delivery, that covers **~50 active subscribers/day**; once-daily covers ~100/day. Google Workspace allows **1,500/day**.
 
 ---
 

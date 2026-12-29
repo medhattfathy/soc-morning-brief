@@ -4,17 +4,21 @@
  * Site:   https://medhattfathy.github.io/soc-morning-brief/
  *
  * Features:
- *   - Public Subscribe endpoint (POST): stores subscribers in bound Google Sheet ("Subscribers")
- *   - Instant Welcome Email (English or Egyptian Arabic RTL based on user's site language)
+ *   - Anti-fake protection:
+ *       1) Email syntax + disposable/test domain blocklist
+ *       2) Live DNS MX check (via dns.google) — rejects non-existent domains BEFORE using Gmail quota
+ *       3) Double Opt-In: new signups start as "pending" and only become "active" after clicking
+ *          the confirmation link sent to their real inbox (unconfirmed rows auto-expire after 48h)
+ *       4) CacheService cooldown per email (10 min) + daily cap on pending verification emails
  *   - One-click Unsubscribe endpoint (GET ?action=unsubscribe&email=...&token=...) with SHA-256 token hash
- *   - Twice-daily Digest Broadcast in TWO ways (pick either!):
- *       A) Built-in Apps Script Time-Driven Trigger calling sendLatestDigestFromGitHub() (Zero GitHub Secrets!)
+ *   - Twice-daily Digest Broadcast in TWO ways:
+ *       A) Built-in Apps Script Time-Driven Triggers calling sendLatestDigestFromGitHub() (Zero GitHub Secrets!)
  *       B) GitHub Actions POSTing { action: "broadcast", token: ADMIN_TOKEN, subject, html }
  *
  * Security:
  *   - No secrets hardcoded in this file (reads ADMIN_TOKEN from Script Properties if using Mode B)
  *   - LockService prevents duplicate race-condition rows
- *   - SHA-256 hashed unsubscribe tokens + constant-time equality check
+ *   - SHA-256 hashed confirm/unsubscribe tokens + constant-time equality check
  *   - Google Sheets formula-injection protection on stored strings
  *   - doGet() never leaks subscriber emails or tokens
  */
@@ -26,34 +30,41 @@ var CONFIG = {
   DIGEST_URL: "https://medhattfathy.github.io/soc-morning-brief/data/digest_email.html",
   TIMEZONE: "Africa/Cairo",
   MAX_EMAIL_LEN: 254,
+  PENDING_TTL_HOURS: 48,
+  EMAIL_COOLDOWN_SEC: 600,       // 10 min per-email resend cooldown
+  MAX_PENDING_EMAILS_DAY: 30,    // protect daily Gmail quota from spam floods
 };
 
-var HEADERS = ["Email", "Language", "SubscribedAt", "UnsubTokenHash", "Status", "LastSentAt", "Source"];
+var HEADERS = ["Email", "Language", "SubscribedAt", "TokenHash", "Status", "LastSentAt", "Source"];
 
-/**
- * One-click helper: run once from Apps Script editor to initialize the Subscribers tab.
- */
+// Common disposable / dummy domains blocked immediately (zero email quota spent)
+var BLOCKED_DOMAINS = {
+  "example.com": 1, "example.org": 1, "example.net": 1, "test.com": 1, "fake.com": 1,
+  "mailinator.com": 1, "guerrillamail.com": 1, "guerrillamail.net": 1, "sharklasers.com": 1,
+  "10minutemail.com": 1, "10minutemail.net": 1, "temp-mail.org": 1, "tempmail.com": 1,
+  "tempmail.net": 1, "yopmail.com": 1, "throwawaymail.com": 1, "trashmail.com": 1,
+  "dispostable.com": 1, "getnada.com": 1, "maildrop.cc": 1, "mohmal.com": 1,
+  "fakeinbox.com": 1, "mintemail.com": 1, "emailondeck.com": 1, "mailnesia.com": 1,
+};
+
 function setupSheet() {
   var sheet = getSheet_();
   Logger.log("Sheet ready: " + sheet.getName() + " | Rows: " + sheet.getLastRow());
   Logger.log("Remaining daily Gmail quota: " + MailApp.getRemainingDailyQuota());
 }
 
-/**
- * One-click helper: send a test Welcome Email to your own Google account email.
- */
 function testWelcomeToMe() {
   var me = Session.getActiveUser().getEmail();
   if (!me) {
     throw new Error("Could not detect active user email. Run this manually from the Apps Script editor.");
   }
-  sendWelcomeEmail_(me, "en", "TEST_TOKEN_PREVIEW");
-  Logger.log("Test Welcome Email sent to " + me);
+  sendConfirmEmail_(me, "en", "TEST_TOKEN_PREVIEW");
+  Logger.log("Test Confirmation Email sent to " + me);
 }
 
 /**
- * Option A (Zero GitHub Secrets!): attach a Time-Driven Trigger to this function
- * (e.g., twice daily at 06:00-07:00 and 18:00-19:00 Africa/Cairo).
+ * Option A (Zero GitHub Secrets!): attach Time-Driven Triggers to this function
+ * (e.g., twice daily at 6am-7am and 6pm-7pm Africa/Cairo).
  */
 function sendLatestDigestFromGitHub() {
   var url = CONFIG.DIGEST_URL + "?t=" + Math.floor(Date.now() / 60000);
@@ -72,42 +83,40 @@ function sendLatestDigestFromGitHub() {
 
 /**
  * Web App GET handler:
- *   - ?action=unsubscribe&email=...&token=... -> unsubscribes safely and shows bilingual confirmation page
- *   - no params -> safe health check JSON (never leaks emails!)
+ *   - ?action=confirm&email=...&token=...     -> confirms Double Opt-In (pending -> active)
+ *   - ?action=unsubscribe&email=...&token=... -> unsubscribes safely (active -> unsubscribed)
+ *   - no params                               -> safe health check JSON (never leaks emails!)
  */
 function doGet(e) {
   var params = (e && e.parameter) || {};
-  if (String(params.action || "").toLowerCase() === "unsubscribe") {
+  var action = String(params.action || "").toLowerCase();
+  if (action === "confirm") {
+    return handleConfirm_(params.email, params.token);
+  }
+  if (action === "unsubscribe") {
     return handleUnsubscribe_(params.email, params.token);
   }
   var sheet = getSheet_();
-  var active = countActive_(sheet);
   return jsonOut_({
     ok: true,
     service: "soc-morning-brief-gas",
-    active_subscribers: active,
+    active_subscribers: countByStatus_(sheet, "active"),
+    pending_subscribers: countByStatus_(sheet, "pending"),
     remaining_daily_quota: MailApp.getRemainingDailyQuota(),
+    double_opt_in: true,
   });
 }
 
-/**
- * Web App POST handler:
- *   - Expects JSON body sent as Content-Type: text/plain;charset=utf-8 (avoids browser CORS preflight)
- *     or application/json (from server/Actions), or form-encoded parameters.
- *   - action: "broadcast" (requires ADMIN_TOKEN Script Property)
- *   - default / action: "subscribe" -> adds subscriber + sends instant Welcome Email
- */
 function doPost(e) {
   try {
     var payload = parseBody_(e);
     var action = String(payload.action || "subscribe").toLowerCase().trim();
-
     if (action === "broadcast") {
       return handleBroadcast_(payload);
     }
     return handleSubscribe_(payload);
   } catch (err) {
-    return jsonOut_({ ok: false, error: "Server error: " + String(err && err.message || err) });
+    return jsonOut_({ ok: false, error: "Server error: " + String((err && err.message) || err) });
   }
 }
 
@@ -116,25 +125,49 @@ function handleSubscribe_(payload) {
   if (!isValidEmail_(email)) {
     return jsonOut_({ ok: false, error: "invalid_email" });
   }
+  var domain = email.split("@")[1];
+  if (isBlockedDomain_(domain)) {
+    return jsonOut_({ ok: false, error: "invalid_domain" });
+  }
+  if (!hasMxRecord_(domain)) {
+    return jsonOut_({ ok: false, error: "invalid_domain" });
+  }
+
   var lang = String(payload.lang || "en").toLowerCase() === "arz" ? "arz" : "en";
   var source = String(payload.source || "soc-morning-brief").slice(0, 60);
+
+  // Per-email resend cooldown (10 min) so nobody spams verification emails
+  var cache = CacheService.getScriptCache();
+  var cdKey = "cd_" + sha256Hex_(email).slice(0, 24);
+  if (cache.get(cdKey)) {
+    return jsonOut_({ ok: true, status: "pending_confirmation", note: "cooldown" });
+  }
 
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
     var sheet = getSheet_();
     var existingRow = findRowByEmail_(sheet, email);
-    var rawToken = Utilities.getUuid().replace(/-/g, "") + Utilities.getUuid().replace(/-/g, "");
+    if (existingRow > 0) {
+      var curStatus = String(sheet.getRange(existingRow, 5).getValue() || "").toLowerCase();
+      if (curStatus === "active") {
+        return jsonOut_({ ok: true, status: "already_subscribed" });
+      }
+    }
+
+    // Protect daily Gmail quota from spam floods of fake-looking real domains
+    var dayKey = "pcnt_" + Utilities.formatDate(new Date(), "UTC", "yyyyMMdd");
+    var sentToday = parseInt(cache.get(dayKey) || "0", 10);
+    if (sentToday >= CONFIG.MAX_PENDING_EMAILS_DAY || MailApp.getRemainingDailyQuota() <= 0) {
+      return jsonOut_({ ok: false, error: "rate_limited" });
+    }
+
+    var rawToken = newRawToken_();
     var tokenHash = sha256Hex_(rawToken);
     var nowIso = new Date().toISOString();
 
     if (existingRow > 0) {
-      var status = String(sheet.getRange(existingRow, 5).getValue() || "").toLowerCase();
-      if (status === "active") {
-        return jsonOut_({ ok: true, status: "already_subscribed" });
-      }
-      // Re-activate previously unsubscribed address with a fresh unsubscribe token
-      sheet.getRange(existingRow, 2, 1, 4).setValues([[safeCell_(lang), safeCell_(nowIso), safeCell_(tokenHash), "active"]]);
+      sheet.getRange(existingRow, 2, 1, 4).setValues([[safeCell_(lang), safeCell_(nowIso), safeCell_(tokenHash), "pending"]]);
       sheet.getRange(existingRow, 7).setValue(safeCell_(source));
     } else {
       sheet.appendRow([
@@ -142,18 +175,56 @@ function handleSubscribe_(payload) {
         safeCell_(lang),
         safeCell_(nowIso),
         safeCell_(tokenHash),
-        "active",
+        "pending",
         "",
         safeCell_(source),
       ]);
     }
 
-    var quotaLeft = MailApp.getRemainingDailyQuota();
-    if (quotaLeft > 0) {
-      sendWelcomeEmail_(email, lang, rawToken);
-      return jsonOut_({ ok: true, status: "subscribed", welcome_sent: true });
+    sendConfirmEmail_(email, lang, rawToken);
+    cache.put(cdKey, "1", CONFIG.EMAIL_COOLDOWN_SEC);
+    cache.put(dayKey, String(sentToday + 1), 86400);
+    return jsonOut_({ ok: true, status: "pending_confirmation", confirm_sent: true });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function handleConfirm_(emailRaw, tokenRaw) {
+  var email = normalizeEmail_(emailRaw);
+  var token = String(tokenRaw || "").trim();
+  if (!isValidEmail_(email) || !token) {
+    return htmlStatusPage_(false, "Invalid confirmation link.", "رابط التأكيد غير صالح.");
+  }
+
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var sheet = getSheet_();
+    var row = findRowByEmail_(sheet, email);
+    if (row < 2) {
+      return htmlStatusPage_(false, "Confirmation link expired or not found. Please subscribe again.", "رابط التأكيد منتهي أو غير موجود. اشترك تاني من الموقع.");
     }
-    return jsonOut_({ ok: true, status: "subscribed", welcome_sent: false, note: "daily_quota_reached" });
+    var status = String(sheet.getRange(row, 5).getValue() || "").toLowerCase();
+    if (status === "active") {
+      return htmlStatusPage_(true, "Your email is already confirmed! You'll receive the brief at 06:00 & 18:00 Cairo.", "إيميلك متأكد بالفعل! هتوصلك النشرة الساعة 6 ص و 6 م بتوقيت القاهرة.");
+    }
+    var storedHash = String(sheet.getRange(row, 4).getValue() || "");
+    if (!storedHash || !safeEqual_(storedHash, sha256Hex_(token))) {
+      return htmlStatusPage_(false, "Invalid or expired confirmation token.", "رمز التأكيد غير صحيح أو منتهي الصلاحية.");
+    }
+
+    // Activate subscriber & rotate token for future one-click Unsubscribe
+    var unsubToken = newRawToken_();
+    sheet.getRange(row, 4).setValue(safeCell_(sha256Hex_(unsubToken)));
+    sheet.getRange(row, 5).setValue("active");
+    sheet.getRange(row, 3).setValue(safeCell_(new Date().toISOString()));
+
+    return htmlStatusPage_(
+      true,
+      "Subscription confirmed! You'll receive SOC Morning Brief twice daily (06:00 & 18:00 Cairo).",
+      "تم تأكيد اشتراكك بنجاح! هتوصلك نشرة الـ SOC اليومية مرتين كل يوم (6 ص و 6 م بتوقيت القاهرة)."
+    );
   } finally {
     lock.releaseLock();
   }
@@ -163,7 +234,7 @@ function handleUnsubscribe_(emailRaw, tokenRaw) {
   var email = normalizeEmail_(emailRaw);
   var token = String(tokenRaw || "").trim();
   if (!isValidEmail_(email) || !token) {
-    return htmlStatusPage_(false, "Invalid Unsubscribe Link", "رابط إلغاء الاشتراك غير صالح.");
+    return htmlStatusPage_(false, "Invalid unsubscribe link.", "رابط إلغاء الاشتراك غير صالح.");
   }
 
   var lock = LockService.getScriptLock();
@@ -175,8 +246,7 @@ function handleUnsubscribe_(emailRaw, tokenRaw) {
       return htmlStatusPage_(false, "Email not found in subscriber list.", "الإيميل غير موجود في قائمة المشتركين.");
     }
     var storedHash = String(sheet.getRange(row, 4).getValue() || "");
-    var providedHash = sha256Hex_(token);
-    if (!storedHash || !safeEqual_(storedHash, providedHash)) {
+    if (!storedHash || !safeEqual_(storedHash, sha256Hex_(token))) {
       return htmlStatusPage_(false, "Invalid or expired unsubscribe token.", "الرمز غير صحيح أو منتهي الصلاحية.");
     }
     sheet.getRange(row, 5).setValue("unsubscribed");
@@ -191,10 +261,8 @@ function handleUnsubscribe_(emailRaw, tokenRaw) {
 }
 
 function handleBroadcast_(payload) {
-  var props = PropertiesService.getScriptProperties();
-  var expected = String(props.getProperty("ADMIN_TOKEN") || "").trim();
+  var expected = String(PropertiesService.getScriptProperties().getProperty("ADMIN_TOKEN") || "").trim();
   var provided = String(payload.token || payload.admin_token || "").trim();
-
   if (!expected || !safeEqual_(expected, provided)) {
     return jsonOut_({ ok: false, error: "unauthorized" });
   }
@@ -203,8 +271,7 @@ function handleBroadcast_(payload) {
   if (!subject || !html) {
     return jsonOut_({ ok: false, error: "missing_subject_or_html" });
   }
-  var result = broadcastDigest_(subject, html);
-  return jsonOut_(result);
+  return jsonOut_(broadcastDigest_(subject, html));
 }
 
 function broadcastDigest_(subject, htmlBody) {
@@ -212,6 +279,8 @@ function broadcastDigest_(subject, htmlBody) {
   lock.waitLock(15000);
   try {
     var sheet = getSheet_();
+    pruneExpiredPending_(sheet);
+
     var lastRow = sheet.getLastRow();
     if (lastRow < 2) {
       return { ok: true, sent: 0, skipped: 0, total_active: 0, remaining_quota: MailApp.getRemainingDailyQuota() };
@@ -219,10 +288,7 @@ function broadcastDigest_(subject, htmlBody) {
 
     var values = sheet.getRange(2, 1, lastRow - 1, HEADERS.length).getValues();
     var nowIso = new Date().toISOString();
-    var sent = 0;
-    var failed = 0;
-    var skippedQuota = 0;
-    var totalActive = 0;
+    var sent = 0, failed = 0, skippedQuota = 0, totalActive = 0;
     var webAppUrl = getWebAppUrl_();
 
     for (var i = 0; i < values.length; i++) {
@@ -237,12 +303,7 @@ function broadcastDigest_(subject, htmlBody) {
         continue;
       }
 
-      // Fresh tokenized unsubscribe link requires rotating? NO — rotate only if empty;
-      // otherwise append a generic safe unsubscribe instruction if token isn't recoverable
-      // (since we store only SHA-256 hash in the Sheet for security!).
-      // To give every email a working one-click unsubscribe link, rotate a fresh token only
-      // when sending OR include the recipient's unsubscribe URL via fresh token stored hashed!
-      var unsubToken = Utilities.getUuid().replace(/-/g, "") + Utilities.getUuid().replace(/-/g, "");
+      var unsubToken = newRawToken_();
       var unsubHash = sha256Hex_(unsubToken);
       var unsubUrl = webAppUrl
         ? webAppUrl + "?action=unsubscribe&email=" + encodeURIComponent(email) + "&token=" + encodeURIComponent(unsubToken)
@@ -280,36 +341,56 @@ function broadcastDigest_(subject, htmlBody) {
   }
 }
 
-function sendWelcomeEmail_(email, lang, rawToken) {
+/**
+ * Removes unconfirmed "pending" rows older than PENDING_TTL_HOURS (48h) so random junk never piles up.
+ */
+function pruneExpiredPending_(sheet) {
+  var lastRow = sheet.getLastRow();
+  if (lastRow < 2) return;
+  var values = sheet.getRange(2, 1, lastRow - 1, 5).getValues();
+  var cutoffMs = Date.now() - CONFIG.PENDING_TTL_HOURS * 3600000;
+  for (var i = values.length - 1; i >= 0; i--) {
+    var status = String(values[i][4] || "").toLowerCase();
+    if (status !== "pending") continue;
+    var ts = Date.parse(String(values[i][2] || ""));
+    if (!isNaN(ts) && ts < cutoffMs) {
+      sheet.deleteRow(i + 2);
+    }
+  }
+}
+
+function sendConfirmEmail_(email, lang, rawToken) {
   var webAppUrl = getWebAppUrl_();
-  var unsubUrl = webAppUrl
-    ? webAppUrl + "?action=unsubscribe&email=" + encodeURIComponent(email) + "&token=" + encodeURIComponent(rawToken)
+  var confirmUrl = webAppUrl
+    ? webAppUrl + "?action=confirm&email=" + encodeURIComponent(email) + "&token=" + encodeURIComponent(rawToken)
     : CONFIG.SITE_URL;
 
   var isAr = lang === "arz";
   var subject = isAr
-    ? "أهلاً بيك في نشرة الـ SOC اليومية — SOC Morning Brief"
-    : "Welcome to SOC Morning Brief — You're Subscribed!";
+    ? "أكّد اشتراكك في نشرة الـ SOC اليومية — SOC Morning Brief"
+    : "Confirm your subscription — SOC Morning Brief";
 
   var html = isAr
     ? '<div dir="rtl" style="font-family:Segoe UI,Tahoma,Arial,sans-serif;max-width:600px;margin:0 auto;background:#0b1220;color:#e5eefb;padding:28px;border-radius:14px;border:1px solid #1e2d45">' +
-      '<h1 style="margin:0 0 8px;color:#38bdf8;font-size:22px">أهلاً بيك في نشرة الـ SOC اليومية! 🛡️</h1>' +
-      '<p style="color:#cbd5e1;line-height:1.7;font-size:15px">تم تأكيد اشتراكك بنجاح. من دلوقتي هيوصلك أهم 12 خبر أمن سيبراني، ثغرات <strong>CISA KEV</strong>، وتقارير <strong>DFIR</strong> من <strong>28 مصدر رسمي</strong> مرتين يوميًا (<strong>6:00 ص و 6:00 م</strong> بتوقيت القاهرة).</p>' +
-      '<p style="margin:22px 0"><a href="' + escapeHtml_(CONFIG.SITE_URL) + '" style="display:inline-block;background:#0ea5e9;color:#ffffff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:9px">افتح الموقع دلوقتي ↗</a></p>' +
-      '<hr style="border:none;border-top:1px solid #1e2d45;margin:20px 0"/>' +
-      '<p style="font-size:12px;color:#94a3b8;margin:0">إعداد: Medhat Fathy (medhattfathy) · <a href="' + escapeHtml_(unsubUrl) + '" style="color:#f59e0b">إلغاء الاشتراك بضغطة واحدة</a></p>' +
+      '<h1 style="margin:0 0 10px;color:#38bdf8;font-size:21px">خطوة أخيرة — أكّد إيميلك</h1>' +
+      '<p style="color:#cbd5e1;line-height:1.7;font-size:15px">اضغط الزرار اللي تحت عشان تأكّد اشتراكك في <strong>نشرة الـ SOC اليومية</strong> (مرتين يوميًا: 6:00 ص و 6:00 م بتوقيت القاهرة).</p>' +
+      '<p style="margin:22px 0"><a href="' + escapeHtml_(confirmUrl) + '" style="display:inline-block;background:#0ea5e9;color:#ffffff;text-decoration:none;font-weight:700;padding:12px 24px;border-radius:9px">تأكيد الاشتراك ✓</a></p>' +
+      '<p style="font-size:12.5px;color:#94a3b8;line-height:1.6">لو إنت مطلبتش الاشتراك ده، تجاهل الرسالة تمامًا ومش هيوصلك أي حاجة. اللينك صالح لمدة 48 ساعة.</p>' +
+      '<hr style="border:none;border-top:1px solid #1e2d45;margin:18px 0"/>' +
+      '<p style="font-size:12px;color:#64748b;margin:0">SOC Morning Brief · <a href="' + escapeHtml_(CONFIG.SITE_URL) + '" style="color:#38bdf8">' + escapeHtml_(CONFIG.SITE_URL) + '</a></p>' +
       '</div>'
     : '<div dir="ltr" style="font-family:Segoe UI,Tahoma,Arial,sans-serif;max-width:600px;margin:0 auto;background:#0b1220;color:#e5eefb;padding:28px;border-radius:14px;border:1px solid #1e2d45">' +
-      '<h1 style="margin:0 0 8px;color:#38bdf8;font-size:22px">Welcome to SOC Morning Brief 🛡️</h1>' +
-      '<p style="color:#cbd5e1;line-height:1.7;font-size:15px">You are subscribed! Twice daily (<strong>06:00 &amp; 18:00 Cairo</strong>) you will receive the top 12 breaking security stories, <strong>CISA KEV</strong> additions, vendor PSIRTs, and <strong>DFIR</strong> research curated from <strong>28 official sources</strong>.</p>' +
-      '<p style="margin:22px 0"><a href="' + escapeHtml_(CONFIG.SITE_URL) + '" style="display:inline-block;background:#0ea5e9;color:#ffffff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:9px">Open Live Brief ↗</a></p>' +
-      '<hr style="border:none;border-top:1px solid #1e2d45;margin:20px 0"/>' +
-      '<p style="font-size:12px;color:#94a3b8;margin:0">Curated by Medhat Fathy (medhattfathy) · <a href="' + escapeHtml_(unsubUrl) + '" style="color:#f59e0b">Unsubscribe in one click</a></p>' +
+      '<h1 style="margin:0 0 10px;color:#38bdf8;font-size:21px">One quick step — confirm your email</h1>' +
+      '<p style="color:#cbd5e1;line-height:1.65;font-size:15px">Click the button below to confirm your subscription to <strong>SOC Morning Brief</strong> (top 12 security news, CISA KEV &amp; DFIR updates twice daily at 06:00 &amp; 18:00 Cairo).</p>' +
+      '<p style="margin:22px 0"><a href="' + escapeHtml_(confirmUrl) + '" style="display:inline-block;background:#0ea5e9;color:#ffffff;text-decoration:none;font-weight:700;padding:12px 24px;border-radius:9px">Confirm Subscription ✓</a></p>' +
+      '<p style="font-size:12.5px;color:#94a3b8;line-height:1.6">If you didn\'t request this, safely ignore this email — you will not be subscribed. This link expires in 48 hours.</p>' +
+      '<hr style="border:none;border-top:1px solid #1e2d45;margin:18px 0"/>' +
+      '<p style="font-size:12px;color:#64748b;margin:0">SOC Morning Brief · <a href="' + escapeHtml_(CONFIG.SITE_URL) + '" style="color:#38bdf8">' + escapeHtml_(CONFIG.SITE_URL) + '</a></p>' +
       '</div>';
 
   var plain = isAr
-    ? "أهلاً بيك في نشرة الـ SOC اليومية!\nهيوصلك التقرير مرتين يومياً (6 ص و 6 م بتوقيت القاهرة).\nالموقع: " + CONFIG.SITE_URL + "\nإلغاء الاشتراك: " + unsubUrl
-    : "Welcome to SOC Morning Brief!\nYou will receive the top 12 stories twice daily (06:00 & 18:00 Cairo).\nSite: " + CONFIG.SITE_URL + "\nUnsubscribe: " + unsubUrl;
+    ? "أكّد اشتراكك في نشرة الـ SOC اليومية:\n" + confirmUrl + "\nلو مطلبتش الاشتراك تجاهل الرسالة."
+    : "Confirm your SOC Morning Brief subscription:\n" + confirmUrl + "\nIf you didn't request this, ignore this email.";
 
   MailApp.sendEmail({
     to: email,
@@ -335,17 +416,51 @@ function injectUnsubFooter_(html, unsubUrl, lang) {
   return html + footer;
 }
 
+/**
+ * Checks if the domain has valid MX records via Google Public DNS-over-HTTPS.
+ * Fail-open ONLY on transient DNS API errors so real users aren't blocked by a DoH blip.
+ */
+function hasMxRecord_(domain) {
+  if (!domain) return false;
+  var cache = CacheService.getScriptCache();
+  var key = "mx_" + domain;
+  var cached = cache.get(key);
+  if (cached === "1") return true;
+  if (cached === "0") return false;
+  try {
+    var resp = UrlFetchApp.fetch("https://dns.google/resolve?name=" + encodeURIComponent(domain) + "&type=MX", {
+      muteHttpExceptions: true,
+    });
+    if (resp.getResponseCode() !== 200) return true;
+    var data = JSON.parse(resp.getContentText());
+    var ok = data.Status === 0 && Array.isArray(data.Answer) && data.Answer.length > 0;
+    cache.put(key, ok ? "1" : "0", ok ? 21600 : 1800);
+    return ok;
+  } catch (e) {
+    return true;
+  }
+}
+
+function isBlockedDomain_(domain) {
+  if (!domain) return true;
+  var d = domain.toLowerCase();
+  if (BLOCKED_DOMAINS[d]) return true;
+  var parts = d.split(".");
+  if (parts.length > 2) {
+    var root = parts.slice(-2).join(".");
+    if (BLOCKED_DOMAINS[root]) return true;
+  }
+  return false;
+}
+
 function getSheet_() {
-  var props = PropertiesService.getScriptProperties();
-  var sheetId = String(props.getProperty("SHEET_ID") || "").trim();
+  var sheetId = String(PropertiesService.getScriptProperties().getProperty("SHEET_ID") || "").trim();
   var ss = sheetId ? SpreadsheetApp.openById(sheetId) : SpreadsheetApp.getActiveSpreadsheet();
   if (!ss) {
     throw new Error("Bind this script to a Google Sheet (Extensions -> Apps Script) or set SHEET_ID in Script Properties.");
   }
   var sheet = ss.getSheetByName(CONFIG.SHEET_NAME);
-  if (!sheet) {
-    sheet = ss.insertSheet(CONFIG.SHEET_NAME);
-  }
+  if (!sheet) sheet = ss.insertSheet(CONFIG.SHEET_NAME);
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(HEADERS);
     sheet.setFrozenRows(1);
@@ -356,11 +471,7 @@ function getSheet_() {
 function getWebAppUrl_() {
   var override = String(PropertiesService.getScriptProperties().getProperty("WEB_APP_URL") || "").trim();
   if (override) return override;
-  try {
-    return ScriptApp.getService().getUrl() || "";
-  } catch (e) {
-    return "";
-  }
+  try { return ScriptApp.getService().getUrl() || ""; } catch (e) { return ""; }
 }
 
 function findRowByEmail_(sheet, email) {
@@ -368,20 +479,18 @@ function findRowByEmail_(sheet, email) {
   if (lastRow < 2) return -1;
   var col = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
   for (var i = 0; i < col.length; i++) {
-    if (normalizeEmail_(col[i][0]) === email) {
-      return i + 2;
-    }
+    if (normalizeEmail_(col[i][0]) === email) return i + 2;
   }
   return -1;
 }
 
-function countActive_(sheet) {
+function countByStatus_(sheet, targetStatus) {
   var lastRow = sheet.getLastRow();
   if (lastRow < 2) return 0;
   var col = sheet.getRange(2, 5, lastRow - 1, 1).getValues();
   var n = 0;
   for (var i = 0; i < col.length; i++) {
-    if (String(col[i][0] || "").toLowerCase() === "active") n++;
+    if (String(col[i][0] || "").toLowerCase() === targetStatus) n++;
   }
   return n;
 }
@@ -389,11 +498,13 @@ function countActive_(sheet) {
 function parseBody_(e) {
   if (e && e.postData && e.postData.contents) {
     var raw = String(e.postData.contents).trim();
-    if (raw.charAt(0) === "{") {
-      return JSON.parse(raw);
-    }
+    if (raw.charAt(0) === "{") return JSON.parse(raw);
   }
   return (e && e.parameter) || {};
+}
+
+function newRawToken_() {
+  return Utilities.getUuid().replace(/-/g, "") + Utilities.getUuid().replace(/-/g, "");
 }
 
 function normalizeEmail_(s) {
@@ -420,8 +531,7 @@ function sha256Hex_(input) {
 }
 
 function safeEqual_(a, b) {
-  var sa = String(a || "");
-  var sb = String(b || "");
+  var sa = String(a || ""), sb = String(b || "");
   var len = Math.max(sa.length, sb.length);
   var diff = sa.length ^ sb.length;
   for (var i = 0; i < len; i++) {
@@ -447,7 +557,7 @@ function jsonOut_(obj) {
 
 function htmlStatusPage_(ok, msgEn, msgAr) {
   var color = ok ? "#22c55e" : "#ef4444";
-  var title = ok ? "Unsubscribed" : "Notice";
+  var title = ok ? "Confirmed" : "Notice";
   var html =
     '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
     '<title>' + title + ' — SOC Morning Brief</title></head>' +
