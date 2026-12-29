@@ -252,7 +252,8 @@ window.BRIEF_CONFIG = {
     return t.relDay(Math.round(hrs / 24));
   }
 
-  function filteredItems() {
+  function filteredItems(opts) {
+    const ignoreTag = !!(opts && opts.ignoreTag);
     const now = Date.now();
     const ql = state.q.trim().toLowerCase();
     let list = (data.items || []).filter((it) => {
@@ -264,7 +265,7 @@ window.BRIEF_CONFIG = {
         if (ep && (now - ep) > hrs * 3600000) return false;
       }
       if (state.cat !== "all" && it.cat !== state.cat) return false;
-      if (state.tag && !(it.tags || []).includes(state.tag)) return false;
+      if (!ignoreTag && state.tag && !(it.tags || []).includes(state.tag)) return false;
       if (state.onlyCrit && it.severity !== "critical") return false;
       if (state.onlyCve && !(it.cves || []).length) return false;
       if (state.hideRead && readSet.has(it.id)) return false;
@@ -318,10 +319,13 @@ window.BRIEF_CONFIG = {
   function renderStackChips() {
     const t = tr();
     const counts = {};
-    (data.items || []).forEach((it) => (it.tags || []).forEach((tg) => { counts[tg] = (counts[tg] || 0) + 1; }));
-    const keys = Object.keys(STACK_LABELS).filter((k) => counts[k]);
+    // Count tags across the currently active window/category/search/read filters (ignoring only tag itself)
+    filteredItems({ ignoreTag: true }).forEach((it) => (it.tags || []).forEach((tg) => { counts[tg] = (counts[tg] || 0) + 1; }));
+    const keys = Object.keys(STACK_LABELS).filter((k) => counts[k] > 0 || state.tag === k);
     $("stackChips").innerHTML = `<span style="font-size:11px;color:var(--muted)">${t.stackLabel}</span>` +
-      keys.map((k) => `<button type="button" class="chip ${state.tag === k ? "active" : ""}" data-tag="${k}">${esc(STACK_LABELS[k])}<span class="cnt">${counts[k]}</span></button>`).join("");
+      (keys.length
+        ? keys.map((k) => `<button type="button" class="chip ${state.tag === k ? "active" : ""}" data-tag="${k}">${esc(STACK_LABELS[k])}<span class="cnt">${counts[k] || 0}</span></button>`).join("")
+        : `<span style="font-size:11px;color:var(--muted);opacity:.7">—</span>`);
     $("stackChips").querySelectorAll("[data-tag]").forEach((b) => {
       b.onclick = () => { state.tag = state.tag === b.dataset.tag ? "" : b.dataset.tag; renderAll(); };
     });
@@ -377,6 +381,7 @@ window.BRIEF_CONFIG = {
         const id = b.dataset.markread;
         if (readSet.has(id)) readSet.delete(id); else readSet.add(id);
         saveSet(READ_KEY, readSet);
+        if (state.hideRead) renderStackChips();
         renderList();
       };
     });
@@ -424,10 +429,10 @@ window.BRIEF_CONFIG = {
   };
   document.querySelectorAll(".seg-btn").forEach((b) => { b.onclick = () => { state.win = b.dataset.win; renderAll(); }; });
   document.querySelectorAll(".cat-btn").forEach((b) => { b.onclick = () => { state.cat = b.dataset.cat; renderAll(); }; });
-  $("searchIn").oninput = (e) => { state.q = e.target.value; renderList(); };
+  $("searchIn").oninput = (e) => { state.q = e.target.value; renderStackChips(); renderList(); };
   $("sortSel").onchange = (e) => { state.sort = e.target.value; renderList(); };
   $("viewModeBtn").onclick = () => { state.compact = !state.compact; $("viewModeBtn").textContent = state.compact ? tr().compactOn : tr().compactOff; renderList(); };
-  $("hideReadBtn").onclick = () => { state.hideRead = !state.hideRead; $("hideReadBtn").classList.toggle("active", state.hideRead); renderList(); };
+  $("hideReadBtn").onclick = () => { state.hideRead = !state.hideRead; $("hideReadBtn").classList.toggle("active", state.hideRead); renderStackChips(); renderList(); };
   $("resetFiltersBtn").onclick = () => { state = { ...state, cat: "all", tag: "", onlyCrit: false, onlyCve: false, q: "", hideRead: false }; $("searchIn").value = ""; $("hideReadBtn").classList.remove("active"); renderAll(); };
   $("kpiAll").onclick = () => { state.win = "168"; state.onlyCrit = false; state.onlyCve = false; renderAll(); };
   $("kpi24h").onclick = () => { state.win = "24"; state.onlyCrit = false; state.onlyCve = false; renderAll(); };
