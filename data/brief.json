@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-29T11:33:35.248812Z",
+  "generated_at": "2026-12-29T11:40:59.626482Z",
   "author": "Medhat Fathy (medhattfathy)",
   "stats": {
-    "total": 114,
-    "last_24h": 62,
+    "total": 118,
+    "last_24h": 63,
     "critical": 9,
     "cves": 34,
-    "sources_ok": 26,
+    "sources_ok": 28,
     "sources_total": 28
   },
   "top_ids": [
@@ -180,9 +180,9 @@
       "name": "Elastic Security Labs",
       "cat": "research",
       "url": "https://www.elastic.co/security-labs/rss/feed.xml",
-      "ok": false,
-      "count": 0,
-      "error": "unclosed CDATA section: line 31238, column 42"
+      "ok": true,
+      "count": 2,
+      "error": ""
     },
     {
       "id": "huntress",
@@ -233,10 +233,10 @@
       "id": "sophos-news",
       "name": "Sophos News",
       "cat": "research",
-      "url": "https://news.sophos.com/en-us/feed/",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 404: Not Found"
+      "url": "https://news.sophos.com/feed/",
+      "ok": true,
+      "count": 2,
+      "error": ""
     },
     {
       "id": "welivesec",
@@ -1089,6 +1089,22 @@
       "severity": "normal"
     },
     {
+      "id": "5bc731050f14b4",
+      "title": "How we traced an AWS intrusion to three CyberStrikeAI hosts",
+      "summary": "One IP reported for EC2 user-data enumeration led us to three Hong Kong hosts running CyberStrikeAI, ARTEX, and PentAGI. See how SSH keys, HTML hashes, and passive DNS linked them once we set aside framework defaults.",
+      "url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure",
+      "source": "Elastic Security Labs",
+      "source_id": "elastic-sec",
+      "cat": "research",
+      "published": "2026-12-28T15:30:00Z",
+      "cves": [],
+      "tags": [
+        "aws-cloud"
+      ],
+      "score": 38,
+      "severity": "normal"
+    },
+    {
       "id": "910e7be0eff1a8",
       "title": "Anthropic removes Claude app system scanner after privacy backlash",
       "summary": "Anthropic has disabled a device-fingerprinting mechanism in Claude Desktop for Windows and macOS after a researcher uncovered an extensive data-collection module called Umber Finch. [...]",
@@ -1467,6 +1483,20 @@
       "cves": [],
       "tags": [],
       "score": 38,
+      "severity": "normal"
+    },
+    {
+      "id": "3cc81c85556f16",
+      "title": "Deepfake Voice Cloning: How the Sophos Red Team Built a Tool to Perform Whaling",
+      "summary": "Attackers are using cloned voices and fake video calls to authorize multimillion-dollar transfers and get valid logins without exploiting anything. Ben Jacob, Technical Lead on the Sophos Red Team, describes how he built VoiceSwap, a real-time voice cloning platform with low enough latency to hold a phone call, for…",
+      "url": "https://www.sophos.com/en-us/blog/deepfake-voice-cloning-how-the-sophos-red-team-built-a-tool-to-perform-whaling",
+      "source": "Sophos News",
+      "source_id": "sophos-news",
+      "cat": "research",
+      "published": "2026-12-28T00:00:00Z",
+      "cves": [],
+      "tags": [],
+      "score": 26,
       "severity": "normal"
     },
     {
@@ -1885,6 +1915,20 @@
       "severity": "critical"
     },
     {
+      "id": "48f9136918e4b4",
+      "title": "Make yourself small before the holidays",
+      "summary": "What NSPM-19 means for security teams outside the federal perimeter, and what to do today, over the break, and in January",
+      "url": "https://www.sophos.com/en-us/blog/make-yourself-small-before-the-holidays",
+      "source": "Sophos News",
+      "source_id": "sophos-news",
+      "cat": "research",
+      "published": "2026-12-23T00:00:00Z",
+      "cves": [],
+      "tags": [],
+      "score": 18,
+      "severity": "normal"
+    },
+    {
       "id": "557ca2a6c3a473",
       "title": "A Valid Signature in the Wrong Zone: DNSSEC Insights From ACM CCS 2026, DNS-OARC 47 and IETF 127",
       "summary": "Analyzing DNSSEC RFCs together reveals hidden cache flaws that let attackers forge validated DNS answers, prompting fixes across major resolvers. The post A Valid Signature in the Wrong Zone: DNSSEC Insights From ACM CCS 2026, DNS-OARC 47 and IETF 127 appeared first on Unit 42 .",
@@ -2030,6 +2074,22 @@
       ],
       "score": 53,
       "severity": "high"
+    },
+    {
+      "id": "a9c81dd8ebe701",
+      "title": "Hunting AI agent abuse with NVIDIA OpenShell and Elastic Security",
+      "summary": "Follow an AI agent request through NVIDIA OpenShell policy and see which audit fields Elastic Security uses to detect signs of AI agent abuse, including blocked API writes and suspicious egress.",
+      "url": "https://www.elastic.co/security-labs/threat-command/nvidia-openshell-ai-agent-abuse",
+      "source": "Elastic Security Labs",
+      "source_id": "elastic-sec",
+      "cat": "research",
+      "published": "2026-12-22T15:20:07Z",
+      "cves": [],
+      "tags": [
+        "sentinelone"
+      ],
+      "score": 18,
+      "severity": "normal"
     },
     {
       "id": "cf9436cdbd7c17",
