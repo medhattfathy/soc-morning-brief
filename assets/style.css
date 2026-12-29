@@ -291,6 +291,72 @@ body.is-rtl .section-head h2 { font-family: var(--ar); font-size: 18px; letter-s
 }
 .top-meta .dot { opacity: .45; }
 
+/* ---------- TRENDING CVES STRIP ---------- */
+.cve-strip-section {
+  margin-bottom: 22px;
+  padding: 12px 0 14px;
+  border-top: 1px solid var(--border);
+}
+.cve-strip-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 9px;
+}
+.cve-strip-hint { font-size: 11px; color: var(--muted); }
+.cve-strip { display: flex; flex-wrap: wrap; gap: 6px; }
+.cve-trend-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 27px;
+  padding: 0 9px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-2);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  direction: ltr;
+  transition: border-color .12s, color .12s, background .12s;
+}
+.cve-trend-btn:hover { border-color: var(--border-strong); color: var(--text); background: var(--surface-hover); }
+.cve-trend-btn.is-kev { border-color: var(--crit-line); background: var(--crit-bg); color: var(--crit); }
+.cve-trend-btn.is-crit { border-color: var(--high-line); color: var(--high); }
+.cve-trend-btn.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.cve-trend-btn .cve-meta {
+  font-size: 9.5px;
+  font-weight: 700;
+  opacity: .8;
+  padding-left: 5px;
+  border-left: 1px solid currentColor;
+}
+
+/* ---------- EXPORT MODAL ---------- */
+.export-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.export-grid .btn { width: 100%; height: 34px; }
+.webhook-box {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.webhook-box label {
+  display: block;
+  font-size: 11.2px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.wh-row { display: flex; gap: 6px; }
+.wh-row input { flex: 1; }
+
 /* ---------- TOOLBAR ---------- */
 .toolbar {
   padding: 14px 0 12px;

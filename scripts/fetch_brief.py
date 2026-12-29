@@ -5,6 +5,7 @@ Pulls 37 public official security news, CVE/KEV, vendor PSIRT, and DFIR/detectio
 Generates:
   - data/brief.json        (7-day rolling archive + source health + stats)
   - data/digest_email.html (HTML email digest ready for Apps Script / SMTP)
+  - data/feed.xml          (RSS 2.0 feed of top 30 stories for Slack / Teams / Feedly / n8n)
 Author: Medhat Fathy (medhattfathy)
 """
 from __future__ import annotations
@@ -28,6 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 BRIEF_PATH = DATA_DIR / "brief.json"
 DIGEST_HTML_PATH = DATA_DIR / "digest_email.html"
+RSS_PATH = DATA_DIR / "feed.xml"
 
 UA = "SOC-Morning-Brief/1.0 (+https://github.com/medhattfathy/soc-morning-brief)"
 TIMEOUT = 18
@@ -360,6 +362,43 @@ def build_email_html(brief: dict[str, Any]) -> str:
 </body></html>"""
 
 
+def build_rss_xml(brief: dict[str, Any]) -> str:
+    items = brief.get("items", [])[:30]
+    pub_build = email.utils.format_datetime(dt.datetime.now(dt.timezone.utc))
+    rows = []
+    for it in items:
+        try:
+            pub_rfc = email.utils.format_datetime(parse_date(it.get("published")))
+        except Exception:
+            pub_rfc = pub_build
+        cats = "".join(f"<category>{html.escape(c)}</category>" for c in ([it.get("cat", "")] + list(it.get("cves", []))[:5]) if c)
+        prefix = "[CRITICAL] " if it.get("severity") == "critical" else ""
+        desc = f"{it.get('source', '')}: {it.get('summary', '')}"
+        rows.append(
+            "    <item>\n"
+            f"      <title>{html.escape(prefix + it.get('title', ''))}</title>\n"
+            f"      <link>{html.escape(it.get('url', ''))}</link>\n"
+            f"      <guid isPermaLink=\"true\">{html.escape(it.get('url', ''))}</guid>\n"
+            f"      <pubDate>{pub_rfc}</pubDate>\n"
+            f"      <description>{html.escape(desc)}</description>\n"
+            f"      {cats}\n"
+            "    </item>"
+        )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0">\n'
+        '  <channel>\n'
+        '    <title>SOC Morning Brief</title>\n'
+        '    <link>https://medhattfathy.github.io/soc-morning-brief/</link>\n'
+        '    <description>Hourly curated SOC, CISA KEV, vendor PSIRT, DFIR &amp; Cloud threat intelligence from 37 official feeds.</description>\n'
+        '    <language>en-us</language>\n'
+        f'    <lastBuildDate>{pub_build}</lastBuildDate>\n'
+        + "\n".join(rows) + "\n"
+        '  </channel>\n'
+        '</rss>\n'
+    )
+
+
 def main() -> int:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     now = dt.datetime.now(dt.timezone.utc)
@@ -427,6 +466,7 @@ def main() -> int:
     }
     BRIEF_PATH.write_text(json.dumps(brief, ensure_ascii=False, indent=2), encoding="utf-8")
     DIGEST_HTML_PATH.write_text(build_email_html(brief), encoding="utf-8")
+    RSS_PATH.write_text(build_rss_xml(brief), encoding="utf-8")
     print(f"\nDONE: {len(items)} items ({last_24h} in 24h, {crit_cnt} critical, {len(all_cves)} CVEs), {ok_count}/{len(FEEDS)} feeds OK.")
     return 0
 

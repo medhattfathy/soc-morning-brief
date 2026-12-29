@@ -14,6 +14,8 @@ window.BRIEF_CONFIG = {
   const SAVE_KEY = "soc_brief_saved_v1";
   const THEME_KEY = "soc_brief_theme_v1";
   const LANG_KEY = "soc_brief_lang_v1";
+  const WEBHOOK_KEY = "soc_brief_webhook_v1";
+  const RSS_URL = "https://medhattfathy.github.io/soc-morning-brief/data/feed.xml";
 
   const I18N = {
     en: {
@@ -21,7 +23,26 @@ window.BRIEF_CONFIG = {
       langBtn: "مصري",
       title: "SOC Morning Brief",
       sub: 'by <a href="https://medhattfathy.github.io/" target="_blank" rel="noopener">Medhat Fathy</a> · Site updates hourly · Daily email at 06:00 Cairo',
-      copyBrief: "Copy Daily Brief",
+      copyBrief: "Export",
+      cveTrendLbl: "TRENDING CVES",
+      cveTrendHint: "Click any CVE to filter across all 37 sources",
+      expTitle: "Export & Shift Handover",
+      expNote: "Copy the top 10 brief formatted for your team chat, wiki, or SOC handover — or subscribe via RSS.",
+      expMd: "Copy Markdown",
+      expSlack: "Copy Slack Format",
+      expTeams: "Copy Teams / Text",
+      expJson: "Download JSON",
+      expRss: "Copy RSS Feed URL (Slack / Teams / Feedly)",
+      whLbl: "Optional: Push directly to Slack / Discord Webhook (saved only in your browser)",
+      whSend: "Send",
+      whSending: "Sending...",
+      whOk: "Sent to webhook!",
+      whBadUrl: "Enter a valid https:// webhook URL first.",
+      whFail: "Direct browser POST blocked by CORS (normal for Slack/Teams) — use Copy Slack/Teams Format instead, or subscribe via the RSS URL!",
+      toastRss: "RSS feed URL copied!",
+      toastSlack: "Slack format copied!",
+      toastTeams: "Teams / handover text copied!",
+      toastJson: "Brief JSON downloaded!",
       subscribe: "Subscribe",
       sources: "Sources",
       theme: "Light",
@@ -85,7 +106,7 @@ window.BRIEF_CONFIG = {
       srcModalTitle: "Official Sources",
       thSrc: "Source", thCat: "Category", thSt: "Status", thCnt: "Items",
       stOk: "Live", stFail: "Retrying",
-      footer: 'All stories link directly to their official publishers · Site updates hourly · Daily email at 06:00 Cairo · <a href="data/digest_email.html" target="_blank" rel="noopener">Preview Email Digest</a> · <a href="https://github.com/medhattfathy/soc-morning-brief" target="_blank" rel="noopener">GitHub</a>',
+      footer: 'All stories link directly to their official publishers · Site updates hourly · Daily email at 06:00 Cairo · <a href="data/feed.xml" target="_blank" rel="noopener">RSS</a> · <a href="data/digest_email.html" target="_blank" rel="noopener">Email Preview</a> · <a href="https://github.com/medhattfathy/soc-morning-brief" target="_blank" rel="noopener">GitHub</a>',
       relMin: (m) => `${m}m ago`, relHr: (h) => `${h}h ago`, relDay: (d) => `${d}d ago`,
       cats: { cve: "Vulns / KEV", news: "News", research: "Research & DFIR", detection: "Detection", cloud: "Cloud" },
     },
@@ -94,7 +115,26 @@ window.BRIEF_CONFIG = {
       langBtn: "English",
       title: "نشرة الـ SOC اليومية",
       sub: 'إعداد <a href="https://medhattfathy.github.io/" target="_blank" rel="noopener">Medhat Fathy</a> · الموقع بيتحدّث كل ساعة · الإيميل مرة يوميًا (6 ص القاهرة)',
-      copyBrief: "انسخ ملخص اليوم",
+      copyBrief: "تصدير / مشاركة",
+      cveTrendLbl: "أهم الـ CVEs",
+      cveTrendHint: "اضغط على أي CVE للفلترة في كل الـ 37 مصدر",
+      expTitle: "تصدير و Shift Handover",
+      expNote: "انسخ أهم 10 أخبار بصيغة جاهزة لـ Slack أو Teams أو Notion — أو اشترك بالـ RSS.",
+      expMd: "نسخ Markdown",
+      expSlack: "نسخ صيغة Slack",
+      expTeams: "نسخ Teams / نص",
+      expJson: "تحميل JSON",
+      expRss: "نسخ رابط RSS (Slack / Teams / Feedly)",
+      whLbl: "اختياري: ابعت مباشرة لـ Slack / Discord Webhook (بيتحفظ في متصفحك فقط)",
+      whSend: "إرسال",
+      whSending: "جاري الإرسال...",
+      whOk: "تم الإرسال للـ Webhook!",
+      whBadUrl: "اكتب رابط webhook يبدأ بـ https:// الأول.",
+      whFail: "المتصفح منع الإرسال بسبب CORS (طبيعي مع Slack/Teams) — استخدم زر النسخ أو رابط الـ RSS!",
+      toastRss: "تم نسخ رابط الـ RSS!",
+      toastSlack: "تم نسخ صيغة Slack!",
+      toastTeams: "تم نسخ نص Teams!",
+      toastJson: "تم تحميل ملف JSON!",
       subscribe: "اشترك بالإيميل",
       sources: "المصادر",
       theme: "فاتح",
@@ -158,7 +198,7 @@ window.BRIEF_CONFIG = {
       srcModalTitle: "المصادر الرسمية",
       thSrc: "المصدر", thCat: "التصنيف", thSt: "الحالة", thCnt: "العدد",
       stOk: "شغّال", stFail: "إعادة محاولة",
-      footer: 'كل الأخبار مربوطة بمصادرها الرسمية مباشرةً · الموقع كل ساعة · الإيميل 6 ص يوميًا · <a href="data/digest_email.html" target="_blank" rel="noopener">معاينة نسخة الإيميل</a> · <a href="https://github.com/medhattfathy/soc-morning-brief" target="_blank" rel="noopener">GitHub</a>',
+      footer: 'كل الأخبار مربوطة بمصادرها الرسمية مباشرةً · الموقع كل ساعة · الإيميل 6 ص يوميًا · <a href="data/feed.xml" target="_blank" rel="noopener">RSS</a> · <a href="data/digest_email.html" target="_blank" rel="noopener">معاينة الإيميل</a> · <a href="https://github.com/medhattfathy/soc-morning-brief" target="_blank" rel="noopener">GitHub</a>',
       relMin: (m) => `منذ ${m} د`, relHr: (h) => `منذ ${h} س`, relDay: (d) => `منذ ${d} يوم`,
       cats: { cve: "ثغرات / KEV", news: "أخبار", research: "أبحاث و DFIR", detection: "Detection", cloud: "Cloud" },
     },
@@ -201,6 +241,18 @@ window.BRIEF_CONFIG = {
     $("uiTitle").textContent = t.title;
     $("uiSub").innerHTML = t.sub;
     $("copyBriefBtn").textContent = t.copyBrief;
+    $("cveTrendLbl").textContent = t.cveTrendLbl;
+    $("cveTrendHint").textContent = t.cveTrendHint;
+    $("expTitle").textContent = t.expTitle;
+    $("closeExportBtn").textContent = t.close;
+    $("expNote").textContent = t.expNote;
+    $("expMdBtn").textContent = t.expMd;
+    $("expSlackBtn").textContent = t.expSlack;
+    $("expTeamsBtn").textContent = t.expTeams;
+    $("expJsonBtn").textContent = t.expJson;
+    $("expRssBtn").textContent = t.expRss;
+    $("whLbl").textContent = t.whLbl;
+    $("whSendBtn").textContent = t.whSend;
     $("subOpenBtn").textContent = t.subscribe;
     $("sourcesBtn").textContent = t.sources;
     $("themeBtn").textContent = document.body.classList.contains("light") ? t.themeDark : t.themeLight;
@@ -413,8 +465,58 @@ window.BRIEF_CONFIG = {
     </tr>`).join("");
   }
 
+  function renderTrendingCves() {
+    const sec = $("cveTrendSection");
+    const box = $("cveTrendList");
+    if (!sec || !box) return;
+    const now = Date.now();
+    const hrs = state.win === "saved" ? 168 : Number(state.win);
+    const map = new Map();
+    (data.items || []).forEach((it) => {
+      if (state.win === "saved") { if (!savedSet.has(it.id)) return; }
+      else {
+        const ep = Date.parse(it.published || "");
+        if (ep && (now - ep) > hrs * 3600000) return;
+      }
+      (it.cves || []).forEach((rawCve) => {
+        const cve = String(rawCve || "").toUpperCase();
+        if (!cve) return;
+        let rec = map.get(cve);
+        if (!rec) { rec = { cve, sources: new Set(), count: 0, kev: false, crit: false }; map.set(cve, rec); }
+        rec.sources.add(it.source_id || it.source);
+        rec.count++;
+        if (it.source_id === "cisa-kev") rec.kev = true;
+        if (it.severity === "critical") rec.crit = true;
+      });
+    });
+    const list = Array.from(map.values())
+      .sort((a, b) => (Number(b.kev) - Number(a.kev)) || (b.sources.size - a.sources.size) || (Number(b.crit) - Number(a.crit)) || (b.count - a.count))
+      .slice(0, 10);
+    if (!list.length) { sec.style.display = "none"; return; }
+    sec.style.display = "block";
+    const activeQ = state.q.trim().toUpperCase();
+    box.innerHTML = list.map((r) => {
+      const cls = r.kev ? " is-kev" : r.crit ? " is-crit" : "";
+      const act = activeQ === r.cve ? " active" : "";
+      const meta = r.kev ? "KEV" : r.sources.size > 1 ? `${r.sources.size}×` : "";
+      return `<button type="button" class="cve-trend-btn${cls}${act}" data-cve="${esc(r.cve)}" title="Filter news mentioning ${esc(r.cve)}">` +
+        `<span class="cve-id">${esc(r.cve)}</span>` +
+        (meta ? `<span class="cve-meta">${esc(meta)}</span>` : "") +
+        `</button>`;
+    }).join("");
+    box.querySelectorAll("[data-cve]").forEach((b) => {
+      b.onclick = () => {
+        const cve = b.dataset.cve;
+        state.q = state.q.trim().toUpperCase() === cve ? "" : cve;
+        $("searchIn").value = state.q;
+        renderAll();
+      };
+    });
+  }
+
   function renderAll() {
     renderStats();
+    renderTrendingCves();
     renderStackChips();
     renderList();
     document.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.win === state.win));
@@ -447,19 +549,95 @@ window.BRIEF_CONFIG = {
     $("toggleTopBtn").textContent = hide ? tr().show : tr().hide;
   };
 
-  $("copyBriefBtn").onclick = async () => {
+  function getTopStories() {
     const byId = new Map((data.items || []).map((x) => [x.id, x]));
-    const tops = (data.top_ids || []).map((id) => byId.get(id)).filter(Boolean);
-    const md = [
+    return (data.top_ids || []).map((id) => byId.get(id)).filter(Boolean);
+  }
+  function buildMarkdownBrief() {
+    const tops = getTopStories();
+    return [
       `# SOC Morning Brief (${new Date().toISOString().slice(0, 10)})`,
-      `> ${data.stats?.total || 0} stories · ${data.stats?.critical || 0} critical · ${data.stats?.cves || 0} CVEs`,
+      `> ${data.stats?.total || 0} stories · ${data.stats?.critical || 0} critical · ${data.stats?.cves || 0} CVEs · ${data.stats?.sources_ok || 0}/${data.stats?.sources_total || 0} sources`,
       "",
       ...tops.map((it, i) => `${i + 1}. ${it.severity === "critical" ? "[CRITICAL] " : ""}**[${it.title}](${it.url})** — *${it.source}*${it.cves?.length ? ` (\`${it.cves.join(", ")}\`)` : ""}`),
       "",
       `Source: https://medhattfathy.github.io/soc-morning-brief/`,
     ].join("\n");
-    try { await navigator.clipboard.writeText(md); toast(tr().toastCopied); }
+  }
+  function buildSlackBrief() {
+    const tops = getTopStories();
+    return [
+      `*SOC Morning Brief — ${new Date().toISOString().slice(0, 10)}*`,
+      `_${data.stats?.total || 0} stories · ${data.stats?.critical || 0} critical · ${data.stats?.cves || 0} CVEs_`,
+      "",
+      ...tops.map((it, i) => `${i + 1}. ${it.severity === "critical" ? ":rotating_light: " : ""}<${it.url}|${it.title}> — _${it.source}_${it.cves?.length ? ` \`${it.cves.slice(0, 3).join(", ")}\`` : ""}`),
+      "",
+      `<https://medhattfathy.github.io/soc-morning-brief/|Open full brief>`,
+    ].join("\n");
+  }
+  function buildTeamsBrief() {
+    const tops = getTopStories();
+    const kevs = tops.filter((x) => x.source_id === "cisa-kev" || x.severity === "critical");
+    const lines = [
+      `SOC MORNING BRIEF (${new Date().toISOString().slice(0, 10)})`,
+      `Stats: ${data.stats?.total || 0} stories | ${data.stats?.critical || 0} critical | ${data.stats?.cves || 0} CVEs`,
+      "",
+    ];
+    if (kevs.length) {
+      lines.push("ACTION REQUIRED / CRITICAL:");
+      kevs.forEach((it) => lines.push(`- ${it.title} (${it.source}) ${it.url}`));
+      lines.push("");
+    }
+    lines.push("TOP 10:");
+    tops.forEach((it, i) => lines.push(`${i + 1}. ${it.title} [${it.source}] — ${it.url}`));
+    lines.push("", "Live: https://medhattfathy.github.io/soc-morning-brief/");
+    return lines.join("\n");
+  }
+  async function copyText(txt, okMsg) {
+    try { await navigator.clipboard.writeText(txt); toast(okMsg); }
     catch { toast(tr().toastCopyFail); }
+  }
+
+  $("copyBriefBtn").onclick = () => {
+    try { $("webhookUrl").value = localStorage.getItem(WEBHOOK_KEY) || ""; } catch {}
+    $("whStatus").style.display = "none";
+    $("exportModal").classList.add("show");
+  };
+  $("expMdBtn").onclick = () => copyText(buildMarkdownBrief(), tr().toastCopied);
+  $("expSlackBtn").onclick = () => copyText(buildSlackBrief(), tr().toastSlack);
+  $("expTeamsBtn").onclick = () => copyText(buildTeamsBrief(), tr().toastTeams);
+  $("expRssBtn").onclick = () => copyText(RSS_URL, tr().toastRss);
+  $("expJsonBtn").onclick = () => {
+    const blob = new Blob([JSON.stringify({ generated_at: data.generated_at, stats: data.stats, top: getTopStories(), items: filteredItems() }, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `soc-morning-brief-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast(tr().toastJson);
+  };
+  $("whSendBtn").onclick = async () => {
+    const t = tr();
+    const url = ($("webhookUrl").value || "").trim();
+    const st = $("whStatus");
+    const btn = $("whSendBtn");
+    st.style.display = "block";
+    if (!/^https:\/\/\S+/i.test(url)) { st.className = "sub-status err"; st.textContent = t.whBadUrl; return; }
+    try { localStorage.setItem(WEBHOOK_KEY, url); } catch {}
+    btn.disabled = true; btn.textContent = t.whSending;
+    const isDiscord = /discord(?:app)?\.com\/api\/webhooks\//i.test(url);
+    const body = isDiscord
+      ? { content: buildMarkdownBrief().slice(0, 1950) }
+      : { text: buildSlackBrief() };
+    try {
+      const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      st.className = "sub-status ok"; st.textContent = t.whOk;
+    } catch {
+      st.className = "sub-status err"; st.textContent = t.whFail;
+    } finally {
+      btn.disabled = false; btn.textContent = t.whSend;
+    }
   };
 
   $("themeBtn").onclick = () => {
@@ -472,12 +650,14 @@ window.BRIEF_CONFIG = {
 
   // Modals & keyboard shortcuts
   const openSubModal = () => { $("subModal").classList.add("show"); setTimeout(() => $("subEmail").focus(), 40); };
-  const closeModals = () => { $("subModal").classList.remove("show"); $("sourcesModal").classList.remove("show"); };
+  const closeModals = () => { $("subModal").classList.remove("show"); $("sourcesModal").classList.remove("show"); $("exportModal").classList.remove("show"); };
   const openSourcesModal = () => { renderSourcesModal(); $("sourcesModal").classList.add("show"); };
 
   $("subOpenBtn").onclick = openSubModal;
   $("closeSubBtn").onclick = closeModals;
   $("subModal").onclick = (e) => { if (e.target === $("subModal")) closeModals(); };
+  $("closeExportBtn").onclick = closeModals;
+  $("exportModal").onclick = (e) => { if (e.target === $("exportModal")) closeModals(); };
   $("sourcesBtn").onclick = openSourcesModal;
   $("kpiSources").onclick = openSourcesModal;
   $("closeSourcesBtn").onclick = closeModals;
