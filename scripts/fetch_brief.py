@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """SOC Morning Brief — Official RSS / Atom / JSON Feed Aggregator.
 Pure Python stdlib (zero external pip dependencies).
-Pulls 28 public official security news, CVE/KEV, vendor PSIRT, and DFIR/detection blogs.
+Pulls 37 public official security news, CVE/KEV, vendor PSIRT, and DFIR/detection blogs.
 Generates:
   - data/brief.json        (7-day rolling archive + source health + stats)
   - data/digest_email.html (HTML email digest ready for Apps Script / SMTP)
@@ -95,6 +95,25 @@ FEEDS: list[dict[str, str]] = [
      "url": "https://www.f5.com/labs/rss-feeds/all.xml"},
     {"id": "aws-sec", "name": "AWS Security Blog", "cat": "cloud", "type": "xml",
      "url": "https://aws.amazon.com/blogs/security/feed/"},
+    # --- Priority 4: Added Official PSIRT, Cloud, Identity & Threat Intel ---
+    {"id": "palo-psirt", "name": "Palo Alto PSIRT", "cat": "cve", "type": "xml",
+     "url": "https://security.paloaltonetworks.com/rss.xml"},
+    {"id": "github-sec-blog", "name": "GitHub Security Blog", "cat": "research", "type": "xml",
+     "url": "https://github.blog/security/feed/"},
+    {"id": "wiz", "name": "Wiz Research", "cat": "cloud", "type": "xml",
+     "url": "https://www.wiz.io/feed/rss.xml"},
+    {"id": "specterops", "name": "SpecterOps Blog", "cat": "detection", "type": "xml",
+     "url": "https://specterops.io/feed/"},
+    {"id": "datadog-sec", "name": "Datadog Security Labs", "cat": "cloud", "type": "xml",
+     "url": "https://securitylabs.datadoghq.com/rss/feed.xml"},
+    {"id": "proofpoint", "name": "Proofpoint Threat Insight", "cat": "research", "type": "xml",
+     "url": "https://www.proofpoint.com/us/rss.xml"},
+    {"id": "checkpoint", "name": "Check Point Research", "cat": "research", "type": "xml",
+     "url": "https://research.checkpoint.com/feed/"},
+    {"id": "securelist", "name": "Securelist (Kaspersky)", "cat": "research", "type": "xml",
+     "url": "https://securelist.com/feed/"},
+    {"id": "arcticwolf", "name": "Arctic Wolf Labs", "cat": "research", "type": "xml",
+     "url": "https://arcticwolf.com/feed/"},
 ]
 
 STACK_RULES: list[tuple[str, str]] = [
