@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-30T09:59:25.722195Z",
+  "generated_at": "2026-12-30T17:19:25.251313Z",
   "author": "Medhat Fathy (medhattfathy)",
   "stats": {
-    "total": 165,
-    "last_24h": 58,
-    "critical": 12,
-    "cves": 45,
-    "sources_ok": 37,
+    "total": 182,
+    "last_24h": 40,
+    "critical": 20,
+    "cves": 52,
+    "sources_ok": 36,
     "sources_total": 37
   },
   "top_ids": [
+    "3c584985b6429a",
+    "814d63ae1a753d",
+    "c9cb6c2f1640e4",
+    "15f473bfd4da63",
+    "6e9d245803c9ad",
+    "25f28e0592610d",
+    "294103c200ff91",
+    "7593bdacf64dab",
     "49398ddc2ee2ad",
-    "19901030835b4a",
-    "01c7af025eb294",
-    "c0ece4e6116960",
-    "538006770148f7",
-    "ac3b30faf44dec",
-    "c94650b2e8996b",
-    "dff10d85f8d096",
-    "10b019e7896d71",
-    "d93225689c761a"
+    "19901030835b4a"
   ],
   "sources": [
     {
@@ -28,7 +28,7 @@
       "cat": "cve",
       "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
       "ok": true,
-      "count": 7,
+      "count": 15,
       "error": ""
     },
     {
@@ -37,7 +37,7 @@
       "cat": "cve",
       "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
       "ok": true,
-      "count": 3,
+      "count": 2,
       "error": ""
     },
     {
@@ -127,7 +127,7 @@
       "cat": "news",
       "url": "https://isc.sans.edu/rssfeed.xml",
       "ok": true,
-      "count": 4,
+      "count": 5,
       "error": ""
     },
     {
@@ -244,7 +244,7 @@
       "cat": "research",
       "url": "https://www.welivesecurity.com/en/rss/feed/",
       "ok": true,
-      "count": 1,
+      "count": 2,
       "error": ""
     },
     {
@@ -289,7 +289,7 @@
       "cat": "research",
       "url": "https://github.blog/security/feed/",
       "ok": true,
-      "count": 2,
+      "count": 3,
       "error": ""
     },
     {
@@ -298,7 +298,7 @@
       "cat": "cloud",
       "url": "https://www.wiz.io/feed/rss.xml",
       "ok": true,
-      "count": 2,
+      "count": 0,
       "error": ""
     },
     {
@@ -342,9 +342,9 @@
       "name": "Securelist (Kaspersky)",
       "cat": "research",
       "url": "https://securelist.com/feed/",
-      "ok": true,
-      "count": 3,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "<urlopen error timed out>"
     },
     {
       "id": "arcticwolf",
@@ -357,6 +357,226 @@
     }
   ],
   "items": [
+    {
+      "id": "3c46abc65a7729",
+      "title": "Princess Cruises phishing emails use real customer booking data",
+      "summary": "Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit card information. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/",
+      "source": "BleepingComputer",
+      "source_id": "bleeping",
+      "cat": "news",
+      "published": "2026-12-30T16:31:42Z",
+      "cves": [],
+      "tags": [
+        "ransomware"
+      ],
+      "signals": [],
+      "score": 29,
+      "severity": "normal"
+    },
+    {
+      "id": "edee93f30c0892",
+      "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+      "summary": "Revisit the stories GitHub Blog readers turned to for building with agents and automating the busywork. The post Coding agents, automation, and Git under the hood: Top blog posts of 2026 appeared first on The GitHub Blog .",
+      "url": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
+      "source": "GitHub Security Blog",
+      "source_id": "github-sec-blog",
+      "cat": "research",
+      "published": "2026-12-30T16:00:00Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 33,
+      "severity": "normal"
+    },
+    {
+      "id": "d2d023ae069f8f",
+      "title": "People Remember how you Make them Feel, (Wed, Dec 30th)",
+      "summary": "All Human, No AI (yes spellcheck)... It has been a sincere privilege Dr J!",
+      "url": "https://isc.sans.edu/diary/rss/33662",
+      "source": "SANS ISC Diary",
+      "source_id": "sans-isc",
+      "cat": "news",
+      "published": "2026-12-30T15:45:03Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 25,
+      "severity": "normal"
+    },
+    {
+      "id": "e022e78f222a2f",
+      "title": "Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes",
+      "summary": "An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/",
+      "source": "BleepingComputer",
+      "source_id": "bleeping",
+      "cat": "news",
+      "published": "2026-12-30T15:26:18Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 33,
+      "severity": "normal"
+    },
+    {
+      "id": "88041659ff8a19",
+      "title": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
+      "summary": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490…",
+      "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+      "source": "The Hacker News",
+      "source_id": "thn",
+      "cat": "news",
+      "published": "2026-12-30T15:18:58Z",
+      "cves": [
+        "CVE-2026-19490"
+      ],
+      "tags": [],
+      "signals": [],
+      "score": 58,
+      "severity": "high"
+    },
+    {
+      "id": "d134f9abde12c7",
+      "title": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls",
+      "summary": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path…",
+      "url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
+      "source": "The Hacker News",
+      "source_id": "thn",
+      "cat": "news",
+      "published": "2026-12-30T15:07:26Z",
+      "cves": [
+        "CVE-2026-162355"
+      ],
+      "tags": [],
+      "signals": [],
+      "score": 54,
+      "severity": "high"
+    },
+    {
+      "id": "a4f8d29166492b",
+      "title": "Africa, Latin America Face Cyber-Risks as Digital Transformation Accelerates",
+      "summary": "The two areas have vied for the questionable honor of riskiest region in 2026, with more than 3,400 attacks targeting organizations, on average, each week.",
+      "url": "https://www.darkreading.com/cyber-risk/africa-latin-america-cyber-risks-digital-transformation",
+      "source": "Dark Reading",
+      "source_id": "darkreading",
+      "cat": "news",
+      "published": "2026-12-30T14:00:00Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 25,
+      "severity": "normal"
+    },
+    {
+      "id": "d21997aa0a228a",
+      "title": "Apache Software Foundation discloses breach, resets credentials",
+      "summary": "The Apache Software Foundation (ASF) disclosed a security breach after attackers gained access to internal systems and backups in an early December incident. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/",
+      "source": "BleepingComputer",
+      "source_id": "bleeping",
+      "cat": "news",
+      "published": "2026-12-30T13:58:29Z",
+      "cves": [],
+      "tags": [
+        "waf-web"
+      ],
+      "signals": [],
+      "score": 29,
+      "severity": "normal"
+    },
+    {
+      "id": "2508678e311dd6",
+      "title": "Slovakia confirms cyberattack on government systems",
+      "summary": "Slovakia’s Government Office — a body supporting the prime minister and cabinet — has taken some services offline as a precaution following a cyberattack.",
+      "url": "https://therecord.media/slovakia-cyberattack-government-office",
+      "source": "The Record",
+      "source_id": "record",
+      "cat": "news",
+      "published": "2026-12-30T13:15:00Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 25,
+      "severity": "normal"
+    },
+    {
+      "id": "c7aa40407e0d14",
+      "title": "Webinar: Why protecting passwords is no longer enough",
+      "summary": "Attackers don't always need to steal passwords to compromise corporate accounts. Join BleepingComputer and Nord Security for a live webinar exploring browser-based attacks and the security blind spots they expose. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/webinar-why-protecting-passwords-is-no-longer-enough/",
+      "source": "BleepingComputer",
+      "source_id": "bleeping",
+      "cat": "news",
+      "published": "2026-12-30T13:10:18Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 25,
+      "severity": "normal"
+    },
+    {
+      "id": "74686739578c15",
+      "title": "AI agents breached dozens of systems in Uzbekistan hacking campaign",
+      "summary": "A hacker used autonomous artificial intelligence to scan Uzbekistan’s internet infrastructure and reportedly gained access to dozens of systems in approximately 16 hours, according to new research.",
+      "url": "https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan",
+      "source": "The Record",
+      "source_id": "record",
+      "cat": "news",
+      "published": "2026-12-30T13:00:00Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 33,
+      "severity": "normal"
+    },
+    {
+      "id": "97afbe064dd33f",
+      "title": "SDR Career Path: How Huntress SDRs Get Promoted",
+      "summary": "14 Huntress SDRs moved into new roles in 2026, from sales to ops to engineering. See how six alumni got there and what the team does to make it happen.",
+      "url": "https://www.huntress.com/blog/sdr-career-growth-launchpad",
+      "source": "Huntress Blog",
+      "source_id": "huntress",
+      "cat": "research",
+      "published": "2026-12-30T13:00:00Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 33,
+      "severity": "normal"
+    },
+    {
+      "id": "86ce1c0c4739f3",
+      "title": "26-year-old Linux glibc flaw gives hackers root on most distros",
+      "summary": "A 26-year-old local privilege escalation flaw in the GNU C Library (glibc) allows unprivileged local attackers to gain root on default installations of major Linux distributions. [...]",
+      "url": "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/",
+      "source": "BleepingComputer",
+      "source_id": "bleeping",
+      "cat": "news",
+      "published": "2026-12-30T12:51:52Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 29,
+      "severity": "normal"
+    },
+    {
+      "id": "1f9dbd873b931e",
+      "title": "New macOS RPG Stealer Poses as Chrome Update to Steal Passwords and Hijack Browser Sessions",
+      "summary": "Cybersecurity researchers have disclosed a new macOS information stealer named RPG Stealer that masquerades as a Google Chrome updater and can harvest a wide range of data from compromised Macs. According to Jamf Threat Labs, the malware can steal browser passwords, cryptocurrency wallet data, and credentials for…",
+      "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
+      "source": "The Hacker News",
+      "source_id": "thn",
+      "cat": "news",
+      "published": "2026-12-30T11:42:48Z",
+      "cves": [],
+      "tags": [
+        "ransomware"
+      ],
+      "signals": [],
+      "score": 29,
+      "severity": "normal"
+    },
     {
       "id": "e50b63582a22c8",
       "title": "Coinbase says Christmas Day hack didn't affect customer funds",
@@ -510,6 +730,159 @@
       "signals": [],
       "score": 25,
       "severity": "normal"
+    },
+    {
+      "id": "3c584985b6429a",
+      "title": "[CISA KEV] CVE-2026-107105 — Trellix Trellix HX Console: Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "summary": "Trellix HX Console contains an authentication bypass using an alternate path or channel vulnerability. An unauthenticated remote attacker with network access to an affected HX Console may send specially crafted data to bypass application authorization controls and upload arbitrary files to the security-content update…",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107105",
+      "source": "CISA KEV (Exploited)",
+      "source_id": "cisa-kev",
+      "cat": "cve",
+      "published": "2026-12-30T00:00:00Z",
+      "cves": [
+        "CVE-2026-107105"
+      ],
+      "tags": [
+        "ransomware"
+      ],
+      "signals": [],
+      "score": 100,
+      "severity": "critical"
+    },
+    {
+      "id": "814d63ae1a753d",
+      "title": "[CISA KEV] CVE-2026-149566 — Broadcom VMware vCenter: Broadcom VMware vCenter OS Command Injection Vulnerability",
+      "summary": "Broadcom VMware vCenter contains an OS command injection vulnerability in the sendmail workflow that allows an authenticated attacker with administrative privileges and network access to execute arbitrary commands on vCenter. | Due: 2027-01-02 | Ransomware: Unknown",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149566",
+      "source": "CISA KEV (Exploited)",
+      "source_id": "cisa-kev",
+      "cat": "cve",
+      "published": "2026-12-30T00:00:00Z",
+      "cves": [
+        "CVE-2026-149566"
+      ],
+      "tags": [
+        "ransomware"
+      ],
+      "signals": [],
+      "score": 100,
+      "severity": "critical"
+    },
+    {
+      "id": "c9cb6c2f1640e4",
+      "title": "[CISA KEV] CVE-2026-13403 — Trellix Trellix HX Console: Trellix HX Console Server-Side Request Forgery Vulnerability",
+      "summary": "Trellix HX Console contains a server-side request forgery vulnerability in an unauthenticated PDF generation endpoint. An unauthenticated remote attacker can supply an arbitrary code query parameter that causes server-side requests and permits arbitrary command execution. This vulnerability can be chained with…",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13403",
+      "source": "CISA KEV (Exploited)",
+      "source_id": "cisa-kev",
+      "cat": "cve",
+      "published": "2026-12-30T00:00:00Z",
+      "cves": [
+        "CVE-2026-13403"
+      ],
+      "tags": [
+        "ransomware"
+      ],
+      "signals": [],
+      "score": 100,
+      "severity": "critical"
+    },
+    {
+      "id": "15f473bfd4da63",
+      "title": "[CISA KEV] CVE-2026-107101 — Trellix Trellix HX Console: Trellix HX Console Authentication Bypass by Spoofing Vulnerability",
+      "summary": "Trellix HX Console contains an authentication bypass by spoofing vulnerability caused by improper Host header validation. An unauthenticated remote attacker can inject a crafted Host header to bypass authentication and gain access to protected information. This vulnerability can be chained with CVE-2026-107105 and…",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107101",
+      "source": "CISA KEV (Exploited)",
+      "source_id": "cisa-kev",
+      "cat": "cve",
+      "published": "2026-12-30T00:00:00Z",
+      "cves": [
+        "CVE-2026-107101"
+      ],
+      "tags": [
+        "ransomware"
+      ],
+      "signals": [],
+      "score": 100,
+      "severity": "critical"
+    },
+    {
+      "id": "6e9d245803c9ad",
+      "title": "[CISA KEV] CVE-2026-94182 — PaperCut PaperCut NG/MF: PaperCut NG/MF Weak Authentication Vulnerability",
+      "summary": "PaperCut NG/MF contains a weak authentication vulnerability in its Release Station XML-RPC functionality that can allow an unauthenticated remote attacker to obtain a valid authentication token and access protected application functionality. | Due: 2027-01-02 | Ransomware: Unknown",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94182",
+      "source": "CISA KEV (Exploited)",
+      "source_id": "cisa-kev",
+      "cat": "cve",
+      "published": "2026-12-30T00:00:00Z",
+      "cves": [
+        "CVE-2026-94182"
+      ],
+      "tags": [
+        "ransomware"
+      ],
+      "signals": [],
+      "score": 100,
+      "severity": "critical"
+    },
+    {
+      "id": "25f28e0592610d",
+      "title": "[CISA KEV] CVE-2026-160616 — PaperCut PaperCut NG/MF: PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability",
+      "summary": "PaperCut NG/MF contains an insufficient granularity of access control vulnerability in an external API that allows an authenticated nonprivileged attacker to modify restricted configuration and security settings. | Due: 2027-01-13 | Ransomware: Unknown",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160616",
+      "source": "CISA KEV (Exploited)",
+      "source_id": "cisa-kev",
+      "cat": "cve",
+      "published": "2026-12-30T00:00:00Z",
+      "cves": [
+        "CVE-2026-160616"
+      ],
+      "tags": [
+        "ransomware"
+      ],
+      "signals": [],
+      "score": 100,
+      "severity": "critical"
+    },
+    {
+      "id": "294103c200ff91",
+      "title": "[CISA KEV] CVE-2026-160618 — PaperCut NG/MF: PaperCut MF External Control of File Name or Path Vulnerability",
+      "summary": "PaperCut MF contains an external control of file name or path vulnerability that can allow a privileged attacker to write attacker-controlled content to locations writable by the Application Server account. | Due: 2027-01-13 | Ransomware: Unknown",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160618",
+      "source": "CISA KEV (Exploited)",
+      "source_id": "cisa-kev",
+      "cat": "cve",
+      "published": "2026-12-30T00:00:00Z",
+      "cves": [
+        "CVE-2026-160618"
+      ],
+      "tags": [
+        "ransomware"
+      ],
+      "signals": [],
+      "score": 100,
+      "severity": "critical"
+    },
+    {
+      "id": "7593bdacf64dab",
+      "title": "[CISA KEV] CVE-2026-160619 — PaperCut MF: PaperCut MF Deserialization of Untrusted Data Vulnerability",
+      "summary": "PaperCut MF contains a deserialization of untrusted data vulnerability that can allow an attacker able to place a crafted file in a sensitive location to execute arbitrary code with Application Server privileges. | Due: 2027-01-02 | Ransomware: Unknown",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160619",
+      "source": "CISA KEV (Exploited)",
+      "source_id": "cisa-kev",
+      "cat": "cve",
+      "published": "2026-12-30T00:00:00Z",
+      "cves": [
+        "CVE-2026-160619"
+      ],
+      "tags": [
+        "waf-web",
+        "ransomware"
+      ],
+      "signals": [],
+      "score": 100,
+      "severity": "critical"
     },
     {
       "id": "1c432229f396d1",
@@ -1277,6 +1650,21 @@
       "cves": [],
       "tags": [],
       "score": 41,
+      "severity": "normal"
+    },
+    {
+      "id": "e1bf86cd6a8170",
+      "title": "What is a data breach? Costs, causes and how to respond",
+      "summary": "A data breach can expose sensitive information, disrupt business operations, and undermine years of customer trust. Understanding how breaches happen, what they cost, and how to prevent and respond to them is essential to protecting your organization.",
+      "url": "https://www.eset.com/blog/en/business-topics/identity-and-data-protection/data-breach/",
+      "source": "ESET WeLiveSecurity",
+      "source_id": "welivesec",
+      "cat": "research",
+      "published": "2026-12-29T10:08:44Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 26,
       "severity": "normal"
     },
     {
@@ -2839,97 +3227,6 @@
       "cves": [],
       "tags": [],
       "score": 10,
-      "severity": "normal"
-    },
-    {
-      "id": "e6213f203961e8",
-      "title": "'SyncPress' Campaign Kicks Off WordPress Attackapalooza",
-      "summary": "A single campaign combines credential-stealing malware, ClickFix attacks, and payment skimming to profit off compromised WordPress admins, visitors, and shoppers.",
-      "url": "https://www.darkreading.com/application-security/syncpress-campaign-wordpress-attackapalooza",
-      "source": "Dark Reading",
-      "source_id": "darkreading",
-      "cat": "news",
-      "published": "2026-12-23T17:05:31Z",
-      "cves": [],
-      "tags": [
-        "waf-web",
-        "ransomware"
-      ],
-      "score": 22,
-      "severity": "normal"
-    },
-    {
-      "id": "487a124c5476b3",
-      "title": "Cyber Incident Velocity in the Age of AI-Enabled Attackers",
-      "summary": "Vetting the AI-powered attack surge with Wiz Research & CIRT telemetry, public data, and AI capability release timelines.",
-      "url": "https://www.wiz.io/blog/ai-cyber-incident-trends-data",
-      "source": "Wiz Research",
-      "source_id": "wiz",
-      "cat": "cloud",
-      "published": "2026-12-23T16:46:14Z",
-      "cves": [],
-      "tags": [],
-      "score": 10,
-      "severity": "normal"
-    },
-    {
-      "id": "2ce0cd81cec8cb",
-      "title": "When the Plan Becomes Real: An MSP's Incident Response Playbook",
-      "summary": "Your incident response plan is written, but what happens when you actually have to use it? Learn incident response best practices and what MSPs can expect during and after an incident.",
-      "url": "https://www.huntress.com/blog/an-msp-incident-response-playbook",
-      "source": "Huntress Blog",
-      "source_id": "huntress",
-      "cat": "research",
-      "published": "2026-12-23T14:00:00Z",
-      "cves": [],
-      "tags": [],
-      "score": 18,
-      "severity": "normal"
-    },
-    {
-      "id": "5c79ff6a91cfff",
-      "title": "Santa’s Second List: Which AI Agents Are Naughty or Nice?",
-      "summary": "How Wiz keeps Santa on schedule this holiday season",
-      "url": "https://www.wiz.io/blog/naughty-nice-list-ai-agents",
-      "source": "Wiz Research",
-      "source_id": "wiz",
-      "cat": "cloud",
-      "published": "2026-12-23T13:45:55Z",
-      "cves": [],
-      "tags": [],
-      "score": 10,
-      "severity": "normal"
-    },
-    {
-      "id": "f4d50563305724",
-      "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
-      "summary": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-125615 Six Apart Movable Type OS Command Injection Vulnerability CVE-2026-144980 Six Apart Movable Type Observable Discrepancy Vulnerability CVE-2026-156441 Quantum CatDV…",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
-      "source": "CISA Advisories",
-      "source_id": "cisa-adv",
-      "cat": "cve",
-      "published": "2026-12-23T12:00:00Z",
-      "cves": [
-        "CVE-2026-125615",
-        "CVE-2026-144980",
-        "CVE-2026-156441"
-      ],
-      "tags": [],
-      "score": 55,
-      "severity": "high"
-    },
-    {
-      "id": "da7695acea4258",
-      "title": "The signed checkpoint that told two different stories: the Verus-Ethereum incident",
-      "summary": "A Kaspersky GERT expert describes the Web3 incident: how valid notary signatures, different parsers, and weak value checks in the Verus-Ethereum bridge led to millions in losses.",
-      "url": "https://securelist.com/a-dfir-look-on-the-verus-ethereum-cross-chain-incident/122509/",
-      "source": "Securelist (Kaspersky)",
-      "source_id": "securelist",
-      "cat": "research",
-      "published": "2026-12-23T10:00:34Z",
-      "cves": [],
-      "tags": [],
-      "score": 18,
       "severity": "normal"
     }
   ]
