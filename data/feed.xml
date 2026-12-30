@@ -5,7 +5,79 @@
     <link>https://medhattfathy.github.io/soc-morning-brief/</link>
     <description>Hourly curated SOC, CISA KEV, vendor PSIRT, DFIR &amp; Cloud threat intelligence from 37 official feeds.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 30 Dec 2026 02:18:49 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 09:59:37 +0000</lastBuildDate>
+    <item>
+      <title>Coinbase says Christmas Day hack didn&#x27;t affect customer funds</title>
+      <link>https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/</link>
+      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/</guid>
+      <pubDate>Wed, 30 Dec 2026 09:16:32 +0000</pubDate>
+      <description>BleepingComputer: Coinbase, one of the world&#x27;s largest cryptocurrency exchanges, says that attackers behind a crypto theft incident on Christmas Day didn&#x27;t steal any customer funds. [...]</description>
+      <category>news</category>
+    </item>
+    <item>
+      <title>Oscar Health Data Breaches Impact 8.1 Million People</title>
+      <link>https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/</link>
+      <guid isPermaLink="true">https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/</guid>
+      <pubDate>Wed, 30 Dec 2026 09:06:43 +0000</pubDate>
+      <description>SecurityWeek: Contact information, Social Security numbers, and health insurance details were stolen in three separate incidents. The post Oscar Health Data Breaches Impact 8.1 Million People appeared first on SecurityWeek .</description>
+      <category>news</category>
+    </item>
+    <item>
+      <title>Wyoming Becomes Fourth State to Declare Cyber Emergency in December</title>
+      <link>https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/</link>
+      <guid isPermaLink="true">https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/</guid>
+      <pubDate>Wed, 30 Dec 2026 09:03:21 +0000</pubDate>
+      <description>SecurityWeek: Four December cyberattacks, two of them believed to be AI-assisted, disrupted state services and exposed personal information. The post Wyoming Becomes Fourth State to Declare Cyber Emergency in December appeared first on SecurityWeek .</description>
+      <category>news</category>
+    </item>
+    <item>
+      <title>Critical ByteDance AI Agent Vulnerability Exploited in Attacks</title>
+      <link>https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/</link>
+      <guid isPermaLink="true">https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/</guid>
+      <pubDate>Wed, 30 Dec 2026 08:22:42 +0000</pubDate>
+      <description>SecurityWeek: The max-severity flaw was fixed in UI-TARS source code, but the patch was never pushed to NPM. The post Critical ByteDance AI Agent Vulnerability Exploited in Attacks appeared first on SecurityWeek .</description>
+      <category>news</category>
+    </item>
+    <item>
+      <title>New BunkerBuster Linux kernel flaw lets attackers bypass firewalls</title>
+      <link>https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/</link>
+      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/</guid>
+      <pubDate>Wed, 30 Dec 2026 08:14:11 +0000</pubDate>
+      <description>BleepingComputer: A 12-year-old Linux kernel security flaw (dubbed BunkerBuster) can let remote attackers bypass host-based IPv6 firewall rules and reach internal or restricted network services like SSH, even when the firewall explicitly blocks external access. [...]</description>
+      <category>news</category>
+    </item>
+    <item>
+      <title>Thousands of iPhones Infected With Malware That Reads C2 Addresses Hidden in Brand Logos</title>
+      <link>https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html</guid>
+      <pubDate>Wed, 30 Dec 2026 07:57:59 +0000</pubDate>
+      <description>The Hacker News: An active campaign has been observed using stolen images of well-known logos to conceal the command-and-control (C2) servers of a data stealer that has infected thousands of iPhones across more than 90 countries and territories in late December 2026. The stealer, dubbed P7, is equipped to steal passwords,…</description>
+      <category>news</category>
+    </item>
+    <item>
+      <title>ezTaxReturn Data Breach Impacts 2.6 Million People</title>
+      <link>https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/</link>
+      <guid isPermaLink="true">https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/</guid>
+      <pubDate>Wed, 30 Dec 2026 07:23:20 +0000</pubDate>
+      <description>SecurityWeek: ezTaxReturn provides online services for preparing and filing federal and state tax returns. The post ezTaxReturn Data Breach Impacts 2.6 Million People appeared first on SecurityWeek .</description>
+      <category>news</category>
+    </item>
+    <item>
+      <title>CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach</title>
+      <link>https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html</guid>
+      <pubDate>Wed, 30 Dec 2026 05:18:45 +0000</pubDate>
+      <description>The Hacker News: The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below -…</description>
+      <category>news</category>
+    </item>
+    <item>
+      <title>Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials</title>
+      <link>https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html</guid>
+      <pubDate>Wed, 30 Dec 2026 02:38:42 +0000</pubDate>
+      <description>The Hacker News: An intruder gained access to some of the Apache Software Foundation&#x27;s internal systems, backups, and the credentials stored there, the foundation said in a security notice posted last week. The way in was a public demo of Apache Syncope, the foundation&#x27;s own identity management software, and the intrusion was…</description>
+      <category>news</category>
+    </item>
     <item>
       <title>Why One-Size-Fits-All AI Governance Fails in APAC</title>
       <link>https://www.darkreading.com/cybersecurity-operations/one-size-ai-governance-fails-apac</link>
@@ -173,78 +245,6 @@
       <pubDate>Tue, 29 Dec 2026 16:00:00 +0000</pubDate>
       <description>Microsoft MSRC: Updated an acknowledgement. This is an informational change only.</description>
       <category>cve</category><category>CVE-2026-83830</category>
-    </item>
-    <item>
-      <title>CVE-2026-87709 Windows Host Guardian Service Tampering Vulnerability</title>
-      <link>https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87709</link>
-      <guid isPermaLink="true">https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-87709</guid>
-      <pubDate>Tue, 29 Dec 2026 16:00:00 +0000</pubDate>
-      <description>Microsoft MSRC: Updated an acknowledgement. This is an informational change only.</description>
-      <category>cve</category><category>CVE-2026-87709</category>
-    </item>
-    <item>
-      <title>CVE-2026-69617 Windows Resilient File System (ReFS) Elevation of Privilege Vulnerability</title>
-      <link>https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69617</link>
-      <guid isPermaLink="true">https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69617</guid>
-      <pubDate>Tue, 29 Dec 2026 16:00:00 +0000</pubDate>
-      <description>Microsoft MSRC: Updated an acknowledgement. This is an informational change only.</description>
-      <category>cve</category><category>CVE-2026-69617</category>
-    </item>
-    <item>
-      <title>CVE-2026-69720 Windows MIDI Service Module Elevation of Privileges Vulnerability</title>
-      <link>https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69720</link>
-      <guid isPermaLink="true">https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69720</guid>
-      <pubDate>Tue, 29 Dec 2026 16:00:00 +0000</pubDate>
-      <description>Microsoft MSRC: Updated an acknowledgement. This is an informational change only.</description>
-      <category>cve</category><category>CVE-2026-69720</category>
-    </item>
-    <item>
-      <title>CVE-2026-62703 Windows DWM Core Library Information Disclosure Vulnerability</title>
-      <link>https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-62703</link>
-      <guid isPermaLink="true">https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-62703</guid>
-      <pubDate>Tue, 29 Dec 2026 16:00:00 +0000</pubDate>
-      <description>Microsoft MSRC: Updated an acknowledgement. This is an informational change only.</description>
-      <category>cve</category><category>CVE-2026-62703</category>
-    </item>
-    <item>
-      <title>CVE-2026-62701 Windows Telephony Service Elevation of Privilege Vulnerability</title>
-      <link>https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-62701</link>
-      <guid isPermaLink="true">https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-62701</guid>
-      <pubDate>Tue, 29 Dec 2026 16:00:00 +0000</pubDate>
-      <description>Microsoft MSRC: Updated an acknowledgement. This is an informational change only.</description>
-      <category>cve</category><category>CVE-2026-62701</category>
-    </item>
-    <item>
-      <title>CVE-2026-119856 Win32k Information Disclosure Vulnerability</title>
-      <link>https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119856</link>
-      <guid isPermaLink="true">https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119856</guid>
-      <pubDate>Tue, 29 Dec 2026 16:00:00 +0000</pubDate>
-      <description>Microsoft MSRC: Updated an acknowledgement. This is an informational change only.</description>
-      <category>cve</category><category>CVE-2026-119856</category>
-    </item>
-    <item>
-      <title>Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong</title>
-      <link>https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/</link>
-      <guid isPermaLink="true">https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/</guid>
-      <pubDate>Tue, 29 Dec 2026 16:00:00 +0000</pubDate>
-      <description>GitHub Security Blog: The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge. The post Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong appeared first on The GitHub Blog .</description>
-      <category>research</category>
-    </item>
-    <item>
-      <title>Testing environment for two AI models penetrated by attacker, Google says</title>
-      <link>https://therecord.media/google-gemini-cyberattack-ai</link>
-      <guid isPermaLink="true">https://therecord.media/google-gemini-cyberattack-ai</guid>
-      <pubDate>Tue, 29 Dec 2026 15:45:00 +0000</pubDate>
-      <description>The Record: A cyber intruder was able to exploit a vulnerability involving a Google employee credential to steal copies of the Gemini 4 Hydrogen and Gemini 4 Carbon AI models from a testing environment, the company said.</description>
-      <category>news</category>
-    </item>
-    <item>
-      <title>ISC Stormcast For Tuesday, December 29th, 2026 https://isc.sans.edu/podcastdetail/10232, (Tue, Dec 29th)</title>
-      <link>https://isc.sans.edu/diary/rss/33660</link>
-      <guid isPermaLink="true">https://isc.sans.edu/diary/rss/33660</guid>
-      <pubDate>Tue, 29 Dec 2026 15:39:31 +0000</pubDate>
-      <description>SANS ISC Diary: </description>
-      <category>news</category>
     </item>
   </channel>
 </rss>

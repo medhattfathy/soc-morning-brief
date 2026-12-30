@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-30T02:18:36.377476Z",
+  "generated_at": "2026-12-30T09:59:25.722195Z",
   "author": "Medhat Fathy (medhattfathy)",
   "stats": {
-    "total": 160,
-    "last_24h": 62,
+    "total": 165,
+    "last_24h": 58,
     "critical": 12,
-    "cves": 46,
+    "cves": 45,
     "sources_ok": 37,
     "sources_total": 37
   },
@@ -127,7 +127,7 @@
       "cat": "news",
       "url": "https://isc.sans.edu/rssfeed.xml",
       "ok": true,
-      "count": 5,
+      "count": 4,
       "error": ""
     },
     {
@@ -154,7 +154,7 @@
       "cat": "research",
       "url": "https://www.microsoft.com/en-us/security/blog/feed/",
       "ok": true,
-      "count": 3,
+      "count": 1,
       "error": ""
     },
     {
@@ -163,7 +163,7 @@
       "cat": "research",
       "url": "https://www.crowdstrike.com/en-us/blog/feed/",
       "ok": true,
-      "count": 2,
+      "count": 1,
       "error": ""
     },
     {
@@ -357,6 +357,145 @@
     }
   ],
   "items": [
+    {
+      "id": "e50b63582a22c8",
+      "title": "Coinbase says Christmas Day hack didn't affect customer funds",
+      "summary": "Coinbase, one of the world's largest cryptocurrency exchanges, says that attackers behind a crypto theft incident on Christmas Day didn't steal any customer funds. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/",
+      "source": "BleepingComputer",
+      "source_id": "bleeping",
+      "cat": "news",
+      "published": "2026-12-30T09:16:32Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 25,
+      "severity": "normal"
+    },
+    {
+      "id": "e7d6ab8e645862",
+      "title": "Oscar Health Data Breaches Impact 8.1 Million People",
+      "summary": "Contact information, Social Security numbers, and health insurance details were stolen in three separate incidents. The post Oscar Health Data Breaches Impact 8.1 Million People appeared first on SecurityWeek .",
+      "url": "https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/",
+      "source": "SecurityWeek",
+      "source_id": "securityweek",
+      "cat": "news",
+      "published": "2026-12-30T09:06:43Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 29,
+      "severity": "normal"
+    },
+    {
+      "id": "1028d179c637f2",
+      "title": "Wyoming Becomes Fourth State to Declare Cyber Emergency in December",
+      "summary": "Four December cyberattacks, two of them believed to be AI-assisted, disrupted state services and exposed personal information. The post Wyoming Becomes Fourth State to Declare Cyber Emergency in December appeared first on SecurityWeek .",
+      "url": "https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/",
+      "source": "SecurityWeek",
+      "source_id": "securityweek",
+      "cat": "news",
+      "published": "2026-12-30T09:03:21Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 25,
+      "severity": "normal"
+    },
+    {
+      "id": "ab59924124538e",
+      "title": "Critical ByteDance AI Agent Vulnerability Exploited in Attacks",
+      "summary": "The max-severity flaw was fixed in UI-TARS source code, but the patch was never pushed to NPM. The post Critical ByteDance AI Agent Vulnerability Exploited in Attacks appeared first on SecurityWeek .",
+      "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/",
+      "source": "SecurityWeek",
+      "source_id": "securityweek",
+      "cat": "news",
+      "published": "2026-12-30T08:22:42Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 33,
+      "severity": "normal"
+    },
+    {
+      "id": "bdc61e6feb53c4",
+      "title": "New BunkerBuster Linux kernel flaw lets attackers bypass firewalls",
+      "summary": "A 12-year-old Linux kernel security flaw (dubbed BunkerBuster) can let remote attackers bypass host-based IPv6 firewall rules and reach internal or restricted network services like SSH, even when the firewall explicitly blocks external access. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/",
+      "source": "BleepingComputer",
+      "source_id": "bleeping",
+      "cat": "news",
+      "published": "2026-12-30T08:14:11Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 25,
+      "severity": "normal"
+    },
+    {
+      "id": "48818096900975",
+      "title": "Thousands of iPhones Infected With Malware That Reads C2 Addresses Hidden in Brand Logos",
+      "summary": "An active campaign has been observed using stolen images of well-known logos to conceal the command-and-control (C2) servers of a data stealer that has infected thousands of iPhones across more than 90 countries and territories in late December 2026. The stealer, dubbed P7, is equipped to steal passwords,…",
+      "url": "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html",
+      "source": "The Hacker News",
+      "source_id": "thn",
+      "cat": "news",
+      "published": "2026-12-30T07:57:59Z",
+      "cves": [],
+      "tags": [
+        "ransomware"
+      ],
+      "signals": [],
+      "score": 33,
+      "severity": "normal"
+    },
+    {
+      "id": "fd3a96e691825c",
+      "title": "ezTaxReturn Data Breach Impacts 2.6 Million People",
+      "summary": "ezTaxReturn provides online services for preparing and filing federal and state tax returns. The post ezTaxReturn Data Breach Impacts 2.6 Million People appeared first on SecurityWeek .",
+      "url": "https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/",
+      "source": "SecurityWeek",
+      "source_id": "securityweek",
+      "cat": "news",
+      "published": "2026-12-30T07:23:20Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 29,
+      "severity": "normal"
+    },
+    {
+      "id": "0def7276f8308b",
+      "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below -…",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
+      "source": "The Hacker News",
+      "source_id": "thn",
+      "cat": "news",
+      "published": "2026-12-30T05:18:45Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 57,
+      "severity": "high"
+    },
+    {
+      "id": "00f96adf433545",
+      "title": "Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials",
+      "summary": "An intruder gained access to some of the Apache Software Foundation's internal systems, backups, and the credentials stored there, the foundation said in a security notice posted last week. The way in was a public demo of Apache Syncope, the foundation's own identity management software, and the intrusion was…",
+      "url": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
+      "source": "The Hacker News",
+      "source_id": "thn",
+      "cat": "news",
+      "published": "2026-12-30T02:38:42Z",
+      "cves": [],
+      "tags": [
+        "waf-web"
+      ],
+      "signals": [],
+      "score": 29,
+      "severity": "normal"
+    },
     {
       "id": "878a53f7d9e362",
       "title": "Why One-Size-Fits-All AI Governance Fails in APAC",
@@ -2792,68 +2931,6 @@
       "tags": [],
       "score": 18,
       "severity": "normal"
-    },
-    {
-      "id": "148d684ced81d1",
-      "title": "Wireshark's Process Metadata Capture, (Wed, Dec 23rd)",
-      "summary": "Wireshark has a new feature: process metadata capture.",
-      "url": "https://isc.sans.edu/diary/rss/33650",
-      "source": "SANS ISC Diary",
-      "source_id": "sans-isc",
-      "cat": "news",
-      "published": "2026-12-23T08:24:03Z",
-      "cves": [],
-      "tags": [],
-      "score": 14,
-      "severity": "normal"
-    },
-    {
-      "id": "c54790ea1a8110",
-      "title": "ARTEX Has Called In Your Access Debt",
-      "summary": "",
-      "url": "https://www.crowdstrike.com/en-us/blog/artex-has-called-in-your-access-debt/",
-      "source": "CrowdStrike Blog",
-      "source_id": "crowdstrike",
-      "cat": "research",
-      "published": "2026-12-23T05:00:00Z",
-      "cves": [],
-      "tags": [],
-      "score": 18,
-      "severity": "normal"
-    },
-    {
-      "id": "0149e46567cbb7",
-      "title": "Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access",
-      "summary": "Storm-3429 used valid Ivanti-linked app secrets to sign in to Microsoft Entra tenants and search mailboxes. Learn how to investigate, contain, and recover. The post Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access appeared first on Microsoft…",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
-      "source": "Microsoft Security Blog",
-      "source_id": "ms-sec",
-      "cat": "research",
-      "published": "2026-12-23T03:35:12Z",
-      "cves": [],
-      "tags": [
-        "microsoft"
-      ],
-      "score": 28,
-      "severity": "normal"
-    },
-    {
-      "id": "148fa9c70cfa6d",
-      "title": "Defending against a critical JSON.parse vulnerability in Node.js",
-      "summary": "CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps. The post Defending against a critical JSON.parse vulnerability in Node.js appeared first on Microsoft Security Blog .",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
-      "source": "Microsoft Security Blog",
-      "source_id": "ms-sec",
-      "cat": "research",
-      "published": "2026-12-23T02:43:08Z",
-      "cves": [
-        "CVE-2026-143945"
-      ],
-      "tags": [
-        "microsoft"
-      ],
-      "score": 53,
-      "severity": "high"
     }
   ]
 }
