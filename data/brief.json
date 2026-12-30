@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-30T17:19:25.251313Z",
+  "generated_at": "2026-12-30T17:50:59.352543Z",
   "author": "Medhat Fathy (medhattfathy)",
   "stats": {
-    "total": 182,
-    "last_24h": 40,
+    "total": 183,
+    "last_24h": 41,
     "critical": 20,
     "cves": 52,
-    "sources_ok": 36,
+    "sources_ok": 37,
     "sources_total": 37
   },
   "top_ids": [
@@ -342,9 +342,9 @@
       "name": "Securelist (Kaspersky)",
       "cat": "research",
       "url": "https://securelist.com/feed/",
-      "ok": false,
-      "count": 0,
-      "error": "<urlopen error timed out>"
+      "ok": true,
+      "count": 2,
+      "error": ""
     },
     {
       "id": "arcticwolf",
@@ -357,6 +357,21 @@
     }
   ],
   "items": [
+    {
+      "id": "b6636b67e96ad9",
+      "title": "CISA Urges Immediate Patching of Seven Exploited Vulnerabilities",
+      "summary": "The cybersecurity agency added GLPI, Carel boss, Nu.Validator, Movable Type, SonicWall SMA 1000, and Rocket flaws to the KEV catalog. The post CISA Urges Immediate Patching of Seven Exploited Vulnerabilities appeared first on SecurityWeek .",
+      "url": "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/",
+      "source": "SecurityWeek",
+      "source_id": "securityweek",
+      "cat": "news",
+      "published": "2026-12-30T17:34:33Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 41,
+      "severity": "normal"
+    },
     {
       "id": "3c46abc65a7729",
       "title": "Princess Cruises phishing emails use real customer booking data",

@@ -5,7 +5,15 @@
     <link>https://medhattfathy.github.io/soc-morning-brief/</link>
     <description>Hourly curated SOC, CISA KEV, vendor PSIRT, DFIR &amp; Cloud threat intelligence from 37 official feeds.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 30 Dec 2026 17:19:53 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 17:51:14 +0000</lastBuildDate>
+    <item>
+      <title>CISA Urges Immediate Patching of Seven Exploited Vulnerabilities</title>
+      <link>https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/</link>
+      <guid isPermaLink="true">https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/</guid>
+      <pubDate>Wed, 30 Dec 2026 17:34:33 +0000</pubDate>
+      <description>SecurityWeek: The cybersecurity agency added GLPI, Carel boss, Nu.Validator, Movable Type, SonicWall SMA 1000, and Rocket flaws to the KEV catalog. The post CISA Urges Immediate Patching of Seven Exploited Vulnerabilities appeared first on SecurityWeek .</description>
+      <category>news</category>
+    </item>
     <item>
       <title>Princess Cruises phishing emails use real customer booking data</title>
       <link>https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/</link>
@@ -237,14 +245,6 @@
       <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
       <description>CISA KEV (Exploited): PaperCut NG/MF contains a weak authentication vulnerability in its Release Station XML-RPC functionality that can allow an unauthenticated remote attacker to obtain a valid authentication token and access protected application functionality. | Due: 2027-01-02 | Ransomware: Unknown</description>
       <category>cve</category><category>CVE-2026-94182</category>
-    </item>
-    <item>
-      <title>[CRITICAL] [CISA KEV] CVE-2026-160616 — PaperCut PaperCut NG/MF: PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability</title>
-      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-160616</link>
-      <guid isPermaLink="true">https://nvd.nist.gov/vuln/detail/CVE-2026-160616</guid>
-      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
-      <description>CISA KEV (Exploited): PaperCut NG/MF contains an insufficient granularity of access control vulnerability in an external API that allows an authenticated nonprivileged attacker to modify restricted configuration and security settings. | Due: 2027-01-13 | Ransomware: Unknown</description>
-      <category>cve</category><category>CVE-2026-160616</category>
     </item>
   </channel>
 </rss>
