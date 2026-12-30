@@ -2,8 +2,8 @@ name: Update SOC Morning Brief
 
 on:
   schedule:
-    # Website updates every hour (emails are sent every 12h by Apps Script Triggers at 06:00 & 18:00 Cairo)
-    - cron: "0 * * * *"
+    # Website updates every hour at :23 (emails are sent once daily at 06:00 Cairo by Apps Script + Brevo)
+    - cron: "23 * * * *"
   workflow_dispatch:
 
 permissions:
