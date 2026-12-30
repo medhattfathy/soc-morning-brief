@@ -5,7 +5,23 @@
     <link>https://medhattfathy.github.io/soc-morning-brief/</link>
     <description>Hourly curated SOC, CISA KEV, vendor PSIRT, DFIR &amp; Cloud threat intelligence from 37 official feeds.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 29 Dec 2026 21:39:18 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 02:18:49 +0000</lastBuildDate>
+    <item>
+      <title>Why One-Size-Fits-All AI Governance Fails in APAC</title>
+      <link>https://www.darkreading.com/cybersecurity-operations/one-size-ai-governance-fails-apac</link>
+      <guid isPermaLink="true">https://www.darkreading.com/cybersecurity-operations/one-size-ai-governance-fails-apac</guid>
+      <pubDate>Wed, 30 Dec 2026 02:00:00 +0000</pubDate>
+      <description>Dark Reading: Global AI strategies often fall short in the Asia-Pacific region. In this video Q&amp;A, IQSIGHT&#x27;s Sudhir Tiku explains why localized governance, edge AI, and data sovereignty matter, and how to find a better approach.</description>
+      <category>news</category>
+    </item>
+    <item>
+      <title>Happy 17th Birthday to KrebsOnSecurity.com</title>
+      <link>https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/</link>
+      <guid isPermaLink="true">https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/</guid>
+      <pubDate>Tue, 29 Dec 2026 23:17:21 +0000</pubDate>
+      <description>Krebs on Security: KrebsOnSecurity celebrates its 17th anniversary today! Congratulations on making it through a rather tumultuous year that ceaselessly tested us on nearly everything we&#x27;ve learned about security. Despite featuring far fewer stories than ever before, somehow this blog attracted a record number of eyeballs in 2026. So…</description>
+      <category>news</category>
+    </item>
     <item>
       <title>Wyoming latest state to declare state of emergency after series of cyber intrusions</title>
       <link>https://therecord.media/wyoming-state-government-cyberattacks</link>
@@ -228,22 +244,6 @@
       <guid isPermaLink="true">https://isc.sans.edu/diary/rss/33660</guid>
       <pubDate>Tue, 29 Dec 2026 15:39:31 +0000</pubDate>
       <description>SANS ISC Diary: </description>
-      <category>news</category>
-    </item>
-    <item>
-      <title>Google confirms hackers stole Gemini 4 AI model code in breach</title>
-      <link>https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/</link>
-      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/</guid>
-      <pubDate>Tue, 29 Dec 2026 15:00:16 +0000</pubDate>
-      <description>BleepingComputer: Google has disclosed a cybersecurity incident where a threat actor breached a cloud testing environment and stole code from two of its Gemini artificial intelligence models. [...]</description>
-      <category>news</category>
-    </item>
-    <item>
-      <title>Hidden Claude Code data collector used on less than 10% of users</title>
-      <link>https://www.bleepingcomputer.com/news/security/anthropic-says-hidden-claude-code-data-collector-impacts-10-percent-of-users/</link>
-      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/anthropic-says-hidden-claude-code-data-collector-impacts-10-percent-of-users/</guid>
-      <pubDate>Tue, 29 Dec 2026 14:43:10 +0000</pubDate>
-      <description>BleepingComputer: Anthropic confirmed that it removed the device-fingerprinting mechanism in Claude Desktop and is deleting all data collected during the test. [...]</description>
       <category>news</category>
     </item>
   </channel>
