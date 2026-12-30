@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-30T21:38:06.849829Z",
+  "generated_at": "2026-12-30T22:13:35.030270Z",
   "author": "Medhat Fathy (medhattfathy)",
   "stats": {
-    "total": 189,
-    "last_24h": 41,
+    "total": 192,
+    "last_24h": 44,
     "critical": 21,
     "cves": 53,
     "sources_ok": 37,
@@ -154,7 +154,7 @@
       "cat": "research",
       "url": "https://www.microsoft.com/en-us/security/blog/feed/",
       "ok": true,
-      "count": 1,
+      "count": 2,
       "error": ""
     },
     {
@@ -163,7 +163,7 @@
       "cat": "research",
       "url": "https://www.crowdstrike.com/en-us/blog/feed/",
       "ok": true,
-      "count": 1,
+      "count": 2,
       "error": ""
     },
     {
@@ -358,6 +358,21 @@
   ],
   "items": [
     {
+      "id": "baa8130d8f5e74",
+      "title": "Intelligence and security agencies specify four cryptologic algorithms that need attention now",
+      "summary": "The NSA and several other agencies took an extra step in trying to warn about specific vulnerable cryptologic algorithms, saying organizations should replace four for higher-security, post-quantum encryption.",
+      "url": "https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades",
+      "source": "The Record",
+      "source_id": "record",
+      "cat": "news",
+      "published": "2026-12-30T22:00:00Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 25,
+      "severity": "normal"
+    },
+    {
       "id": "b58e20efac1793",
       "title": "Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails",
       "summary": "Our fictional fintech test proves ARTEX ignores prompt-based guardrails. For AOFs, defenders must enforce hard, external limits. The post Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails appeared first on Unit 42 .",
@@ -369,6 +384,23 @@
       "cves": [],
       "tags": [
         "paloalto"
+      ],
+      "signals": [],
+      "score": 47,
+      "severity": "normal"
+    },
+    {
+      "id": "cffc7d29cf123a",
+      "title": "Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks",
+      "summary": "Building on our December 11 customer guidance and the new agentic defenses we introduced on December 21, this post shows how Microsoft Perception and Microsoft Defender apply to the threats Microsoft Threat Intelligence reported last week. The post Turning threat intelligence into action: Strengthening defenses…",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/",
+      "source": "Microsoft Security Blog",
+      "source_id": "ms-sec",
+      "cat": "research",
+      "published": "2026-12-30T21:00:00Z",
+      "cves": [],
+      "tags": [
+        "microsoft"
       ],
       "signals": [],
       "score": 47,
@@ -778,6 +810,23 @@
       "tags": [],
       "signals": [],
       "score": 25,
+      "severity": "normal"
+    },
+    {
+      "id": "a927f9166bbe9c",
+      "title": "Stop Agentic Offensive Frameworks with the Falcon Platform",
+      "summary": "",
+      "url": "https://www.crowdstrike.com/en-us/blog/stop-agentic-offensive-frameworks-falcon-platform/",
+      "source": "CrowdStrike Blog",
+      "source_id": "crowdstrike",
+      "cat": "research",
+      "published": "2026-12-30T08:00:00Z",
+      "cves": [],
+      "tags": [
+        "crowdstrike"
+      ],
+      "signals": [],
+      "score": 38,
       "severity": "normal"
     },
     {
