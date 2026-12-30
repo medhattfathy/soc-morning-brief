@@ -5,7 +5,55 @@
     <link>https://medhattfathy.github.io/soc-morning-brief/</link>
     <description>Hourly curated SOC, CISA KEV, vendor PSIRT, DFIR &amp; Cloud threat intelligence from 37 official feeds.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 30 Dec 2026 18:13:49 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 21:38:18 +0000</lastBuildDate>
+    <item>
+      <title>Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails</title>
+      <link>https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/</link>
+      <guid isPermaLink="true">https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/</guid>
+      <pubDate>Wed, 30 Dec 2026 21:00:43 +0000</pubDate>
+      <description>Palo Alto Unit 42: Our fictional fintech test proves ARTEX ignores prompt-based guardrails. For AOFs, defenders must enforce hard, external limits. The post Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails appeared first on Unit 42 .</description>
+      <category>research</category>
+    </item>
+    <item>
+      <title>Snap to pay $350 million and make sweeping changes in deal over child safety harms</title>
+      <link>https://therecord.media/snapchat-state-attorney-generals-lawsuit-proposed-settlement</link>
+      <guid isPermaLink="true">https://therecord.media/snapchat-state-attorney-generals-lawsuit-proposed-settlement</guid>
+      <pubDate>Wed, 30 Dec 2026 20:52:00 +0000</pubDate>
+      <description>The Record: A proposed settlement with dozens of state attorneys general includes significant changes to how Snapchat will treat minors.</description>
+      <category>news</category>
+    </item>
+    <item>
+      <title>Rhode Island cancels New Year court dates after cyberattack</title>
+      <link>https://therecord.media/rhode-island-cancels-court-dates-after-incident</link>
+      <guid isPermaLink="true">https://therecord.media/rhode-island-cancels-court-dates-after-incident</guid>
+      <pubDate>Wed, 30 Dec 2026 19:55:00 +0000</pubDate>
+      <description>The Record: The Rhode Island Judiciary said the incident began on Sunday, December 27 and forced the court’s Chief Justice to issue an executive order suspending court dates until January 6.</description>
+      <category>news</category>
+    </item>
+    <item>
+      <title>Multiple Vulnerabilities in PaperCut NG and PaperCut MF</title>
+      <link>https://arcticwolf.com/resources/blog/multiple-vulnerabilities-in-papercut-ng-and-papercut-mf/</link>
+      <guid isPermaLink="true">https://arcticwolf.com/resources/blog/multiple-vulnerabilities-in-papercut-ng-and-papercut-mf/</guid>
+      <pubDate>Wed, 30 Dec 2026 18:54:15 +0000</pubDate>
+      <description>Arctic Wolf Labs: Summary On December 29, 2026, PaperCut disclosed seven vulnerabilities in its self-hosted PaperCut NG and PaperCut MF print management platforms on Windows, Linux, and macOS. Two are critical, three are high severity, and two are medium severity. PaperCut Hive, PaperCut Pocket, Mobility Print, and Print Deploy are…</description>
+      <category>research</category>
+    </item>
+    <item>
+      <title>Multiple Critical and High-Severity Vulnerabilities in Ubiquiti UniFi OS</title>
+      <link>https://arcticwolf.com/resources/blog/multiple-critical-and-high-severity-vulnerabilities-in-ubiquiti-unifi-os/</link>
+      <guid isPermaLink="true">https://arcticwolf.com/resources/blog/multiple-critical-and-high-severity-vulnerabilities-in-ubiquiti-unifi-os/</guid>
+      <pubDate>Wed, 30 Dec 2026 18:32:32 +0000</pubDate>
+      <description>Arctic Wolf Labs: On December 30, 2026, Ubiquiti published a security advisory addressing ten vulnerabilities impacting UniFi OS. UniFi OS provides the core operating system and centralized management platform for Ubiquiti networking consoles, gateways, storage systems, and video recording appliances. A threat actor could exploit…</description>
+      <category>research</category>
+    </item>
+    <item>
+      <title>Singapore grapples with wave of cyberattacks as HIV treatment provider discloses ransom demand</title>
+      <link>https://therecord.media/singapore-cyberattacks-hiv-ai</link>
+      <guid isPermaLink="true">https://therecord.media/singapore-cyberattacks-hiv-ai</guid>
+      <pubDate>Wed, 30 Dec 2026 18:30:00 +0000</pubDate>
+      <description>The Record: A Singapore nonprofit providing HIV prevention and treatment said it received a ransom demand from a hacker claiming to have breached its testing registration system, the latest in a string of cyber incidents affecting the country.</description>
+      <category>news</category>
+    </item>
     <item>
       <title>CISA Urges Immediate Patching of Seven Exploited Vulnerabilities</title>
       <link>https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/</link>
@@ -119,6 +167,14 @@
       <category>news</category>
     </item>
     <item>
+      <title>[CRITICAL] CISA Adds Eight Known Exploited Vulnerabilities to Catalog</title>
+      <link>https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog</link>
+      <guid isPermaLink="true">https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog</guid>
+      <pubDate>Wed, 30 Dec 2026 12:00:00 +0000</pubDate>
+      <description>CISA Advisories: CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability CVE-2026-94182 PaperCut NG/MF Weak Authentication Vulnerability CVE-2026-107101 Trellix HX Console…</description>
+      <category>cve</category><category>CVE-2026-107101</category><category>CVE-2026-13403</category><category>CVE-2026-94182</category>
+    </item>
+    <item>
       <title>New macOS RPG Stealer Poses as Chrome Update to Steal Passwords and Hijack Browser Sessions</title>
       <link>https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html</link>
       <guid isPermaLink="true">https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html</guid>
@@ -189,62 +245,6 @@
       <pubDate>Wed, 30 Dec 2026 05:18:45 +0000</pubDate>
       <description>The Hacker News: The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below -…</description>
       <category>news</category>
-    </item>
-    <item>
-      <title>Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials</title>
-      <link>https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html</link>
-      <guid isPermaLink="true">https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html</guid>
-      <pubDate>Wed, 30 Dec 2026 02:38:42 +0000</pubDate>
-      <description>The Hacker News: An intruder gained access to some of the Apache Software Foundation&#x27;s internal systems, backups, and the credentials stored there, the foundation said in a security notice posted last week. The way in was a public demo of Apache Syncope, the foundation&#x27;s own identity management software, and the intrusion was…</description>
-      <category>news</category>
-    </item>
-    <item>
-      <title>Why One-Size-Fits-All AI Governance Fails in APAC</title>
-      <link>https://www.darkreading.com/cybersecurity-operations/one-size-ai-governance-fails-apac</link>
-      <guid isPermaLink="true">https://www.darkreading.com/cybersecurity-operations/one-size-ai-governance-fails-apac</guid>
-      <pubDate>Wed, 30 Dec 2026 02:00:00 +0000</pubDate>
-      <description>Dark Reading: Global AI strategies often fall short in the Asia-Pacific region. In this video Q&amp;A, IQSIGHT&#x27;s Sudhir Tiku explains why localized governance, edge AI, and data sovereignty matter, and how to find a better approach.</description>
-      <category>news</category>
-    </item>
-    <item>
-      <title>[CRITICAL] [CISA KEV] CVE-2026-107105 — Trellix Trellix HX Console: Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability</title>
-      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-107105</link>
-      <guid isPermaLink="true">https://nvd.nist.gov/vuln/detail/CVE-2026-107105</guid>
-      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
-      <description>CISA KEV (Exploited): Trellix HX Console contains an authentication bypass using an alternate path or channel vulnerability. An unauthenticated remote attacker with network access to an affected HX Console may send specially crafted data to bypass application authorization controls and upload arbitrary files to the security-content update…</description>
-      <category>cve</category><category>CVE-2026-107105</category>
-    </item>
-    <item>
-      <title>[CRITICAL] [CISA KEV] CVE-2026-149566 — Broadcom VMware vCenter: Broadcom VMware vCenter OS Command Injection Vulnerability</title>
-      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-149566</link>
-      <guid isPermaLink="true">https://nvd.nist.gov/vuln/detail/CVE-2026-149566</guid>
-      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
-      <description>CISA KEV (Exploited): Broadcom VMware vCenter contains an OS command injection vulnerability in the sendmail workflow that allows an authenticated attacker with administrative privileges and network access to execute arbitrary commands on vCenter. | Due: 2027-01-02 | Ransomware: Unknown</description>
-      <category>cve</category><category>CVE-2026-149566</category>
-    </item>
-    <item>
-      <title>[CRITICAL] [CISA KEV] CVE-2026-13403 — Trellix Trellix HX Console: Trellix HX Console Server-Side Request Forgery Vulnerability</title>
-      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-13403</link>
-      <guid isPermaLink="true">https://nvd.nist.gov/vuln/detail/CVE-2026-13403</guid>
-      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
-      <description>CISA KEV (Exploited): Trellix HX Console contains a server-side request forgery vulnerability in an unauthenticated PDF generation endpoint. An unauthenticated remote attacker can supply an arbitrary code query parameter that causes server-side requests and permits arbitrary command execution. This vulnerability can be chained with…</description>
-      <category>cve</category><category>CVE-2026-13403</category>
-    </item>
-    <item>
-      <title>[CRITICAL] [CISA KEV] CVE-2026-107101 — Trellix Trellix HX Console: Trellix HX Console Authentication Bypass by Spoofing Vulnerability</title>
-      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-107101</link>
-      <guid isPermaLink="true">https://nvd.nist.gov/vuln/detail/CVE-2026-107101</guid>
-      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
-      <description>CISA KEV (Exploited): Trellix HX Console contains an authentication bypass by spoofing vulnerability caused by improper Host header validation. An unauthenticated remote attacker can inject a crafted Host header to bypass authentication and gain access to protected information. This vulnerability can be chained with CVE-2026-107105 and…</description>
-      <category>cve</category><category>CVE-2026-107101</category>
-    </item>
-    <item>
-      <title>[CRITICAL] [CISA KEV] CVE-2026-94182 — PaperCut PaperCut NG/MF: PaperCut NG/MF Weak Authentication Vulnerability</title>
-      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-94182</link>
-      <guid isPermaLink="true">https://nvd.nist.gov/vuln/detail/CVE-2026-94182</guid>
-      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
-      <description>CISA KEV (Exploited): PaperCut NG/MF contains a weak authentication vulnerability in its Release Station XML-RPC functionality that can allow an unauthenticated remote attacker to obtain a valid authentication token and access protected application functionality. | Due: 2027-01-02 | Ransomware: Unknown</description>
-      <category>cve</category><category>CVE-2026-94182</category>
     </item>
   </channel>
 </rss>
