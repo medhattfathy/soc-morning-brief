@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-30T17:50:59.352543Z",
+  "generated_at": "2026-12-30T18:13:35.086409Z",
   "author": "Medhat Fathy (medhattfathy)",
   "stats": {
-    "total": 183,
-    "last_24h": 41,
+    "total": 184,
+    "last_24h": 40,
     "critical": 20,
-    "cves": 52,
+    "cves": 53,
     "sources_ok": 37,
     "sources_total": 37
   },
@@ -352,7 +352,7 @@
       "cat": "research",
       "url": "https://arcticwolf.com/feed/",
       "ok": true,
-      "count": 2,
+      "count": 3,
       "error": ""
     }
   ],
@@ -2012,6 +2012,23 @@
       "cves": [],
       "tags": [],
       "score": 28,
+      "severity": "normal"
+    },
+    {
+      "id": "5513ab3a921e3e",
+      "title": "CVE-2026-159651: High-Severity Vulnerability in Anacron Package",
+      "summary": "Summary On December 24, 2026, Debian published a security advisory addressing CVE-2026-159651, a high-severity backdoor vulnerability in the anacron job scheduler package, followed by Canonical’s Ubuntu Security Notice (USN-9926-1) on December 25, 2026. Anacron is a Linux job scheduler that executes recurring tasks…",
+      "url": "https://arcticwolf.com/resources/blog/cve-2026-159651/",
+      "source": "Arctic Wolf Labs",
+      "source_id": "arcticwolf",
+      "cat": "research",
+      "published": "2026-12-28T18:05:31Z",
+      "cves": [
+        "CVE-2026-159651"
+      ],
+      "tags": [],
+      "signals": [],
+      "score": 35,
       "severity": "normal"
     },
     {
