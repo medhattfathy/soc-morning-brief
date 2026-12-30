@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-30T22:13:35.030270Z",
+  "generated_at": "2026-12-30T23:13:29.761625Z",
   "author": "Medhat Fathy (medhattfathy)",
   "stats": {
     "total": 192,
-    "last_24h": 44,
+    "last_24h": 47,
     "critical": 21,
-    "cves": 53,
+    "cves": 55,
     "sources_ok": 37,
     "sources_total": 37
   },
@@ -100,7 +100,7 @@
       "cat": "news",
       "url": "https://www.darkreading.com/rss.xml",
       "ok": true,
-      "count": 9,
+      "count": 8,
       "error": ""
     },
     {
@@ -145,7 +145,7 @@
       "cat": "research",
       "url": "https://unit42.paloaltonetworks.com/feed/",
       "ok": true,
-      "count": 3,
+      "count": 2,
       "error": ""
     },
     {
@@ -154,7 +154,7 @@
       "cat": "research",
       "url": "https://www.microsoft.com/en-us/security/blog/feed/",
       "ok": true,
-      "count": 2,
+      "count": 1,
       "error": ""
     },
     {
@@ -358,6 +358,21 @@
   ],
   "items": [
     {
+      "id": "96baec53a3dadd",
+      "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
+      "summary": "The US government is warning that mathematical discoveries made by AI labs put some widely used encryption algorithms at risk, including elliptic curve cryptography that helps secure web traffic, software, and remote logins. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
+      "source": "BleepingComputer",
+      "source_id": "bleeping",
+      "cat": "news",
+      "published": "2026-12-30T22:47:28Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 25,
+      "severity": "normal"
+    },
+    {
       "id": "baa8130d8f5e74",
       "title": "Intelligence and security agencies specify four cryptologic algorithms that need attention now",
       "summary": "The NSA and several other agencies took an extra step in trying to warn about specific vulnerable cryptologic algorithms, saying organizations should replace four for higher-security, post-quantum encryption.",
@@ -514,6 +529,42 @@
       "signals": [],
       "score": 29,
       "severity": "normal"
+    },
+    {
+      "id": "216af25ab537aa",
+      "title": "CVE-2026-142746 Windows Universal Plug and Play (UPnP) Device Host Information Disclosure Vulnerability",
+      "summary": "Updated an acknowledgement. This is an informational change only.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142746",
+      "source": "Microsoft MSRC",
+      "source_id": "msrc",
+      "cat": "cve",
+      "published": "2026-12-30T16:00:00Z",
+      "cves": [
+        "CVE-2026-142746"
+      ],
+      "tags": [
+        "microsoft"
+      ],
+      "signals": [],
+      "score": 58,
+      "severity": "high"
+    },
+    {
+      "id": "d707e0754f0e89",
+      "title": "CVE-2026-145337 Remote Desktop Client Spoofing Vulnerability",
+      "summary": "Added FAQ information. This is an informational change only.",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145337",
+      "source": "Microsoft MSRC",
+      "source_id": "msrc",
+      "cat": "cve",
+      "published": "2026-12-30T16:00:00Z",
+      "cves": [
+        "CVE-2026-145337"
+      ],
+      "tags": [],
+      "signals": [],
+      "score": 48,
+      "severity": "high"
     },
     {
       "id": "edee93f30c0892",
@@ -3340,54 +3391,6 @@
       "source_id": "securelist",
       "cat": "research",
       "published": "2026-12-24T08:00:08Z",
-      "cves": [],
-      "tags": [
-        "microsoft"
-      ],
-      "score": 28,
-      "severity": "normal"
-    },
-    {
-      "id": "d2d7e756ebeba9",
-      "title": "2026 Wrapped: Unit 42 Insights Edition",
-      "summary": "Unit 42 recaps its five most popular Insights blogs and offers strategies for security teams planning for 2027. The post 2026 Wrapped: Unit 42 Insights Edition appeared first on Unit 42 .",
-      "url": "https://unit42.paloaltonetworks.com/2026-insights-wrapped/",
-      "source": "Palo Alto Unit 42",
-      "source_id": "unit42",
-      "cat": "research",
-      "published": "2026-12-23T23:00:36Z",
-      "cves": [],
-      "tags": [
-        "paloalto"
-      ],
-      "score": 28,
-      "severity": "normal"
-    },
-    {
-      "id": "330d95eb94a7d0",
-      "title": "F5 Bets Agent Intent Will Become a Critical Security Control",
-      "summary": "While rivals have been acquiring companies with tools that control AI agent permissions, F5 is paying a steep premium for startup Zenity to govern AI agent intent.",
-      "url": "https://www.darkreading.com/identity-access-management-security/f5-ai-agent-intent-critical-cybersecurity-control",
-      "source": "Dark Reading",
-      "source_id": "darkreading",
-      "cat": "news",
-      "published": "2026-12-23T22:51:14Z",
-      "cves": [],
-      "tags": [
-        "f5"
-      ],
-      "score": 20,
-      "severity": "normal"
-    },
-    {
-      "id": "c818bd568e46c9",
-      "title": "Behind the prompts: What agentic attackers’ own conversations reveal",
-      "summary": "AI-powered attacks are getting cheaper, but they're not always going according to plan. Recovered conversations between attackers and their AI agents reveal what happens behind the scenes. The post Behind the prompts: What agentic attackers’ own conversations reveal appeared first on Microsoft Security Blog .",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
-      "source": "Microsoft Security Blog",
-      "source_id": "ms-sec",
-      "cat": "research",
-      "published": "2026-12-23T22:22:29Z",
       "cves": [],
       "tags": [
         "microsoft"

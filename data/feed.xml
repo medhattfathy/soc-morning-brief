@@ -5,7 +5,15 @@
     <link>https://medhattfathy.github.io/soc-morning-brief/</link>
     <description>Hourly curated SOC, CISA KEV, vendor PSIRT, DFIR &amp; Cloud threat intelligence from 37 official feeds.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 30 Dec 2026 22:13:52 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 23:13:46 +0000</lastBuildDate>
+    <item>
+      <title>NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography</title>
+      <link>https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/</link>
+      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/</guid>
+      <pubDate>Wed, 30 Dec 2026 22:47:28 +0000</pubDate>
+      <description>BleepingComputer: The US government is warning that mathematical discoveries made by AI labs put some widely used encryption algorithms at risk, including elliptic curve cryptography that helps secure web traffic, software, and remote logins. [...]</description>
+      <category>news</category>
+    </item>
     <item>
       <title>Intelligence and security agencies specify four cryptologic algorithms that need attention now</title>
       <link>https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades</link>
@@ -85,6 +93,22 @@
       <pubDate>Wed, 30 Dec 2026 16:31:42 +0000</pubDate>
       <description>BleepingComputer: Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit card information. [...]</description>
       <category>news</category>
+    </item>
+    <item>
+      <title>CVE-2026-142746 Windows Universal Plug and Play (UPnP) Device Host Information Disclosure Vulnerability</title>
+      <link>https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142746</link>
+      <guid isPermaLink="true">https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142746</guid>
+      <pubDate>Wed, 30 Dec 2026 16:00:00 +0000</pubDate>
+      <description>Microsoft MSRC: Updated an acknowledgement. This is an informational change only.</description>
+      <category>cve</category><category>CVE-2026-142746</category>
+    </item>
+    <item>
+      <title>CVE-2026-145337 Remote Desktop Client Spoofing Vulnerability</title>
+      <link>https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145337</link>
+      <guid isPermaLink="true">https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145337</guid>
+      <pubDate>Wed, 30 Dec 2026 16:00:00 +0000</pubDate>
+      <description>Microsoft MSRC: Added FAQ information. This is an informational change only.</description>
+      <category>cve</category><category>CVE-2026-145337</category>
     </item>
     <item>
       <title>Coding agents, automation, and Git under the hood: Top blog posts of 2026</title>
@@ -221,30 +245,6 @@
       <pubDate>Wed, 30 Dec 2026 09:03:21 +0000</pubDate>
       <description>SecurityWeek: Four December cyberattacks, two of them believed to be AI-assisted, disrupted state services and exposed personal information. The post Wyoming Becomes Fourth State to Declare Cyber Emergency in December appeared first on SecurityWeek .</description>
       <category>news</category>
-    </item>
-    <item>
-      <title>Critical ByteDance AI Agent Vulnerability Exploited in Attacks</title>
-      <link>https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/</link>
-      <guid isPermaLink="true">https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/</guid>
-      <pubDate>Wed, 30 Dec 2026 08:22:42 +0000</pubDate>
-      <description>SecurityWeek: The max-severity flaw was fixed in UI-TARS source code, but the patch was never pushed to NPM. The post Critical ByteDance AI Agent Vulnerability Exploited in Attacks appeared first on SecurityWeek .</description>
-      <category>news</category>
-    </item>
-    <item>
-      <title>New BunkerBuster Linux kernel flaw lets attackers bypass firewalls</title>
-      <link>https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/</link>
-      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/</guid>
-      <pubDate>Wed, 30 Dec 2026 08:14:11 +0000</pubDate>
-      <description>BleepingComputer: A 12-year-old Linux kernel security flaw (dubbed BunkerBuster) can let remote attackers bypass host-based IPv6 firewall rules and reach internal or restricted network services like SSH, even when the firewall explicitly blocks external access. [...]</description>
-      <category>news</category>
-    </item>
-    <item>
-      <title>Stop Agentic Offensive Frameworks with the Falcon Platform</title>
-      <link>https://www.crowdstrike.com/en-us/blog/stop-agentic-offensive-frameworks-falcon-platform/</link>
-      <guid isPermaLink="true">https://www.crowdstrike.com/en-us/blog/stop-agentic-offensive-frameworks-falcon-platform/</guid>
-      <pubDate>Wed, 30 Dec 2026 08:00:00 +0000</pubDate>
-      <description>CrowdStrike Blog: </description>
-      <category>research</category>
     </item>
   </channel>
 </rss>
