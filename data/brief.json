@@ -1,15 +1,16 @@
 {
-  "generated_at": "2026-12-31T16:13:32.967286Z",
+  "generated_at": "2026-12-31T17:13:35.541889Z",
   "author": "Medhat Fathy (medhattfathy)",
   "stats": {
-    "total": 211,
-    "last_24h": 34,
-    "critical": 21,
-    "cves": 55,
+    "total": 213,
+    "last_24h": 35,
+    "critical": 22,
+    "cves": 56,
     "sources_ok": 37,
     "sources_total": 37
   },
   "top_ids": [
+    "c9e1c9c4bc4be5",
     "3c584985b6429a",
     "814d63ae1a753d",
     "c9cb6c2f1640e4",
@@ -18,8 +19,7 @@
     "25f28e0592610d",
     "294103c200ff91",
     "7593bdacf64dab",
-    "bb6d18169a654a",
-    "216af25ab537aa"
+    "bb6d18169a654a"
   ],
   "sources": [
     {
@@ -28,7 +28,7 @@
       "cat": "cve",
       "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
       "ok": true,
-      "count": 15,
+      "count": 16,
       "error": ""
     },
     {
@@ -357,6 +357,21 @@
     }
   ],
   "items": [
+    {
+      "id": "02131063d595a1",
+      "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+      "summary": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+      "source": "BleepingComputer",
+      "source_id": "bleeping",
+      "cat": "news",
+      "published": "2026-12-31T16:14:11Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 29,
+      "severity": "normal"
+    },
     {
       "id": "e5e990ce78728e",
       "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
@@ -698,6 +713,25 @@
       "signals": [],
       "score": 25,
       "severity": "normal"
+    },
+    {
+      "id": "c9e1c9c4bc4be5",
+      "title": "[CISA KEV] CVE-2026-160777 — Halo Service Solutions HaloPSA: Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "summary": "Halo Service Solutions HaloPSA contains an authentication bypass using an alternate path or channel vulnerability in the /api/Tickets endpoint that allows an unauthenticated attacker to access trusted ticket-import functionality and execute attacker-controlled SQL operations as the HaloPSA database login. This can be…",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160777",
+      "source": "CISA KEV (Exploited)",
+      "source_id": "cisa-kev",
+      "cat": "cve",
+      "published": "2026-12-31T00:00:00Z",
+      "cves": [
+        "CVE-2026-160777"
+      ],
+      "tags": [
+        "ransomware"
+      ],
+      "signals": [],
+      "score": 100,
+      "severity": "critical"
     },
     {
       "id": "419584889c105b",

@@ -5,7 +5,15 @@
     <link>https://medhattfathy.github.io/soc-morning-brief/</link>
     <description>Hourly curated SOC, CISA KEV, vendor PSIRT, DFIR &amp; Cloud threat intelligence from 37 official feeds.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 31 Dec 2026 16:13:46 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 17:13:49 +0000</lastBuildDate>
+    <item>
+      <title>Anthropic confirms failed cyberattacks amid Google AI breach</title>
+      <link>https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/</link>
+      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/</guid>
+      <pubDate>Thu, 31 Dec 2026 16:14:11 +0000</pubDate>
+      <description>BleepingComputer: Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models. [...]</description>
+      <category>news</category>
+    </item>
     <item>
       <title>Vail Resorts data breach exposed personal info of 8.9 million guests</title>
       <link>https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/</link>
@@ -183,6 +191,14 @@
       <category>news</category>
     </item>
     <item>
+      <title>[CRITICAL] [CISA KEV] CVE-2026-160777 — Halo Service Solutions HaloPSA: Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-160777</link>
+      <guid isPermaLink="true">https://nvd.nist.gov/vuln/detail/CVE-2026-160777</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <description>CISA KEV (Exploited): Halo Service Solutions HaloPSA contains an authentication bypass using an alternate path or channel vulnerability in the /api/Tickets endpoint that allows an unauthenticated attacker to access trusted ticket-import functionality and execute attacker-controlled SQL operations as the HaloPSA database login. This can be…</description>
+      <category>cve</category><category>CVE-2026-160777</category>
+    </item>
+    <item>
       <title>European banks shut off online services as cyberattacks surge</title>
       <link>https://therecord.media/european-banks-shut-online-services-amid-ai-fears</link>
       <guid isPermaLink="true">https://therecord.media/european-banks-shut-online-services-amid-ai-fears</guid>
@@ -229,22 +245,6 @@
       <pubDate>Wed, 30 Dec 2026 20:52:00 +0000</pubDate>
       <description>The Record: A proposed settlement with dozens of state attorneys general includes significant changes to how Snapchat will treat minors.</description>
       <category>news</category>
-    </item>
-    <item>
-      <title>Rhode Island cancels New Year court dates after cyberattack</title>
-      <link>https://therecord.media/rhode-island-cancels-court-dates-after-incident</link>
-      <guid isPermaLink="true">https://therecord.media/rhode-island-cancels-court-dates-after-incident</guid>
-      <pubDate>Wed, 30 Dec 2026 19:55:00 +0000</pubDate>
-      <description>The Record: The Rhode Island Judiciary said the incident began on Sunday, December 27 and forced the court’s Chief Justice to issue an executive order suspending court dates until January 6.</description>
-      <category>news</category>
-    </item>
-    <item>
-      <title>Multiple Vulnerabilities in PaperCut NG and PaperCut MF</title>
-      <link>https://arcticwolf.com/resources/blog/multiple-vulnerabilities-in-papercut-ng-and-papercut-mf/</link>
-      <guid isPermaLink="true">https://arcticwolf.com/resources/blog/multiple-vulnerabilities-in-papercut-ng-and-papercut-mf/</guid>
-      <pubDate>Wed, 30 Dec 2026 18:54:15 +0000</pubDate>
-      <description>Arctic Wolf Labs: Summary On December 29, 2026, PaperCut disclosed seven vulnerabilities in its self-hosted PaperCut NG and PaperCut MF print management platforms on Windows, Linux, and macOS. Two are critical, three are high severity, and two are medium severity. PaperCut Hive, PaperCut Pocket, Mobility Print, and Print Deploy are…</description>
-      <category>research</category>
     </item>
   </channel>
 </rss>
