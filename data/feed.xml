@@ -5,7 +5,7 @@
     <link>https://medhattfathy.github.io/soc-morning-brief/</link>
     <description>Hourly curated SOC, CISA KEV, vendor PSIRT, DFIR &amp; Cloud threat intelligence from 37 official feeds.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 31 Dec 2026 18:13:51 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 19:13:44 +0000</lastBuildDate>
     <item>
       <title>Anthropic confirms failed cyberattacks amid Google AI breach</title>
       <link>https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/</link>
@@ -93,6 +93,14 @@
       <pubDate>Thu, 31 Dec 2026 12:39:55 +0000</pubDate>
       <description>SANS ISC Diary: As I announced a few weeks ago on the podcast, my tenure as Director of the Internet Storm Center and Dean of Research for the SANS.edu college will end at the end of the year. I would like to take a moment to explain why and how the Internet Storm Center will move forward.</description>
       <category>news</category>
+    </item>
+    <item>
+      <title>[CRITICAL] CISA Adds One Known Exploited Vulnerability to Catalog</title>
+      <link>https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog</link>
+      <guid isPermaLink="true">https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog</guid>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 +0000</pubDate>
+      <description>CISA Advisories: CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-160777 Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability This type of vulnerability is a frequent attack vector for…</description>
+      <category>cve</category><category>CVE-2026-160777</category>
     </item>
     <item>
       <title>GitHub Rushes to Fix Flaw That Could Compromise CI/CD Workflows, Temporarily Disrupting Actions</title>
@@ -237,14 +245,6 @@
       <pubDate>Wed, 30 Dec 2026 21:00:00 +0000</pubDate>
       <description>Microsoft Security Blog: Building on our December 11 customer guidance and the new agentic defenses we introduced on December 21, this post shows how Microsoft Perception and Microsoft Defender apply to the threats Microsoft Threat Intelligence reported last week. The post Turning threat intelligence into action: Strengthening defenses…</description>
       <category>research</category>
-    </item>
-    <item>
-      <title>Snap to pay $350 million and make sweeping changes in deal over child safety harms</title>
-      <link>https://therecord.media/snapchat-state-attorney-generals-lawsuit-proposed-settlement</link>
-      <guid isPermaLink="true">https://therecord.media/snapchat-state-attorney-generals-lawsuit-proposed-settlement</guid>
-      <pubDate>Wed, 30 Dec 2026 20:52:00 +0000</pubDate>
-      <description>The Record: A proposed settlement with dozens of state attorneys general includes significant changes to how Snapchat will treat minors.</description>
-      <category>news</category>
     </item>
   </channel>
 </rss>
