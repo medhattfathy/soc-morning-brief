@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-31T08:13:35.245583Z",
+  "generated_at": "2026-12-31T09:13:33.398869Z",
   "author": "Medhat Fathy (medhattfathy)",
   "stats": {
-    "total": 194,
-    "last_24h": 35,
+    "total": 199,
+    "last_24h": 36,
     "critical": 21,
     "cves": 55,
     "sources_ok": 37,
@@ -357,6 +357,83 @@
     }
   ],
   "items": [
+    {
+      "id": "e18599940cbb95",
+      "title": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft",
+      "summary": "Artificial intelligence (AI) company Anthropic was unsuccessfully targeted by a cyber attack similar to a recent incident disclosed by Google this week. The AI behemoth detected and successfully blocked attempts to breach its systems, Reuters reported, citing a person familiar with the matter. There is no evidence…",
+      "url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
+      "source": "The Hacker News",
+      "source_id": "thn",
+      "cat": "news",
+      "published": "2026-12-31T08:51:31Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 29,
+      "severity": "normal"
+    },
+    {
+      "id": "1ac00fd2340866",
+      "title": "CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut",
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added eight security flaws impacting Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG and MF to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The Trellix HX Console flaws added to the…",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
+      "source": "The Hacker News",
+      "source_id": "thn",
+      "cat": "news",
+      "published": "2026-12-31T08:48:35Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 53,
+      "severity": "high"
+    },
+    {
+      "id": "b0f0f1532c1e61",
+      "title": "Google Rolls Out Post-Quantum TLS Protection for Supported Android 12 and Newer Devices",
+      "summary": "Google has announced that it's upgrading Android's network stack to be quantum-resistant to combat the threat posed by the advent of a future quantum computer. To that end, the tech giant said it's rolling out hybrid post-quantum key exchange X25519MLKEM768, which pairs classical X25519 with NIST's ML-KEM-768, as the…",
+      "url": "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html",
+      "source": "The Hacker News",
+      "source_id": "thn",
+      "cat": "news",
+      "published": "2026-12-31T08:34:19Z",
+      "cves": [],
+      "tags": [
+        "microsoft"
+      ],
+      "signals": [],
+      "score": 35,
+      "severity": "normal"
+    },
+    {
+      "id": "71d4f39512731d",
+      "title": "US Government Names Crypto Algorithms at Risk From AI Discoveries",
+      "summary": "Agencies say DSA, old Diffie-Hellman groups and pairing-based cryptography need immediate attention, with P-256 and Ed25519 next. The post US Government Names Crypto Algorithms at Risk From AI Discoveries appeared first on SecurityWeek .",
+      "url": "https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/",
+      "source": "SecurityWeek",
+      "source_id": "securityweek",
+      "cat": "news",
+      "published": "2026-12-31T08:33:19Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 25,
+      "severity": "normal"
+    },
+    {
+      "id": "bd3c600038a912",
+      "title": "Vim flaw lets a crafted text file run commands when opened",
+      "summary": "A vulnerability in the terminal-based Vim text editor for Linux and other Unix-like systems allows attackers to execute arbitrary operating system commands when users open specially crafted text files. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/",
+      "source": "BleepingComputer",
+      "source_id": "bleeping",
+      "cat": "news",
+      "published": "2026-12-31T08:15:23Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 25,
+      "severity": "normal"
+    },
     {
       "id": "d5dcffe004b199",
       "title": "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",

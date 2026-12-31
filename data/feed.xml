@@ -5,7 +5,47 @@
     <link>https://medhattfathy.github.io/soc-morning-brief/</link>
     <description>Hourly curated SOC, CISA KEV, vendor PSIRT, DFIR &amp; Cloud threat intelligence from 37 official feeds.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 31 Dec 2026 08:13:47 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 09:13:47 +0000</lastBuildDate>
+    <item>
+      <title>Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft</title>
+      <link>https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html</guid>
+      <pubDate>Thu, 31 Dec 2026 08:51:31 +0000</pubDate>
+      <description>The Hacker News: Artificial intelligence (AI) company Anthropic was unsuccessfully targeted by a cyber attack similar to a recent incident disclosed by Google this week. The AI behemoth detected and successfully blocked attempts to breach its systems, Reuters reported, citing a person familiar with the matter. There is no evidence…</description>
+      <category>news</category>
+    </item>
+    <item>
+      <title>CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut</title>
+      <link>https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html</guid>
+      <pubDate>Thu, 31 Dec 2026 08:48:35 +0000</pubDate>
+      <description>The Hacker News: The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added eight security flaws impacting Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG and MF to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The Trellix HX Console flaws added to the…</description>
+      <category>news</category>
+    </item>
+    <item>
+      <title>Google Rolls Out Post-Quantum TLS Protection for Supported Android 12 and Newer Devices</title>
+      <link>https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html</guid>
+      <pubDate>Thu, 31 Dec 2026 08:34:19 +0000</pubDate>
+      <description>The Hacker News: Google has announced that it&#x27;s upgrading Android&#x27;s network stack to be quantum-resistant to combat the threat posed by the advent of a future quantum computer. To that end, the tech giant said it&#x27;s rolling out hybrid post-quantum key exchange X25519MLKEM768, which pairs classical X25519 with NIST&#x27;s ML-KEM-768, as the…</description>
+      <category>news</category>
+    </item>
+    <item>
+      <title>US Government Names Crypto Algorithms at Risk From AI Discoveries</title>
+      <link>https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/</link>
+      <guid isPermaLink="true">https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/</guid>
+      <pubDate>Thu, 31 Dec 2026 08:33:19 +0000</pubDate>
+      <description>SecurityWeek: Agencies say DSA, old Diffie-Hellman groups and pairing-based cryptography need immediate attention, with P-256 and Ed25519 next. The post US Government Names Crypto Algorithms at Risk From AI Discoveries appeared first on SecurityWeek .</description>
+      <category>news</category>
+    </item>
+    <item>
+      <title>Vim flaw lets a crafted text file run commands when opened</title>
+      <link>https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/</link>
+      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/</guid>
+      <pubDate>Thu, 31 Dec 2026 08:15:23 +0000</pubDate>
+      <description>BleepingComputer: A vulnerability in the terminal-based Vim text editor for Linux and other Unix-like systems allows attackers to execute arbitrary operating system commands when users open specially crafted text files. [...]</description>
+      <category>news</category>
+    </item>
     <item>
       <title>NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries</title>
       <link>https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html</link>
@@ -204,46 +244,6 @@
       <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/webinar-why-protecting-passwords-is-no-longer-enough/</guid>
       <pubDate>Wed, 30 Dec 2026 13:10:18 +0000</pubDate>
       <description>BleepingComputer: Attackers don&#x27;t always need to steal passwords to compromise corporate accounts. Join BleepingComputer and Nord Security for a live webinar exploring browser-based attacks and the security blind spots they expose. [...]</description>
-      <category>news</category>
-    </item>
-    <item>
-      <title>AI agents breached dozens of systems in Uzbekistan hacking campaign</title>
-      <link>https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan</link>
-      <guid isPermaLink="true">https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan</guid>
-      <pubDate>Wed, 30 Dec 2026 13:00:00 +0000</pubDate>
-      <description>The Record: A hacker used autonomous artificial intelligence to scan Uzbekistan’s internet infrastructure and reportedly gained access to dozens of systems in approximately 16 hours, according to new research.</description>
-      <category>news</category>
-    </item>
-    <item>
-      <title>SDR Career Path: How Huntress SDRs Get Promoted</title>
-      <link>https://www.huntress.com/blog/sdr-career-growth-launchpad</link>
-      <guid isPermaLink="true">https://www.huntress.com/blog/sdr-career-growth-launchpad</guid>
-      <pubDate>Wed, 30 Dec 2026 13:00:00 +0000</pubDate>
-      <description>Huntress Blog: 14 Huntress SDRs moved into new roles in 2026, from sales to ops to engineering. See how six alumni got there and what the team does to make it happen.</description>
-      <category>research</category>
-    </item>
-    <item>
-      <title>26-year-old Linux glibc flaw gives hackers root on most distros</title>
-      <link>https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/</link>
-      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/</guid>
-      <pubDate>Wed, 30 Dec 2026 12:51:52 +0000</pubDate>
-      <description>BleepingComputer: A 26-year-old local privilege escalation flaw in the GNU C Library (glibc) allows unprivileged local attackers to gain root on default installations of major Linux distributions. [...]</description>
-      <category>news</category>
-    </item>
-    <item>
-      <title>[CRITICAL] CISA Adds Eight Known Exploited Vulnerabilities to Catalog</title>
-      <link>https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog</link>
-      <guid isPermaLink="true">https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog</guid>
-      <pubDate>Wed, 30 Dec 2026 12:00:00 +0000</pubDate>
-      <description>CISA Advisories: CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability CVE-2026-94182 PaperCut NG/MF Weak Authentication Vulnerability CVE-2026-107101 Trellix HX Console…</description>
-      <category>cve</category><category>CVE-2026-107101</category><category>CVE-2026-13403</category><category>CVE-2026-94182</category>
-    </item>
-    <item>
-      <title>New macOS RPG Stealer Poses as Chrome Update to Steal Passwords and Hijack Browser Sessions</title>
-      <link>https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html</link>
-      <guid isPermaLink="true">https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html</guid>
-      <pubDate>Wed, 30 Dec 2026 11:42:48 +0000</pubDate>
-      <description>The Hacker News: Cybersecurity researchers have disclosed a new macOS information stealer named RPG Stealer that masquerades as a Google Chrome updater and can harvest a wide range of data from compromised Macs. According to Jamf Threat Labs, the malware can steal browser passwords, cryptocurrency wallet data, and credentials for…</description>
       <category>news</category>
     </item>
   </channel>
