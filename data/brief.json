@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-31T14:13:31.730076Z",
+  "generated_at": "2026-12-31T15:13:35.564602Z",
   "author": "Medhat Fathy (medhattfathy)",
   "stats": {
-    "total": 205,
-    "last_24h": 34,
+    "total": 209,
+    "last_24h": 38,
     "critical": 21,
     "cves": 55,
     "sources_ok": 37,
@@ -145,7 +145,7 @@
       "cat": "research",
       "url": "https://unit42.paloaltonetworks.com/feed/",
       "ok": true,
-      "count": 2,
+      "count": 3,
       "error": ""
     },
     {
@@ -357,6 +357,85 @@
     }
   ],
   "items": [
+    {
+      "id": "11e16e305aa3d0",
+      "title": "Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns",
+      "summary": "Learn how to track, decompile, and map EtherHiding blockchain C2 smart contracts across networks to trace operator wallets and live payloads at scale. The post Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns appeared first on Unit 42 .",
+      "url": "https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/",
+      "source": "Palo Alto Unit 42",
+      "source_id": "unit42",
+      "cat": "research",
+      "published": "2026-12-31T15:00:31Z",
+      "cves": [],
+      "tags": [
+        "paloalto"
+      ],
+      "signals": [],
+      "score": 51,
+      "severity": "high"
+    },
+    {
+      "id": "399793517ef32f",
+      "title": "Zoho confirms data breach after hackers compromise employee accounts",
+      "summary": "Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
+      "source": "BleepingComputer",
+      "source_id": "bleeping",
+      "cat": "news",
+      "published": "2026-12-31T14:45:30Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 29,
+      "severity": "normal"
+    },
+    {
+      "id": "d5f6fd2bba180c",
+      "title": "Italian luxury brand Brunello Cucinelli confirms data theft, ransom demand",
+      "summary": "The company said it received the demand on December 30 and was investigating whether the attack was linked to a breach disclosed earlier this month, when a ransomware group claimed to have stolen data from four major Italian luxury brands.",
+      "url": "https://therecord.media/brunello-cucinelli-confirms-data-breach-ransom",
+      "source": "The Record",
+      "source_id": "record",
+      "cat": "news",
+      "published": "2026-12-31T14:37:00Z",
+      "cves": [],
+      "tags": [
+        "ransomware"
+      ],
+      "signals": [],
+      "score": 33,
+      "severity": "normal"
+    },
+    {
+      "id": "d00067abeba31e",
+      "title": "Your Quote-to-Cash System Is the Worst Place to Learn Agentic AI Security",
+      "summary": "",
+      "url": "https://www.darkreading.com/cybersecurity-operations/quote-to-cash-system-worst-place-learn-agentic-ai-security",
+      "source": "Dark Reading",
+      "source_id": "darkreading",
+      "cat": "news",
+      "published": "2026-12-31T14:30:54Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 25,
+      "severity": "normal"
+    },
+    {
+      "id": "c2f91f5b1a53cf",
+      "title": "France pulls the plug on state websites amid ‘unprecedented’ hacks",
+      "summary": "The French government took its tax website offline and suspended driver’s license applications following a cyber intrusion, with Prime Minister Sébastien Lecornu warning that an unprecedented wave of cyberattacks is disrupting public services.",
+      "url": "https://therecord.media/france-cyberattacks-website-offline",
+      "source": "The Record",
+      "source_id": "record",
+      "cat": "news",
+      "published": "2026-12-31T14:15:00Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 25,
+      "severity": "normal"
+    },
     {
       "id": "48e72d62364346",
       "title": "The Good News: Cybersecurity's Bright Spots in 2026",
@@ -3579,20 +3658,6 @@
       "source_id": "sans-isc",
       "cat": "news",
       "published": "2026-12-25T10:15:10Z",
-      "cves": [],
-      "tags": [],
-      "score": 10,
-      "severity": "normal"
-    },
-    {
-      "id": "fa02de0bf3ed1d",
-      "title": "The Case for Boring Cybersecurity: Why the Basics Still Do the Heavy Lifting",
-      "summary": "Security culture works best when the dull, essential routines become the easiest thing for people to do.",
-      "url": "https://www.darkreading.com/cybersecurity-operations/boring-cybersecurity-basics-still-do-heavy-lifting",
-      "source": "Dark Reading",
-      "source_id": "darkreading",
-      "cat": "news",
-      "published": "2026-12-24T14:30:00Z",
       "cves": [],
       "tags": [],
       "score": 10,

@@ -5,7 +5,47 @@
     <link>https://medhattfathy.github.io/soc-morning-brief/</link>
     <description>Hourly curated SOC, CISA KEV, vendor PSIRT, DFIR &amp; Cloud threat intelligence from 37 official feeds.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 31 Dec 2026 14:13:46 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 15:13:47 +0000</lastBuildDate>
+    <item>
+      <title>Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns</title>
+      <link>https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/</link>
+      <guid isPermaLink="true">https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/</guid>
+      <pubDate>Thu, 31 Dec 2026 15:00:31 +0000</pubDate>
+      <description>Palo Alto Unit 42: Learn how to track, decompile, and map EtherHiding blockchain C2 smart contracts across networks to trace operator wallets and live payloads at scale. The post Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns appeared first on Unit 42 .</description>
+      <category>research</category>
+    </item>
+    <item>
+      <title>Zoho confirms data breach after hackers compromise employee accounts</title>
+      <link>https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/</link>
+      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/</guid>
+      <pubDate>Thu, 31 Dec 2026 14:45:30 +0000</pubDate>
+      <description>BleepingComputer: Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack. [...]</description>
+      <category>news</category>
+    </item>
+    <item>
+      <title>Italian luxury brand Brunello Cucinelli confirms data theft, ransom demand</title>
+      <link>https://therecord.media/brunello-cucinelli-confirms-data-breach-ransom</link>
+      <guid isPermaLink="true">https://therecord.media/brunello-cucinelli-confirms-data-breach-ransom</guid>
+      <pubDate>Thu, 31 Dec 2026 14:37:00 +0000</pubDate>
+      <description>The Record: The company said it received the demand on December 30 and was investigating whether the attack was linked to a breach disclosed earlier this month, when a ransomware group claimed to have stolen data from four major Italian luxury brands.</description>
+      <category>news</category>
+    </item>
+    <item>
+      <title>Your Quote-to-Cash System Is the Worst Place to Learn Agentic AI Security</title>
+      <link>https://www.darkreading.com/cybersecurity-operations/quote-to-cash-system-worst-place-learn-agentic-ai-security</link>
+      <guid isPermaLink="true">https://www.darkreading.com/cybersecurity-operations/quote-to-cash-system-worst-place-learn-agentic-ai-security</guid>
+      <pubDate>Thu, 31 Dec 2026 14:30:54 +0000</pubDate>
+      <description>Dark Reading: </description>
+      <category>news</category>
+    </item>
+    <item>
+      <title>France pulls the plug on state websites amid ‘unprecedented’ hacks</title>
+      <link>https://therecord.media/france-cyberattacks-website-offline</link>
+      <guid isPermaLink="true">https://therecord.media/france-cyberattacks-website-offline</guid>
+      <pubDate>Thu, 31 Dec 2026 14:15:00 +0000</pubDate>
+      <description>The Record: The French government took its tax website offline and suspended driver’s license applications following a cyber intrusion, with Prime Minister Sébastien Lecornu warning that an unprecedented wave of cyberattacks is disrupting public services.</description>
+      <category>news</category>
+    </item>
     <item>
       <title>The Good News: Cybersecurity&#x27;s Bright Spots in 2026</title>
       <link>https://www.darkreading.com/cybersecurity-operations/good-news-cybersecurity-bright-spots-2026</link>
@@ -205,46 +245,6 @@
       <pubDate>Wed, 30 Dec 2026 18:30:00 +0000</pubDate>
       <description>The Record: A Singapore nonprofit providing HIV prevention and treatment said it received a ransom demand from a hacker claiming to have breached its testing registration system, the latest in a string of cyber incidents affecting the country.</description>
       <category>news</category>
-    </item>
-    <item>
-      <title>CISA Urges Immediate Patching of Seven Exploited Vulnerabilities</title>
-      <link>https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/</link>
-      <guid isPermaLink="true">https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/</guid>
-      <pubDate>Wed, 30 Dec 2026 17:34:33 +0000</pubDate>
-      <description>SecurityWeek: The cybersecurity agency added GLPI, Carel boss, Nu.Validator, Movable Type, SonicWall SMA 1000, and Rocket flaws to the KEV catalog. The post CISA Urges Immediate Patching of Seven Exploited Vulnerabilities appeared first on SecurityWeek .</description>
-      <category>news</category>
-    </item>
-    <item>
-      <title>Princess Cruises phishing emails use real customer booking data</title>
-      <link>https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/</link>
-      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/</guid>
-      <pubDate>Wed, 30 Dec 2026 16:31:42 +0000</pubDate>
-      <description>BleepingComputer: Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit card information. [...]</description>
-      <category>news</category>
-    </item>
-    <item>
-      <title>CVE-2026-142746 Windows Universal Plug and Play (UPnP) Device Host Information Disclosure Vulnerability</title>
-      <link>https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142746</link>
-      <guid isPermaLink="true">https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142746</guid>
-      <pubDate>Wed, 30 Dec 2026 16:00:00 +0000</pubDate>
-      <description>Microsoft MSRC: Updated an acknowledgement. This is an informational change only.</description>
-      <category>cve</category><category>CVE-2026-142746</category>
-    </item>
-    <item>
-      <title>CVE-2026-145337 Remote Desktop Client Spoofing Vulnerability</title>
-      <link>https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145337</link>
-      <guid isPermaLink="true">https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145337</guid>
-      <pubDate>Wed, 30 Dec 2026 16:00:00 +0000</pubDate>
-      <description>Microsoft MSRC: Added FAQ information. This is an informational change only.</description>
-      <category>cve</category><category>CVE-2026-145337</category>
-    </item>
-    <item>
-      <title>Coding agents, automation, and Git under the hood: Top blog posts of 2026</title>
-      <link>https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/</link>
-      <guid isPermaLink="true">https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/</guid>
-      <pubDate>Wed, 30 Dec 2026 16:00:00 +0000</pubDate>
-      <description>GitHub Security Blog: Revisit the stories GitHub Blog readers turned to for building with agents and automating the busywork. The post Coding agents, automation, and Git under the hood: Top blog posts of 2026 appeared first on The GitHub Blog .</description>
-      <category>research</category>
     </item>
   </channel>
 </rss>
