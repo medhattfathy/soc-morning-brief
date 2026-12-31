@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-31T13:13:32.445000Z",
+  "generated_at": "2026-12-31T14:13:31.730076Z",
   "author": "Medhat Fathy (medhattfathy)",
   "stats": {
-    "total": 204,
-    "last_24h": 35,
+    "total": 205,
+    "last_24h": 34,
     "critical": 21,
     "cves": 55,
     "sources_ok": 37,
@@ -357,6 +357,36 @@
     }
   ],
   "items": [
+    {
+      "id": "48e72d62364346",
+      "title": "The Good News: Cybersecurity's Bright Spots in 2026",
+      "summary": "Industry leaders highlight AI-driven patching gains, communitywide collaboration, and a heightened public security conversation as silver linings in a rocky year.",
+      "url": "https://www.darkreading.com/cybersecurity-operations/good-news-cybersecurity-bright-spots-2026",
+      "source": "Dark Reading",
+      "source_id": "darkreading",
+      "cat": "news",
+      "published": "2026-12-31T14:00:00Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 25,
+      "severity": "normal"
+    },
+    {
+      "id": "d16b2ade6a70e3",
+      "title": "Spanish soccer federation hit by cyberattack ahead of winter transfer window",
+      "summary": "Spain’s national soccer federation disclosed a cyberattack that affected the digital platform used to register players and issue licenses.",
+      "url": "https://therecord.media/spain-football-rfef-cyberattack",
+      "source": "The Record",
+      "source_id": "record",
+      "cat": "news",
+      "published": "2026-12-31T13:15:00Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 25,
+      "severity": "normal"
+    },
     {
       "id": "22b9a9a99438cb",
       "title": "SANS Wouldn't Fire Me, So I Fired Myself, (Thu, Dec 31st)",
@@ -3566,20 +3596,6 @@
       "cves": [],
       "tags": [],
       "score": 10,
-      "severity": "normal"
-    },
-    {
-      "id": "bd6b6eeac87266",
-      "title": "As AI Finds More Flaws, Insurers Debate the Breach Risk",
-      "summary": "The consensus is in: Artificial intelligence has driven up the number of reported vulnerabilities. But whether that will lead to more breaches is up for debate.",
-      "url": "https://www.darkreading.com/cyber-risk/ai-finds-flaws-insurers-debate-breach-risk",
-      "source": "Dark Reading",
-      "source_id": "darkreading",
-      "cat": "news",
-      "published": "2026-12-24T14:00:33Z",
-      "cves": [],
-      "tags": [],
-      "score": 14,
       "severity": "normal"
     }
   ]

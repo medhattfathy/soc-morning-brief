@@ -5,7 +5,23 @@
     <link>https://medhattfathy.github.io/soc-morning-brief/</link>
     <description>Hourly curated SOC, CISA KEV, vendor PSIRT, DFIR &amp; Cloud threat intelligence from 37 official feeds.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 31 Dec 2026 13:13:45 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 14:13:46 +0000</lastBuildDate>
+    <item>
+      <title>The Good News: Cybersecurity&#x27;s Bright Spots in 2026</title>
+      <link>https://www.darkreading.com/cybersecurity-operations/good-news-cybersecurity-bright-spots-2026</link>
+      <guid isPermaLink="true">https://www.darkreading.com/cybersecurity-operations/good-news-cybersecurity-bright-spots-2026</guid>
+      <pubDate>Thu, 31 Dec 2026 14:00:00 +0000</pubDate>
+      <description>Dark Reading: Industry leaders highlight AI-driven patching gains, communitywide collaboration, and a heightened public security conversation as silver linings in a rocky year.</description>
+      <category>news</category>
+    </item>
+    <item>
+      <title>Spanish soccer federation hit by cyberattack ahead of winter transfer window</title>
+      <link>https://therecord.media/spain-football-rfef-cyberattack</link>
+      <guid isPermaLink="true">https://therecord.media/spain-football-rfef-cyberattack</guid>
+      <pubDate>Thu, 31 Dec 2026 13:15:00 +0000</pubDate>
+      <description>The Record: Spain’s national soccer federation disclosed a cyberattack that affected the digital platform used to register players and issue licenses.</description>
+      <category>news</category>
+    </item>
     <item>
       <title>SANS Wouldn&#x27;t Fire Me, So I Fired Myself, (Thu, Dec 31st)</title>
       <link>https://isc.sans.edu/diary/rss/33664</link>
@@ -229,22 +245,6 @@
       <pubDate>Wed, 30 Dec 2026 16:00:00 +0000</pubDate>
       <description>GitHub Security Blog: Revisit the stories GitHub Blog readers turned to for building with agents and automating the busywork. The post Coding agents, automation, and Git under the hood: Top blog posts of 2026 appeared first on The GitHub Blog .</description>
       <category>research</category>
-    </item>
-    <item>
-      <title>People Remember how you Make them Feel, (Wed, Dec 30th)</title>
-      <link>https://isc.sans.edu/diary/rss/33662</link>
-      <guid isPermaLink="true">https://isc.sans.edu/diary/rss/33662</guid>
-      <pubDate>Wed, 30 Dec 2026 15:45:03 +0000</pubDate>
-      <description>SANS ISC Diary: All Human, No AI (yes spellcheck)... It has been a sincere privilege Dr J!</description>
-      <category>news</category>
-    </item>
-    <item>
-      <title>Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes</title>
-      <link>https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/</link>
-      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/</guid>
-      <pubDate>Wed, 30 Dec 2026 15:26:18 +0000</pubDate>
-      <description>BleepingComputer: An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes. [...]</description>
-      <category>news</category>
     </item>
   </channel>
 </rss>
