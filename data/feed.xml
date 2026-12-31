@@ -5,7 +5,23 @@
     <link>https://medhattfathy.github.io/soc-morning-brief/</link>
     <description>Hourly curated SOC, CISA KEV, vendor PSIRT, DFIR &amp; Cloud threat intelligence from 37 official feeds.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 31 Dec 2026 12:13:49 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 13:13:45 +0000</lastBuildDate>
+    <item>
+      <title>SANS Wouldn&#x27;t Fire Me, So I Fired Myself, (Thu, Dec 31st)</title>
+      <link>https://isc.sans.edu/diary/rss/33664</link>
+      <guid isPermaLink="true">https://isc.sans.edu/diary/rss/33664</guid>
+      <pubDate>Thu, 31 Dec 2026 12:39:55 +0000</pubDate>
+      <description>SANS ISC Diary: As I announced a few weeks ago on the podcast, my tenure as Director of the Internet Storm Center and Dean of Research for the SANS.edu college will end at the end of the year. I would like to take a moment to explain why and how the Internet Storm Center will move forward.</description>
+      <category>news</category>
+    </item>
+    <item>
+      <title>GitHub Rushes to Fix Flaw That Could Compromise CI/CD Workflows, Temporarily Disrupting Actions</title>
+      <link>https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html</guid>
+      <pubDate>Thu, 31 Dec 2026 11:54:01 +0000</pubDate>
+      <description>The Hacker News: GitHub on Wednesday disclosed that it took immediate action to address a potential security issue that could have allowed a threat actor to compromise some Actions workflows. &quot;Last night we became aware of a potential security issue that could allow a threat actor to compromise certain Actions workflows,&quot; Vladimir…</description>
+      <category>news</category>
+    </item>
     <item>
       <title>In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor</title>
       <link>https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/</link>
@@ -229,22 +245,6 @@
       <pubDate>Wed, 30 Dec 2026 15:26:18 +0000</pubDate>
       <description>BleepingComputer: An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes. [...]</description>
       <category>news</category>
-    </item>
-    <item>
-      <title>Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds</title>
-      <link>https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html</link>
-      <guid isPermaLink="true">https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html</guid>
-      <pubDate>Wed, 30 Dec 2026 15:18:58 +0000</pubDate>
-      <description>The Hacker News: A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490…</description>
-      <category>news</category><category>CVE-2026-19490</category>
-    </item>
-    <item>
-      <title>Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls</title>
-      <link>https://thehackernews.com/2026/12/ubiquiti-patches-critical.html</link>
-      <guid isPermaLink="true">https://thehackernews.com/2026/12/ubiquiti-patches-critical.html</guid>
-      <pubDate>Wed, 30 Dec 2026 15:07:26 +0000</pubDate>
-      <description>The Hacker News: UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path…</description>
-      <category>news</category><category>CVE-2026-162355</category>
     </item>
   </channel>
 </rss>
