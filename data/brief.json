@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-31T10:13:47.091169Z",
+  "generated_at": "2026-12-31T11:13:33.869359Z",
   "author": "Medhat Fathy (medhattfathy)",
   "stats": {
-    "total": 200,
-    "last_24h": 36,
+    "total": 202,
+    "last_24h": 39,
     "critical": 21,
     "cves": 55,
-    "sources_ok": 36,
+    "sources_ok": 37,
     "sources_total": 37
   },
   "top_ids": [
@@ -280,7 +280,7 @@
       "cat": "cve",
       "url": "https://security.paloaltonetworks.com/rss.xml",
       "ok": true,
-      "count": 1,
+      "count": 0,
       "error": ""
     },
     {
@@ -342,9 +342,9 @@
       "name": "Securelist (Kaspersky)",
       "cat": "research",
       "url": "https://securelist.com/feed/",
-      "ok": false,
-      "count": 0,
-      "error": "<urlopen error timed out>"
+      "ok": true,
+      "count": 1,
+      "error": ""
     },
     {
       "id": "arcticwolf",
@@ -357,6 +357,38 @@
     }
   ],
   "items": [
+    {
+      "id": "c0c0a380eeed3b",
+      "title": "In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor",
+      "summary": "Other noteworthy stories that might have slipped under the radar: Pentagon unveils new cyber strategy, ZeroTier hacked via suspected zero-day, Google adds cryptanalysis safeguards. The post In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor appeared first on SecurityWeek .",
+      "url": "https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/",
+      "source": "SecurityWeek",
+      "source_id": "securityweek",
+      "cat": "news",
+      "published": "2026-12-31T10:47:21Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 41,
+      "severity": "normal"
+    },
+    {
+      "id": "ba80044b766b7e",
+      "title": "Third VMware vCenter Flaw Flagged as Exploited in Two Months",
+      "summary": "CVE-2026-149566 is a high-severity authenticated command injection in sendmail workflow that leads to arbitrary command execution. The post Third VMware vCenter Flaw Flagged as Exploited in Two Months appeared first on SecurityWeek .",
+      "url": "https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/",
+      "source": "SecurityWeek",
+      "source_id": "securityweek",
+      "cat": "news",
+      "published": "2026-12-31T10:30:44Z",
+      "cves": [
+        "CVE-2026-149566"
+      ],
+      "tags": [],
+      "signals": [],
+      "score": 42,
+      "severity": "normal"
+    },
     {
       "id": "a11a4c8de934e0",
       "title": "Zoho Customer Data Exfiltrated in Social Engineering Attack",
@@ -494,6 +526,21 @@
       "tags": [],
       "signals": [],
       "score": 25,
+      "severity": "normal"
+    },
+    {
+      "id": "419584889c105b",
+      "title": "European banks shut off online services as cyberattacks surge",
+      "summary": "At least 18 banks in six European countries have restricted their online services over the past two weeks — some after security breaches while others as a precaution — amid growing concerns that AI-enabled cyberattacks could cause widespread disruption to the financial sector.",
+      "url": "https://therecord.media/european-banks-shut-online-services-amid-ai-fears",
+      "source": "The Record",
+      "source_id": "record",
+      "cat": "news",
+      "published": "2026-12-31T00:00:00Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 29,
       "severity": "normal"
     },
     {
@@ -3503,22 +3550,6 @@
       "cves": [],
       "tags": [],
       "score": 14,
-      "severity": "normal"
-    },
-    {
-      "id": "c10f059314227f",
-      "title": "PAN-SA-2026-0006 Informational Bulletin: Impact assessment of OSS CVEs in PAN-OS (Severity: INFORMATIONAL)",
-      "summary": "",
-      "url": "https://security.paloaltonetworks.com/PAN-SA-2026-0006",
-      "source": "Palo Alto PSIRT",
-      "source_id": "palo-psirt",
-      "cat": "cve",
-      "published": "2026-12-24T10:14:00Z",
-      "cves": [],
-      "tags": [
-        "paloalto"
-      ],
-      "score": 30,
       "severity": "normal"
     }
   ]

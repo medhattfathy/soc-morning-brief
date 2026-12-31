@@ -5,7 +5,23 @@
     <link>https://medhattfathy.github.io/soc-morning-brief/</link>
     <description>Hourly curated SOC, CISA KEV, vendor PSIRT, DFIR &amp; Cloud threat intelligence from 37 official feeds.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 31 Dec 2026 10:14:15 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 11:13:45 +0000</lastBuildDate>
+    <item>
+      <title>In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor</title>
+      <link>https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/</link>
+      <guid isPermaLink="true">https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/</guid>
+      <pubDate>Thu, 31 Dec 2026 10:47:21 +0000</pubDate>
+      <description>SecurityWeek: Other noteworthy stories that might have slipped under the radar: Pentagon unveils new cyber strategy, ZeroTier hacked via suspected zero-day, Google adds cryptanalysis safeguards. The post In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor appeared first on SecurityWeek .</description>
+      <category>news</category>
+    </item>
+    <item>
+      <title>Third VMware vCenter Flaw Flagged as Exploited in Two Months</title>
+      <link>https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/</link>
+      <guid isPermaLink="true">https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/</guid>
+      <pubDate>Thu, 31 Dec 2026 10:30:44 +0000</pubDate>
+      <description>SecurityWeek: CVE-2026-149566 is a high-severity authenticated command injection in sendmail workflow that leads to arbitrary command execution. The post Third VMware vCenter Flaw Flagged as Exploited in Two Months appeared first on SecurityWeek .</description>
+      <category>news</category><category>CVE-2026-149566</category>
+    </item>
     <item>
       <title>Zoho Customer Data Exfiltrated in Social Engineering Attack</title>
       <link>https://www.securityweek.com/zoho-customer-data-exfiltrated-in-social-engineering-attack/</link>
@@ -76,6 +92,14 @@
       <guid isPermaLink="true">https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html</guid>
       <pubDate>Thu, 31 Dec 2026 01:14:13 +0000</pubDate>
       <description>The Hacker News: An artificial intelligence (AI)-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of Halo2Shell became public. The activity involved Numa, an AI agent harness that&#x27;s assessed to be used by a Russian-speaking operator to break into websites. It was observed on…</description>
+      <category>news</category>
+    </item>
+    <item>
+      <title>European banks shut off online services as cyberattacks surge</title>
+      <link>https://therecord.media/european-banks-shut-online-services-amid-ai-fears</link>
+      <guid isPermaLink="true">https://therecord.media/european-banks-shut-online-services-amid-ai-fears</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <description>The Record: At least 18 banks in six European countries have restricted their online services over the past two weeks — some after security breaches while others as a precaution — amid growing concerns that AI-enabled cyberattacks could cause widespread disruption to the financial sector.</description>
       <category>news</category>
     </item>
     <item>
@@ -221,30 +245,6 @@
       <pubDate>Wed, 30 Dec 2026 15:07:26 +0000</pubDate>
       <description>The Hacker News: UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path…</description>
       <category>news</category><category>CVE-2026-162355</category>
-    </item>
-    <item>
-      <title>Africa, Latin America Face Cyber-Risks as Digital Transformation Accelerates</title>
-      <link>https://www.darkreading.com/cyber-risk/africa-latin-america-cyber-risks-digital-transformation</link>
-      <guid isPermaLink="true">https://www.darkreading.com/cyber-risk/africa-latin-america-cyber-risks-digital-transformation</guid>
-      <pubDate>Wed, 30 Dec 2026 14:00:00 +0000</pubDate>
-      <description>Dark Reading: The two areas have vied for the questionable honor of riskiest region in 2026, with more than 3,400 attacks targeting organizations, on average, each week.</description>
-      <category>news</category>
-    </item>
-    <item>
-      <title>Apache Software Foundation discloses breach, resets credentials</title>
-      <link>https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/</link>
-      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/</guid>
-      <pubDate>Wed, 30 Dec 2026 13:58:29 +0000</pubDate>
-      <description>BleepingComputer: The Apache Software Foundation (ASF) disclosed a security breach after attackers gained access to internal systems and backups in an early December incident. [...]</description>
-      <category>news</category>
-    </item>
-    <item>
-      <title>Slovakia confirms cyberattack on government systems</title>
-      <link>https://therecord.media/slovakia-cyberattack-government-office</link>
-      <guid isPermaLink="true">https://therecord.media/slovakia-cyberattack-government-office</guid>
-      <pubDate>Wed, 30 Dec 2026 13:15:00 +0000</pubDate>
-      <description>The Record: Slovakia’s Government Office — a body supporting the prime minister and cabinet — has taken some services offline as a precaution following a cyberattack.</description>
-      <category>news</category>
     </item>
   </channel>
 </rss>
