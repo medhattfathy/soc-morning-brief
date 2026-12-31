@@ -5,7 +5,15 @@
     <link>https://medhattfathy.github.io/soc-morning-brief/</link>
     <description>Hourly curated SOC, CISA KEV, vendor PSIRT, DFIR &amp; Cloud threat intelligence from 37 official feeds.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 31 Dec 2026 20:14:17 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 21:13:48 +0000</lastBuildDate>
+    <item>
+      <title>Virginia declares state of emergency over escalating AI cyberattacks</title>
+      <link>https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/</link>
+      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/</guid>
+      <pubDate>Thu, 31 Dec 2026 20:56:54 +0000</pubDate>
+      <description>BleepingComputer: Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence. [...]</description>
+      <category>news</category>
+    </item>
     <item>
       <title>Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash</title>
       <link>https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/</link>
@@ -237,14 +245,6 @@
       <pubDate>Wed, 30 Dec 2026 22:00:00 +0000</pubDate>
       <description>The Record: The NSA and several other agencies took an extra step in trying to warn about specific vulnerable cryptologic algorithms, saying organizations should replace four for higher-security, post-quantum encryption.</description>
       <category>news</category>
-    </item>
-    <item>
-      <title>Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails</title>
-      <link>https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/</link>
-      <guid isPermaLink="true">https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/</guid>
-      <pubDate>Wed, 30 Dec 2026 21:00:43 +0000</pubDate>
-      <description>Palo Alto Unit 42: Our fictional fintech test proves ARTEX ignores prompt-based guardrails. For AOFs, defenders must enforce hard, external limits. The post Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails appeared first on Unit 42 .</description>
-      <category>research</category>
     </item>
   </channel>
 </rss>
