@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-31T01:13:34.690145Z",
+  "generated_at": "2026-12-31T02:13:33.243558Z",
   "author": "Medhat Fathy (medhattfathy)",
   "stats": {
-    "total": 192,
+    "total": 193,
     "last_24h": 38,
     "critical": 21,
     "cves": 55,
@@ -357,6 +357,21 @@
     }
   ],
   "items": [
+    {
+      "id": "928245ecb2eb8d",
+      "title": "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure",
+      "summary": "An artificial intelligence (AI)-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of Halo2Shell became public. The activity involved Numa, an AI agent harness that's assessed to be used by a Russian-speaking operator to break into websites. It was observed on…",
+      "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
+      "source": "The Hacker News",
+      "source_id": "thn",
+      "cat": "news",
+      "published": "2026-12-31T01:14:13Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 25,
+      "severity": "normal"
+    },
     {
       "id": "96baec53a3dadd",
       "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
