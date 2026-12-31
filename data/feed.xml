@@ -5,7 +5,15 @@
     <link>https://medhattfathy.github.io/soc-morning-brief/</link>
     <description>Hourly curated SOC, CISA KEV, vendor PSIRT, DFIR &amp; Cloud threat intelligence from 37 official feeds.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 31 Dec 2026 09:13:47 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 10:14:15 +0000</lastBuildDate>
+    <item>
+      <title>Zoho Customer Data Exfiltrated in Social Engineering Attack</title>
+      <link>https://www.securityweek.com/zoho-customer-data-exfiltrated-in-social-engineering-attack/</link>
+      <guid isPermaLink="true">https://www.securityweek.com/zoho-customer-data-exfiltrated-in-social-engineering-attack/</guid>
+      <pubDate>Thu, 31 Dec 2026 10:11:07 +0000</pubDate>
+      <description>SecurityWeek: Hackers compromised two employee accounts and used them to copy customer information from Zoho’s systems. The post Zoho Customer Data Exfiltrated in Social Engineering Attack appeared first on SecurityWeek .</description>
+      <category>news</category>
+    </item>
     <item>
       <title>Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft</title>
       <link>https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html</link>
@@ -236,14 +244,6 @@
       <guid isPermaLink="true">https://therecord.media/slovakia-cyberattack-government-office</guid>
       <pubDate>Wed, 30 Dec 2026 13:15:00 +0000</pubDate>
       <description>The Record: Slovakia’s Government Office — a body supporting the prime minister and cabinet — has taken some services offline as a precaution following a cyberattack.</description>
-      <category>news</category>
-    </item>
-    <item>
-      <title>Webinar: Why protecting passwords is no longer enough</title>
-      <link>https://www.bleepingcomputer.com/news/security/webinar-why-protecting-passwords-is-no-longer-enough/</link>
-      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/webinar-why-protecting-passwords-is-no-longer-enough/</guid>
-      <pubDate>Wed, 30 Dec 2026 13:10:18 +0000</pubDate>
-      <description>BleepingComputer: Attackers don&#x27;t always need to steal passwords to compromise corporate accounts. Join BleepingComputer and Nord Security for a live webinar exploring browser-based attacks and the security blind spots they expose. [...]</description>
       <category>news</category>
     </item>
   </channel>
