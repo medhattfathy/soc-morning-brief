@@ -5,7 +5,15 @@
     <link>https://medhattfathy.github.io/soc-morning-brief/</link>
     <description>Hourly curated SOC, CISA KEV, vendor PSIRT, DFIR &amp; Cloud threat intelligence from 37 official feeds.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 31 Dec 2026 19:13:44 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 20:14:17 +0000</lastBuildDate>
+    <item>
+      <title>Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash</title>
+      <link>https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/</link>
+      <guid isPermaLink="true">https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/</guid>
+      <pubDate>Thu, 31 Dec 2026 20:00:00 +0000</pubDate>
+      <description>Microsoft Security Blog: AI is lowering attack costs. Learn how MAI Cyber 2 Flash in MDASH helps defenders identify vulnerabilities, expand pen testing, and optimize model costs. The post Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash appeared first on Microsoft Security Blog .</description>
+      <category>research</category>
+    </item>
     <item>
       <title>Anthropic confirms failed cyberattacks amid Google AI breach</title>
       <link>https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/</link>
@@ -236,14 +244,6 @@
       <guid isPermaLink="true">https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/</guid>
       <pubDate>Wed, 30 Dec 2026 21:00:43 +0000</pubDate>
       <description>Palo Alto Unit 42: Our fictional fintech test proves ARTEX ignores prompt-based guardrails. For AOFs, defenders must enforce hard, external limits. The post Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails appeared first on Unit 42 .</description>
-      <category>research</category>
-    </item>
-    <item>
-      <title>Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks</title>
-      <link>https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/</link>
-      <guid isPermaLink="true">https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/</guid>
-      <pubDate>Wed, 30 Dec 2026 21:00:00 +0000</pubDate>
-      <description>Microsoft Security Blog: Building on our December 11 customer guidance and the new agentic defenses we introduced on December 21, this post shows how Microsoft Perception and Microsoft Defender apply to the threats Microsoft Threat Intelligence reported last week. The post Turning threat intelligence into action: Strengthening defenses…</description>
       <category>research</category>
     </item>
   </channel>
