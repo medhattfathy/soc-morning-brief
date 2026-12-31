@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-31T15:31:59.334759Z",
+  "generated_at": "2026-12-31T16:13:32.967286Z",
   "author": "Medhat Fathy (medhattfathy)",
   "stats": {
-    "total": 209,
-    "last_24h": 36,
+    "total": 211,
+    "last_24h": 34,
     "critical": 21,
     "cves": 55,
     "sources_ok": 37,
@@ -19,7 +19,7 @@
     "294103c200ff91",
     "7593bdacf64dab",
     "bb6d18169a654a",
-    "ac3b30faf44dec"
+    "216af25ab537aa"
   ],
   "sources": [
     {
@@ -357,6 +357,38 @@
     }
   ],
   "items": [
+    {
+      "id": "e5e990ce78728e",
+      "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
+      "summary": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
+      "source": "BleepingComputer",
+      "source_id": "bleeping",
+      "cat": "news",
+      "published": "2026-12-31T15:49:47Z",
+      "cves": [],
+      "tags": [
+        "ransomware"
+      ],
+      "signals": [],
+      "score": 33,
+      "severity": "normal"
+    },
+    {
+      "id": "96396d344e9c60",
+      "title": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
+      "summary": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual networking solutions provider, the incident occurred between December 18 and 22, 2026, and targeted its internal…",
+      "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+      "source": "The Hacker News",
+      "source_id": "thn",
+      "cat": "news",
+      "published": "2026-12-31T15:17:26Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 41,
+      "severity": "normal"
+    },
     {
       "id": "11e16e305aa3d0",
       "title": "Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns",

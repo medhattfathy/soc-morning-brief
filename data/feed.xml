@@ -5,7 +5,23 @@
     <link>https://medhattfathy.github.io/soc-morning-brief/</link>
     <description>Hourly curated SOC, CISA KEV, vendor PSIRT, DFIR &amp; Cloud threat intelligence from 37 official feeds.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 31 Dec 2026 15:32:10 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 16:13:46 +0000</lastBuildDate>
+    <item>
+      <title>Vail Resorts data breach exposed personal info of 8.9 million guests</title>
+      <link>https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/</link>
+      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/</guid>
+      <pubDate>Thu, 31 Dec 2026 15:49:47 +0000</pubDate>
+      <description>BleepingComputer: Nearly 9 million email addresses from Vail Resorts&#x27; systems have been leaked after the Inception extortion gang published stolen data. [...]</description>
+      <category>news</category>
+    </item>
+    <item>
+      <title>ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks</title>
+      <link>https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html</guid>
+      <pubDate>Thu, 31 Dec 2026 15:17:26 +0000</pubDate>
+      <description>The Hacker News: ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual networking solutions provider, the incident occurred between December 18 and 22, 2026, and targeted its internal…</description>
+      <category>news</category>
+    </item>
     <item>
       <title>Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns</title>
       <link>https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/</link>
@@ -229,22 +245,6 @@
       <pubDate>Wed, 30 Dec 2026 18:54:15 +0000</pubDate>
       <description>Arctic Wolf Labs: Summary On December 29, 2026, PaperCut disclosed seven vulnerabilities in its self-hosted PaperCut NG and PaperCut MF print management platforms on Windows, Linux, and macOS. Two are critical, three are high severity, and two are medium severity. PaperCut Hive, PaperCut Pocket, Mobility Print, and Print Deploy are…</description>
       <category>research</category>
-    </item>
-    <item>
-      <title>Multiple Critical and High-Severity Vulnerabilities in Ubiquiti UniFi OS</title>
-      <link>https://arcticwolf.com/resources/blog/multiple-critical-and-high-severity-vulnerabilities-in-ubiquiti-unifi-os/</link>
-      <guid isPermaLink="true">https://arcticwolf.com/resources/blog/multiple-critical-and-high-severity-vulnerabilities-in-ubiquiti-unifi-os/</guid>
-      <pubDate>Wed, 30 Dec 2026 18:32:32 +0000</pubDate>
-      <description>Arctic Wolf Labs: On December 30, 2026, Ubiquiti published a security advisory addressing ten vulnerabilities impacting UniFi OS. UniFi OS provides the core operating system and centralized management platform for Ubiquiti networking consoles, gateways, storage systems, and video recording appliances. A threat actor could exploit…</description>
-      <category>research</category>
-    </item>
-    <item>
-      <title>Singapore grapples with wave of cyberattacks as HIV treatment provider discloses ransom demand</title>
-      <link>https://therecord.media/singapore-cyberattacks-hiv-ai</link>
-      <guid isPermaLink="true">https://therecord.media/singapore-cyberattacks-hiv-ai</guid>
-      <pubDate>Wed, 30 Dec 2026 18:30:00 +0000</pubDate>
-      <description>The Record: A Singapore nonprofit providing HIV prevention and treatment said it received a ransom demand from a hacker claiming to have breached its testing registration system, the latest in a string of cyber incidents affecting the country.</description>
-      <category>news</category>
     </item>
   </channel>
 </rss>
