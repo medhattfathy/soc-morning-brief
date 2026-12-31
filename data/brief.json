@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-31T07:13:59.162475Z",
+  "generated_at": "2026-12-31T08:13:35.245583Z",
   "author": "Medhat Fathy (medhattfathy)",
   "stats": {
-    "total": 195,
-    "last_24h": 38,
+    "total": 194,
+    "last_24h": 35,
     "critical": 21,
     "cves": 55,
     "sources_ok": 37,
@@ -343,7 +343,7 @@
       "cat": "research",
       "url": "https://securelist.com/feed/",
       "ok": true,
-      "count": 2,
+      "count": 1,
       "error": ""
     },
     {
@@ -3427,22 +3427,6 @@
         "paloalto"
       ],
       "score": 30,
-      "severity": "normal"
-    },
-    {
-      "id": "0fca584551892b",
-      "title": "Detecting OS vulnerabilities: the problems we faced and how we solved them in Kaspersky VM",
-      "summary": "Here's how we built the logic that lets Kaspersky Vulnerability Management detect Windows and Linux vulnerabilities, and the challenges we ran into.",
-      "url": "https://securelist.com/operation-system-vulnerability-management/122477/",
-      "source": "Securelist (Kaspersky)",
-      "source_id": "securelist",
-      "cat": "research",
-      "published": "2026-12-24T08:00:08Z",
-      "cves": [],
-      "tags": [
-        "microsoft"
-      ],
-      "score": 28,
       "severity": "normal"
     }
   ]
