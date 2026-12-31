@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-30T23:50:40.595934Z",
+  "generated_at": "2026-12-31T01:13:34.690145Z",
   "author": "Medhat Fathy (medhattfathy)",
   "stats": {
     "total": 192,
-    "last_24h": 46,
+    "last_24h": 38,
     "critical": 21,
     "cves": 55,
     "sources_ok": 37,
@@ -18,8 +18,8 @@
     "25f28e0592610d",
     "294103c200ff91",
     "7593bdacf64dab",
-    "49398ddc2ee2ad",
-    "19901030835b4a"
+    "bb6d18169a654a",
+    "ac3b30faf44dec"
   ],
   "sources": [
     {
