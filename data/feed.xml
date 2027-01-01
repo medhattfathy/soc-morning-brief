@@ -5,7 +5,23 @@
     <link>https://medhattfathy.github.io/soc-morning-brief/</link>
     <description>Hourly curated SOC, CISA KEV, vendor PSIRT, DFIR &amp; Cloud threat intelligence from 37 official feeds.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 01 Jan 2027 06:13:43 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 07:13:41 +0000</lastBuildDate>
+    <item>
+      <title>Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets</title>
+      <link>https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html</guid>
+      <pubDate>Fri, 01 Jan 2027 07:02:29 +0000</pubDate>
+      <description>The Hacker News: Foxit has disclosed that it has been the target of a coordinated cyber attack targeting its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications. &quot;Attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed certain…</description>
+      <category>news</category>
+    </item>
+    <item>
+      <title>Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens</title>
+      <link>https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html</guid>
+      <pubDate>Fri, 01 Jan 2027 06:54:38 +0000</pubDate>
+      <description>The Hacker News: Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. The company said an unauthorized third-party used a Zapier team member&#x27;s account to gain access to Looker, its analytics tool, and abused its existing permissions to query customer records…</description>
+      <category>news</category>
+    </item>
     <item>
       <title>CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation</title>
       <link>https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html</link>
@@ -228,22 +244,6 @@
       <guid isPermaLink="true">https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html</guid>
       <pubDate>Thu, 31 Dec 2026 01:14:13 +0000</pubDate>
       <description>The Hacker News: An artificial intelligence (AI)-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of Halo2Shell became public. The activity involved Numa, an AI agent harness that&#x27;s assessed to be used by a Russian-speaking operator to break into websites. It was observed on…</description>
-      <category>news</category>
-    </item>
-    <item>
-      <title>[CRITICAL] [CISA KEV] CVE-2026-160777 — Halo Service Solutions HaloPSA: Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability</title>
-      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-160777</link>
-      <guid isPermaLink="true">https://nvd.nist.gov/vuln/detail/CVE-2026-160777</guid>
-      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
-      <description>CISA KEV (Exploited): Halo Service Solutions HaloPSA contains an authentication bypass using an alternate path or channel vulnerability in the /api/Tickets endpoint that allows an unauthenticated attacker to access trusted ticket-import functionality and execute attacker-controlled SQL operations as the HaloPSA database login. This can be…</description>
-      <category>cve</category><category>CVE-2026-160777</category>
-    </item>
-    <item>
-      <title>European banks shut off online services as cyberattacks surge</title>
-      <link>https://therecord.media/european-banks-shut-online-services-amid-ai-fears</link>
-      <guid isPermaLink="true">https://therecord.media/european-banks-shut-online-services-amid-ai-fears</guid>
-      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
-      <description>The Record: At least 18 banks in six European countries have restricted their online services over the past two weeks — some after security breaches while others as a precaution — amid growing concerns that AI-enabled cyberattacks could cause widespread disruption to the financial sector.</description>
       <category>news</category>
     </item>
   </channel>

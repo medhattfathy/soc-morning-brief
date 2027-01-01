@@ -1,9 +1,9 @@
 {
-  "generated_at": "2027-01-01T06:13:29.468737Z",
+  "generated_at": "2027-01-01T07:13:29.902699Z",
   "author": "Medhat Fathy (medhattfathy)",
   "stats": {
-    "total": 218,
-    "last_24h": 25,
+    "total": 220,
+    "last_24h": 27,
     "critical": 23,
     "cves": 56,
     "sources_ok": 37,
@@ -357,6 +357,38 @@
     }
   ],
   "items": [
+    {
+      "id": "e11e4fb4ad5386",
+      "title": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
+      "summary": "Foxit has disclosed that it has been the target of a coordinated cyber attack targeting its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications. \"Attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed certain…",
+      "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+      "source": "The Hacker News",
+      "source_id": "thn",
+      "cat": "news",
+      "published": "2027-01-01T07:02:29Z",
+      "cves": [],
+      "tags": [
+        "microsoft"
+      ],
+      "signals": [],
+      "score": 43,
+      "severity": "normal"
+    },
+    {
+      "id": "2d88ff376e3e4e",
+      "title": "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens",
+      "summary": "Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. The company said an unauthorized third-party used a Zapier team member's account to gain access to Looker, its analytics tool, and abused its existing permissions to query customer records…",
+      "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
+      "source": "The Hacker News",
+      "source_id": "thn",
+      "cat": "news",
+      "published": "2027-01-01T06:54:38Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 29,
+      "severity": "normal"
+    },
     {
       "id": "8b38d9f6c31041",
       "title": "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
