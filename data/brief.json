@@ -1,8 +1,8 @@
 {
-  "generated_at": "2027-01-01T11:32:28.381069Z",
+  "generated_at": "2027-01-01T12:13:30.002441Z",
   "author": "Medhat Fathy (medhattfathy)",
   "stats": {
-    "total": 220,
+    "total": 222,
     "last_24h": 20,
     "critical": 23,
     "cves": 56,
@@ -12,14 +12,14 @@
   "top_ids": [
     "c9e1c9c4bc4be5",
     "051f01863b5e89",
-    "bb6d18169a654a",
     "216af25ab537aa",
     "88041659ff8a19",
     "8b38d9f6c31041",
     "d134f9abde12c7",
     "1ac00fd2340866",
     "11e16e305aa3d0",
-    "d707e0754f0e89"
+    "d707e0754f0e89",
+    "b58e20efac1793"
   ],
   "sources": [
     {
@@ -357,6 +357,36 @@
     }
   ],
   "items": [
+    {
+      "id": "7eb745acd84690",
+      "title": "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count",
+      "summary": "Over the past few years, as frontier AI labs have fundamentally changed how vulnerabilities are discovered and how defenders do their daily work, autonomous penetration testing has become a critical part of enterprise security strategies. After all, annual and quarterly penetration tests can no longer keep up with…",
+      "url": "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html",
+      "source": "The Hacker News",
+      "source_id": "thn",
+      "cat": "news",
+      "published": "2027-01-01T11:30:00Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 29,
+      "severity": "normal"
+    },
+    {
+      "id": "90eb99858eda7d",
+      "title": "ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates",
+      "summary": "ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates. The…",
+      "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
+      "source": "The Hacker News",
+      "source_id": "thn",
+      "cat": "news",
+      "published": "2027-01-01T11:20:28Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 29,
+      "severity": "normal"
+    },
     {
       "id": "0897eed15c3917",
       "title": "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years",
