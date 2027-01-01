@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-31T23:13:47.573606Z",
+  "generated_at": "2027-01-01T00:13:30.524466Z",
   "author": "Medhat Fathy (medhattfathy)",
   "stats": {
     "total": 216,
-    "last_24h": 28,
+    "last_24h": 26,
     "critical": 23,
     "cves": 56,
-    "sources_ok": 36,
+    "sources_ok": 37,
     "sources_total": 37
   },
   "top_ids": [
     "c9e1c9c4bc4be5",
-    "3c584985b6429a",
-    "814d63ae1a753d",
-    "c9cb6c2f1640e4",
-    "15f473bfd4da63",
-    "6e9d245803c9ad",
-    "25f28e0592610d",
-    "294103c200ff91",
-    "7593bdacf64dab",
-    "051f01863b5e89"
+    "051f01863b5e89",
+    "bb6d18169a654a",
+    "216af25ab537aa",
+    "88041659ff8a19",
+    "0def7276f8308b",
+    "d134f9abde12c7",
+    "1ac00fd2340866",
+    "11e16e305aa3d0",
+    "d707e0754f0e89"
   ],
   "sources": [
     {
@@ -342,9 +342,9 @@
       "name": "Securelist (Kaspersky)",
       "cat": "research",
       "url": "https://securelist.com/feed/",
-      "ok": false,
-      "count": 0,
-      "error": "<urlopen error timed out>"
+      "ok": true,
+      "count": 1,
+      "error": ""
     },
     {
       "id": "arcticwolf",
