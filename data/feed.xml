@@ -5,7 +5,23 @@
     <link>https://medhattfathy.github.io/soc-morning-brief/</link>
     <description>Hourly curated SOC, CISA KEV, vendor PSIRT, DFIR &amp; Cloud threat intelligence from 37 official feeds.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 01 Jan 2027 13:13:47 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 14:13:44 +0000</lastBuildDate>
+    <item>
+      <title>New iOS exploit kit &quot;d0wnp0ur&quot; targets iPhones to steal session cookies</title>
+      <link>https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/</link>
+      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/</guid>
+      <pubDate>Fri, 01 Jan 2027 13:31:39 +0000</pubDate>
+      <description>BleepingComputer: A new iOS 27 exploit kit named &quot;d0wnp0ur&quot; is being deployed on hacked websites, allowing attackers to target vulnerable iPhones in attempts to steal session cookies and hijack online accounts. [...]</description>
+      <category>news</category>
+    </item>
+    <item>
+      <title>Another site impersonating a legitimate software company to distribute malware, (Fri, Jan 1st)</title>
+      <link>https://isc.sans.edu/diary/rss/33666</link>
+      <guid isPermaLink="true">https://isc.sans.edu/diary/rss/33666</guid>
+      <pubDate>Fri, 01 Jan 2027 13:20:57 +0000</pubDate>
+      <description>SANS ISC Diary: Introduction</description>
+      <category>news</category>
+    </item>
     <item>
       <title>AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count</title>
       <link>https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html</link>
@@ -228,22 +244,6 @@
       <guid isPermaLink="true">https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html</guid>
       <pubDate>Thu, 31 Dec 2026 08:34:19 +0000</pubDate>
       <description>The Hacker News: Google has announced that it&#x27;s upgrading Android&#x27;s network stack to be quantum-resistant to combat the threat posed by the advent of a future quantum computer. To that end, the tech giant said it&#x27;s rolling out hybrid post-quantum key exchange X25519MLKEM768, which pairs classical X25519 with NIST&#x27;s ML-KEM-768, as the…</description>
-      <category>news</category>
-    </item>
-    <item>
-      <title>US Government Names Crypto Algorithms at Risk From AI Discoveries</title>
-      <link>https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/</link>
-      <guid isPermaLink="true">https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/</guid>
-      <pubDate>Thu, 31 Dec 2026 08:33:19 +0000</pubDate>
-      <description>SecurityWeek: Agencies say DSA, old Diffie-Hellman groups and pairing-based cryptography need immediate attention, with P-256 and Ed25519 next. The post US Government Names Crypto Algorithms at Risk From AI Discoveries appeared first on SecurityWeek .</description>
-      <category>news</category>
-    </item>
-    <item>
-      <title>Vim flaw lets a crafted text file run commands when opened</title>
-      <link>https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/</link>
-      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/</guid>
-      <pubDate>Thu, 31 Dec 2026 08:15:23 +0000</pubDate>
-      <description>BleepingComputer: A vulnerability in the terminal-based Vim text editor for Linux and other Unix-like systems allows attackers to execute arbitrary operating system commands when users open specially crafted text files. [...]</description>
       <category>news</category>
     </item>
   </channel>
