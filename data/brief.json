@@ -1,9 +1,9 @@
 {
-  "generated_at": "2027-01-01T10:13:29.249558Z",
+  "generated_at": "2027-01-01T11:13:29.956863Z",
   "author": "Medhat Fathy (medhattfathy)",
   "stats": {
     "total": 220,
-    "last_24h": 21,
+    "last_24h": 20,
     "critical": 23,
     "cves": 56,
     "sources_ok": 37,
@@ -127,7 +127,7 @@
       "cat": "news",
       "url": "https://isc.sans.edu/rssfeed.xml",
       "ok": true,
-      "count": 6,
+      "count": 5,
       "error": ""
     },
     {
@@ -357,6 +357,21 @@
     }
   ],
   "items": [
+    {
+      "id": "0897eed15c3917",
+      "title": "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years",
+      "summary": "Anthropic has confirmed that it \"unintentionally\" transmitted chat, project, and artifact titles to fraud prevention platform Sift for over two years, days after it removed a fingerprinting module from its Claude Desktop app. \"We recently discovered that we unintentionally sent chat, project, and artifact titles to…",
+      "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
+      "source": "The Hacker News",
+      "source_id": "thn",
+      "cat": "news",
+      "published": "2027-01-01T10:32:44Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 25,
+      "severity": "normal"
+    },
     {
       "id": "e11e4fb4ad5386",
       "title": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
@@ -3825,20 +3840,6 @@
       "source_id": "thn",
       "cat": "news",
       "published": "2026-12-26T06:46:11Z",
-      "cves": [],
-      "tags": [],
-      "score": 10,
-      "severity": "normal"
-    },
-    {
-      "id": "cde9df20e81ea5",
-      "title": "Wireshark's Distribution Feature, (Fri, Dec 25th)",
-      "summary": "Wireshark has a new, nifty feature: distribution statistics.",
-      "url": "https://isc.sans.edu/diary/rss/33654",
-      "source": "SANS ISC Diary",
-      "source_id": "sans-isc",
-      "cat": "news",
-      "published": "2026-12-25T10:15:10Z",
       "cves": [],
       "tags": [],
       "score": 10,

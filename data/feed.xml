@@ -5,7 +5,15 @@
     <link>https://medhattfathy.github.io/soc-morning-brief/</link>
     <description>Hourly curated SOC, CISA KEV, vendor PSIRT, DFIR &amp; Cloud threat intelligence from 37 official feeds.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 01 Jan 2027 10:13:43 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 11:13:41 +0000</lastBuildDate>
+    <item>
+      <title>Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years</title>
+      <link>https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html</guid>
+      <pubDate>Fri, 01 Jan 2027 10:32:44 +0000</pubDate>
+      <description>The Hacker News: Anthropic has confirmed that it &quot;unintentionally&quot; transmitted chat, project, and artifact titles to fraud prevention platform Sift for over two years, days after it removed a fingerprinting module from its Claude Desktop app. &quot;We recently discovered that we unintentionally sent chat, project, and artifact titles to…</description>
+      <category>news</category>
+    </item>
     <item>
       <title>Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets</title>
       <link>https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html</link>
@@ -236,14 +244,6 @@
       <guid isPermaLink="true">https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html</guid>
       <pubDate>Thu, 31 Dec 2026 01:18:44 +0000</pubDate>
       <description>The Hacker News: Attackers took over the work accounts of two Zoho employees through social engineering and used one of the accounts to &quot;copy information from the system where we keep our customer records,&quot; the business software maker said this week. No login credentials, including passwords and tokens, no payment card or bank…</description>
-      <category>news</category>
-    </item>
-    <item>
-      <title>AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure</title>
-      <link>https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html</link>
-      <guid isPermaLink="true">https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html</guid>
-      <pubDate>Thu, 31 Dec 2026 01:14:13 +0000</pubDate>
-      <description>The Hacker News: An artificial intelligence (AI)-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of Halo2Shell became public. The activity involved Numa, an AI agent harness that&#x27;s assessed to be used by a Russian-speaking operator to break into websites. It was observed on…</description>
       <category>news</category>
     </item>
   </channel>
