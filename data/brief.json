@@ -1,9 +1,9 @@
 {
-  "generated_at": "2027-01-01T05:13:30.293028Z",
+  "generated_at": "2027-01-01T06:13:29.468737Z",
   "author": "Medhat Fathy (medhattfathy)",
   "stats": {
-    "total": 217,
-    "last_24h": 24,
+    "total": 218,
+    "last_24h": 25,
     "critical": 23,
     "cves": 56,
     "sources_ok": 37,
@@ -15,7 +15,7 @@
     "bb6d18169a654a",
     "216af25ab537aa",
     "88041659ff8a19",
-    "0def7276f8308b",
+    "8b38d9f6c31041",
     "d134f9abde12c7",
     "1ac00fd2340866",
     "11e16e305aa3d0",
@@ -357,6 +357,23 @@
     }
   ],
   "items": [
+    {
+      "id": "8b38d9f6c31041",
+      "title": "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that threat actors are actively exploiting a newly patched security flaw in the HaloPSA platform. The agency, on Thursday, added CVE-2026-160777 (CVSS v4 score: 9.3), referred to as Halo2Shell, to its Known Exploited Vulnerabilities (KEV)…",
+      "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html",
+      "source": "The Hacker News",
+      "source_id": "thn",
+      "cat": "news",
+      "published": "2027-01-01T05:47:13Z",
+      "cves": [
+        "CVE-2026-160777"
+      ],
+      "tags": [],
+      "signals": [],
+      "score": 54,
+      "severity": "high"
+    },
     {
       "id": "888326b900ea60",
       "title": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",

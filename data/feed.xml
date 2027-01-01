@@ -5,7 +5,15 @@
     <link>https://medhattfathy.github.io/soc-morning-brief/</link>
     <description>Hourly curated SOC, CISA KEV, vendor PSIRT, DFIR &amp; Cloud threat intelligence from 37 official feeds.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 01 Jan 2027 05:13:41 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 06:13:43 +0000</lastBuildDate>
+    <item>
+      <title>CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation</title>
+      <link>https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html</guid>
+      <pubDate>Fri, 01 Jan 2027 05:47:13 +0000</pubDate>
+      <description>The Hacker News: The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that threat actors are actively exploiting a newly patched security flaw in the HaloPSA platform. The agency, on Thursday, added CVE-2026-160777 (CVSS v4 score: 9.3), referred to as Halo2Shell, to its Known Exploited Vulnerabilities (KEV)…</description>
+      <category>news</category><category>CVE-2026-160777</category>
+    </item>
     <item>
       <title>ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories</title>
       <link>https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html</link>
@@ -236,14 +244,6 @@
       <guid isPermaLink="true">https://therecord.media/european-banks-shut-online-services-amid-ai-fears</guid>
       <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
       <description>The Record: At least 18 banks in six European countries have restricted their online services over the past two weeks — some after security breaches while others as a precaution — amid growing concerns that AI-enabled cyberattacks could cause widespread disruption to the financial sector.</description>
-      <category>news</category>
-    </item>
-    <item>
-      <title>NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography</title>
-      <link>https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/</link>
-      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/</guid>
-      <pubDate>Wed, 30 Dec 2026 22:47:28 +0000</pubDate>
-      <description>BleepingComputer: The US government is warning that mathematical discoveries made by AI labs put some widely used encryption algorithms at risk, including elliptic curve cryptography that helps secure web traffic, software, and remote logins. [...]</description>
       <category>news</category>
     </item>
   </channel>
