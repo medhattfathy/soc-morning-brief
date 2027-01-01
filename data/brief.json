@@ -1,9 +1,9 @@
 {
-  "generated_at": "2027-01-01T01:13:32.670110Z",
+  "generated_at": "2027-01-01T02:13:30.491073Z",
   "author": "Medhat Fathy (medhattfathy)",
   "stats": {
-    "total": 216,
-    "last_24h": 26,
+    "total": 217,
+    "last_24h": 25,
     "critical": 23,
     "cves": 56,
     "sources_ok": 37,
@@ -357,6 +357,23 @@
     }
   ],
   "items": [
+    {
+      "id": "888326b900ea60",
+      "title": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
+      "summary": "Some of the software showing up in this week's crime reports is stuff you'd happily pay for. Remote support tools, for one. The people using them to break into networks have little reason to build their own. Even an upgrade meant to make digital wallets safer has ended up costing users millions. AI is making things…",
+      "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+      "source": "The Hacker News",
+      "source_id": "thn",
+      "cat": "news",
+      "published": "2027-01-01T02:03:26Z",
+      "cves": [],
+      "tags": [
+        "ransomware"
+      ],
+      "signals": [],
+      "score": 33,
+      "severity": "normal"
+    },
     {
       "id": "a3b9c2037c51b9",
       "title": "Virginia declares state of emergency over escalating AI cyberattacks",

@@ -5,7 +5,15 @@
     <link>https://medhattfathy.github.io/soc-morning-brief/</link>
     <description>Hourly curated SOC, CISA KEV, vendor PSIRT, DFIR &amp; Cloud threat intelligence from 37 official feeds.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 01 Jan 2027 01:13:44 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 02:13:46 +0000</lastBuildDate>
+    <item>
+      <title>ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories</title>
+      <link>https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html</guid>
+      <pubDate>Fri, 01 Jan 2027 02:03:26 +0000</pubDate>
+      <description>The Hacker News: Some of the software showing up in this week&#x27;s crime reports is stuff you&#x27;d happily pay for. Remote support tools, for one. The people using them to break into networks have little reason to build their own. Even an upgrade meant to make digital wallets safer has ended up costing users millions. AI is making things…</description>
+      <category>news</category>
+    </item>
     <item>
       <title>Virginia declares state of emergency over escalating AI cyberattacks</title>
       <link>https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/</link>
@@ -236,14 +244,6 @@
       <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/</guid>
       <pubDate>Wed, 30 Dec 2026 22:47:28 +0000</pubDate>
       <description>BleepingComputer: The US government is warning that mathematical discoveries made by AI labs put some widely used encryption algorithms at risk, including elliptic curve cryptography that helps secure web traffic, software, and remote logins. [...]</description>
-      <category>news</category>
-    </item>
-    <item>
-      <title>Intelligence and security agencies specify four cryptologic algorithms that need attention now</title>
-      <link>https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades</link>
-      <guid isPermaLink="true">https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades</guid>
-      <pubDate>Wed, 30 Dec 2026 22:00:00 +0000</pubDate>
-      <description>The Record: The NSA and several other agencies took an extra step in trying to warn about specific vulnerable cryptologic algorithms, saying organizations should replace four for higher-security, post-quantum encryption.</description>
       <category>news</category>
     </item>
   </channel>
