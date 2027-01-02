@@ -5,7 +5,31 @@
     <link>https://medhattfathy.github.io/soc-morning-brief/</link>
     <description>Hourly curated SOC, CISA KEV, vendor PSIRT, DFIR &amp; Cloud threat intelligence from 37 official feeds.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 02 Jan 2027 12:13:45 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 13:14:00 +0000</lastBuildDate>
+    <item>
+      <title>Alby Confirms Bitcoin Theft From Cloud Wallets, Tells Linked Self-Hosted Hubs to Shut Down</title>
+      <link>https://thehackernews.com/2027/01/alby-confirms-bitcoin-theft-from-cloud.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2027/01/alby-confirms-bitcoin-theft-from-cloud.html</guid>
+      <pubDate>Sat, 02 Jan 2027 12:30:52 +0000</pubDate>
+      <description>The Hacker News: Attackers have broken into the systems of Alby, the company behind the self-custodial Alby Hub bitcoin Lightning wallet, and &quot;funds have been drained&quot; from some customers of its Alby Cloud hosting service, it said today. As a precaution, it also urged anyone who runs Alby Hub on their own hardware and has a linked…</description>
+      <category>news</category>
+    </item>
+    <item>
+      <title>Hackers Harvest 23,900+ WhatsApp Business Tokens to Text Customers as Real Businesses</title>
+      <link>https://thehackernews.com/2027/01/hackers-harvest-23900-whatsapp-business.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2027/01/hackers-harvest-23900-whatsapp-business.html</guid>
+      <pubDate>Sat, 02 Jan 2027 12:25:16 +0000</pubDate>
+      <description>The Hacker News: Attackers could send WhatsApp messages from the real numbers of banks, stores, and government agencies, using credentials collected in an ongoing campaign against the providers that send messages for businesses, cybersecurity company CloudSEK said today. A message sent with a stolen credential lands in the customer&#x27;s…</description>
+      <category>news</category>
+    </item>
+    <item>
+      <title>Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software</title>
+      <link>https://thehackernews.com/2027/01/hackers-breach-almalinux-bug-tracker.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2027/01/hackers-breach-almalinux-bug-tracker.html</guid>
+      <pubDate>Sat, 02 Jan 2027 12:00:38 +0000</pubDate>
+      <description>The Hacker News: AlmaLinux has reset the passwords of every account that has ever signed in to its public bug tracker, after attackers compromised the site by exploiting a flaw in MantisBT, the software the tracker runs on, the community-run enterprise Linux distribution said yesterday. Those users must set a new password before they…</description>
+      <category>news</category>
+    </item>
     <item>
       <title>New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User Interaction</title>
       <link>https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html</link>
@@ -221,30 +245,6 @@
       <pubDate>Thu, 31 Dec 2026 10:30:44 +0000</pubDate>
       <description>SecurityWeek: CVE-2026-149566 is a high-severity authenticated command injection in sendmail workflow that leads to arbitrary command execution. The post Third VMware vCenter Flaw Flagged as Exploited in Two Months appeared first on SecurityWeek .</description>
       <category>news</category><category>CVE-2026-149566</category>
-    </item>
-    <item>
-      <title>Zoho Customer Data Exfiltrated in Social Engineering Attack</title>
-      <link>https://www.securityweek.com/zoho-customer-data-exfiltrated-in-social-engineering-attack/</link>
-      <guid isPermaLink="true">https://www.securityweek.com/zoho-customer-data-exfiltrated-in-social-engineering-attack/</guid>
-      <pubDate>Thu, 31 Dec 2026 10:11:07 +0000</pubDate>
-      <description>SecurityWeek: Hackers compromised two employee accounts and used them to copy customer information from Zoho’s systems. The post Zoho Customer Data Exfiltrated in Social Engineering Attack appeared first on SecurityWeek .</description>
-      <category>news</category>
-    </item>
-    <item>
-      <title>Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft</title>
-      <link>https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html</link>
-      <guid isPermaLink="true">https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html</guid>
-      <pubDate>Thu, 31 Dec 2026 08:51:31 +0000</pubDate>
-      <description>The Hacker News: Artificial intelligence (AI) company Anthropic was unsuccessfully targeted by a cyber attack similar to a recent incident disclosed by Google this week. The AI behemoth detected and successfully blocked attempts to breach its systems, Reuters reported, citing a person familiar with the matter. There is no evidence…</description>
-      <category>news</category>
-    </item>
-    <item>
-      <title>CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut</title>
-      <link>https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html</link>
-      <guid isPermaLink="true">https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html</guid>
-      <pubDate>Thu, 31 Dec 2026 08:48:35 +0000</pubDate>
-      <description>The Hacker News: The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added eight security flaws impacting Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG and MF to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The Trellix HX Console flaws added to the…</description>
-      <category>news</category>
     </item>
   </channel>
 </rss>
