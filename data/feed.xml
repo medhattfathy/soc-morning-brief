@@ -5,7 +5,15 @@
     <link>https://medhattfathy.github.io/soc-morning-brief/</link>
     <description>Hourly curated SOC, CISA KEV, vendor PSIRT, DFIR &amp; Cloud threat intelligence from 37 official feeds.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 02 Jan 2027 02:13:43 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 03:13:42 +0000</lastBuildDate>
+    <item>
+      <title>New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User Interaction</title>
+      <link>https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html</guid>
+      <pubDate>Sat, 02 Jan 2027 01:52:58 +0000</pubDate>
+      <description>The Hacker News: The first known exploit chain targeting iOS 27 has emerged and threat actors are actively using it to infect targets via Apple&#x27;s Safari web browser, according to new findings from iVerify and Report URI. The exploit code has been codenamed d0wnp0ur, a reference to an exploit chain called sl0pra1n on which it&#x27;s based.…</description>
+      <category>news</category>
+    </item>
     <item>
       <title>New iOS exploit kit &quot;d0wnp0ur&quot; targets iPhones to steal session cookies</title>
       <link>https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/</link>
@@ -236,14 +244,6 @@
       <guid isPermaLink="true">https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html</guid>
       <pubDate>Thu, 31 Dec 2026 08:48:35 +0000</pubDate>
       <description>The Hacker News: The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added eight security flaws impacting Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG and MF to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The Trellix HX Console flaws added to the…</description>
-      <category>news</category>
-    </item>
-    <item>
-      <title>Google Rolls Out Post-Quantum TLS Protection for Supported Android 12 and Newer Devices</title>
-      <link>https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html</link>
-      <guid isPermaLink="true">https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html</guid>
-      <pubDate>Thu, 31 Dec 2026 08:34:19 +0000</pubDate>
-      <description>The Hacker News: Google has announced that it&#x27;s upgrading Android&#x27;s network stack to be quantum-resistant to combat the threat posed by the advent of a future quantum computer. To that end, the tech giant said it&#x27;s rolling out hybrid post-quantum key exchange X25519MLKEM768, which pairs classical X25519 with NIST&#x27;s ML-KEM-768, as the…</description>
       <category>news</category>
     </item>
   </channel>
