@@ -1,9 +1,9 @@
 {
-  "generated_at": "2027-01-02T16:13:46.852552Z",
+  "generated_at": "2027-01-02T17:13:30.770129Z",
   "author": "Medhat Fathy (medhattfathy)",
   "stats": {
     "total": 227,
-    "last_24h": 6,
+    "last_24h": 7,
     "critical": 23,
     "cves": 56,
     "sources_ok": 37,
@@ -16,10 +16,10 @@
     "e11e4fb4ad5386",
     "9726b9194efcbf",
     "888326b900ea60",
+    "37b7c4e7b24560",
     "034026afaa3203",
     "8a7c0776a5c400",
-    "6f107b622ae4a9",
-    "ddc0c2c9a1a373"
+    "6f107b622ae4a9"
   ],
   "sources": [
     {
@@ -374,6 +374,21 @@
       "signals": [],
       "score": 59,
       "severity": "high"
+    },
+    {
+      "id": "37b7c4e7b24560",
+      "title": "Foxit Breach May Have Exposed Identity Provider Credentials for Up to 5,000 Organizations",
+      "summary": "Foxit is recommending that users change their Foxit Account password immediately, as an ongoing investigation has identified unauthorized activity involving a number of its products, including Foxit eSign, Foxit Account, and certain internal systems, in addition to Foxit Admin Console. The scope of the breach is…",
+      "url": "https://thehackernews.com/2027/01/foxit-breach-may-have-exposed-identity.html",
+      "source": "The Hacker News",
+      "source_id": "thn",
+      "cat": "news",
+      "published": "2027-01-02T15:34:53Z",
+      "cves": [],
+      "tags": [],
+      "signals": [],
+      "score": 29,
+      "severity": "normal"
     },
     {
       "id": "034026afaa3203",
@@ -3940,20 +3955,6 @@
       "cves": [],
       "tags": [],
       "score": 10,
-      "severity": "normal"
-    },
-    {
-      "id": "e298ed032d4d57",
-      "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
-      "summary": "Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT systems offline. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
-      "source": "BleepingComputer",
-      "source_id": "bleeping",
-      "cat": "news",
-      "published": "2026-12-26T16:49:38Z",
-      "cves": [],
-      "tags": [],
-      "score": 14,
       "severity": "normal"
     }
   ]

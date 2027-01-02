@@ -5,13 +5,21 @@
     <link>https://medhattfathy.github.io/soc-morning-brief/</link>
     <description>Hourly curated SOC, CISA KEV, vendor PSIRT, DFIR &amp; Cloud threat intelligence from 37 official feeds.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 02 Jan 2027 16:14:01 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 17:13:41 +0000</lastBuildDate>
     <item>
       <title>Roblox warns of malicious games that can hack players&#x27; Windows PCs</title>
       <link>https://www.bleepingcomputer.com/news/security/roblox-warns-of-malicious-games-that-can-hack-players-windows-pcs/</link>
       <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/roblox-warns-of-malicious-games-that-can-hack-players-windows-pcs/</guid>
       <pubDate>Sat, 02 Jan 2027 16:04:44 +0000</pubDate>
       <description>BleepingComputer: Roblox is warning players that attackers exploited remote code execution (RCE) vulnerabilities in malicious games to execute code on Windows computers, potentially stealing login credentials and installing malware. [...]</description>
+      <category>news</category>
+    </item>
+    <item>
+      <title>Foxit Breach May Have Exposed Identity Provider Credentials for Up to 5,000 Organizations</title>
+      <link>https://thehackernews.com/2027/01/foxit-breach-may-have-exposed-identity.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2027/01/foxit-breach-may-have-exposed-identity.html</guid>
+      <pubDate>Sat, 02 Jan 2027 15:34:53 +0000</pubDate>
+      <description>The Hacker News: Foxit is recommending that users change their Foxit Account password immediately, as an ongoing investigation has identified unauthorized activity involving a number of its products, including Foxit eSign, Foxit Account, and certain internal systems, in addition to Foxit Admin Console. The scope of the breach is…</description>
       <category>news</category>
     </item>
     <item>
@@ -237,14 +245,6 @@
       <pubDate>Thu, 31 Dec 2026 12:00:00 +0000</pubDate>
       <description>CISA Advisories: CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-160777 Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability This type of vulnerability is a frequent attack vector for…</description>
       <category>cve</category><category>CVE-2026-160777</category>
-    </item>
-    <item>
-      <title>GitHub Rushes to Fix Flaw That Could Compromise CI/CD Workflows, Temporarily Disrupting Actions</title>
-      <link>https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html</link>
-      <guid isPermaLink="true">https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html</guid>
-      <pubDate>Thu, 31 Dec 2026 11:54:01 +0000</pubDate>
-      <description>The Hacker News: GitHub on Wednesday disclosed that it took immediate action to address a potential security issue that could have allowed a threat actor to compromise some Actions workflows. &quot;Last night we became aware of a potential security issue that could allow a threat actor to compromise certain Actions workflows,&quot; Vladimir…</description>
-      <category>news</category>
     </item>
   </channel>
 </rss>
