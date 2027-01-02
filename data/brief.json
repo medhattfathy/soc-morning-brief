@@ -1,21 +1,21 @@
 {
-  "generated_at": "2027-01-02T15:36:00.528293Z",
+  "generated_at": "2027-01-02T16:13:46.852552Z",
   "author": "Medhat Fathy (medhattfathy)",
   "stats": {
-    "total": 226,
-    "last_24h": 5,
+    "total": 227,
+    "last_24h": 6,
     "critical": 23,
     "cves": 56,
-    "sources_ok": 36,
+    "sources_ok": 37,
     "sources_total": 37
   },
   "top_ids": [
+    "533a41aa62febd",
     "8b38d9f6c31041",
     "aff5ac26cafc94",
     "e11e4fb4ad5386",
     "9726b9194efcbf",
     "888326b900ea60",
-    "e5e990ce78728e",
     "034026afaa3203",
     "8a7c0776a5c400",
     "6f107b622ae4a9",
@@ -342,9 +342,9 @@
       "name": "Securelist (Kaspersky)",
       "cat": "research",
       "url": "https://securelist.com/feed/",
-      "ok": false,
-      "count": 0,
-      "error": "<urlopen error timed out>"
+      "ok": true,
+      "count": 1,
+      "error": ""
     },
     {
       "id": "arcticwolf",
@@ -357,6 +357,24 @@
     }
   ],
   "items": [
+    {
+      "id": "533a41aa62febd",
+      "title": "Roblox warns of malicious games that can hack players' Windows PCs",
+      "summary": "Roblox is warning players that attackers exploited remote code execution (RCE) vulnerabilities in malicious games to execute code on Windows computers, potentially stealing login credentials and installing malware. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/roblox-warns-of-malicious-games-that-can-hack-players-windows-pcs/",
+      "source": "BleepingComputer",
+      "source_id": "bleeping",
+      "cat": "news",
+      "published": "2027-01-02T16:04:44Z",
+      "cves": [],
+      "tags": [
+        "microsoft",
+        "waf-web"
+      ],
+      "signals": [],
+      "score": 59,
+      "severity": "high"
+    },
     {
       "id": "034026afaa3203",
       "title": "The biggest cybersecurity and cyberattack stories of 2026",
