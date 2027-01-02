@@ -1,8 +1,8 @@
 {
-  "generated_at": "2027-01-02T08:13:28.634488Z",
+  "generated_at": "2027-01-02T09:13:51.170200Z",
   "author": "Medhat Fathy (medhattfathy)",
   "stats": {
-    "total": 224,
+    "total": 223,
     "last_24h": 6,
     "critical": 23,
     "cves": 56,
@@ -12,14 +12,14 @@
   "top_ids": [
     "051f01863b5e89",
     "8b38d9f6c31041",
-    "1ac00fd2340866",
     "11e16e305aa3d0",
     "e11e4fb4ad5386",
     "9726b9194efcbf",
     "ba80044b766b7e",
     "96396d344e9c60",
     "c0c0a380eeed3b",
-    "b0f0f1532c1e61"
+    "888326b900ea60",
+    "e5e990ce78728e"
   ],
   "sources": [
     {
@@ -3892,20 +3892,6 @@
         "microsoft"
       ],
       "score": 24,
-      "severity": "normal"
-    },
-    {
-      "id": "b9394972bca77a",
-      "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
-      "summary": "Italian payments group Nexi has disclosed that it detected unauthorized access to its systems, allowing the attackers to harvest sensitive payment transaction data from a \"limited number\" of customers. The incident, which it detected on December 10, 2026, allowed unknown attackers to steal certain payment transaction…",
-      "url": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
-      "source": "The Hacker News",
-      "source_id": "thn",
-      "cat": "news",
-      "published": "2026-12-26T08:47:44Z",
-      "cves": [],
-      "tags": [],
-      "score": 14,
       "severity": "normal"
     }
   ]
