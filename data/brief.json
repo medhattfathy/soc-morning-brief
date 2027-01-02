@@ -1,9 +1,9 @@
 {
-  "generated_at": "2027-01-02T06:13:29.924860Z",
+  "generated_at": "2027-01-02T07:13:48.468675Z",
   "author": "Medhat Fathy (medhattfathy)",
   "stats": {
-    "total": 225,
-    "last_24h": 8,
+    "total": 224,
+    "last_24h": 6,
     "critical": 23,
     "cves": 56,
     "sources_ok": 37,
@@ -3906,20 +3906,6 @@
       "cves": [],
       "tags": [],
       "score": 14,
-      "severity": "normal"
-    },
-    {
-      "id": "90da9cebf1c7fb",
-      "title": "WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data",
-      "summary": "Australian fashion retailer Supré has disclosed that more than 32,000 customers may have had their credit card information stolen by threat actors as part of a skimming attack that recently came to light. According to ABC News, the skimmer was present on the retailer's checkout page from November 10 until December…",
-      "url": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
-      "source": "The Hacker News",
-      "source_id": "thn",
-      "cat": "news",
-      "published": "2026-12-26T06:46:11Z",
-      "cves": [],
-      "tags": [],
-      "score": 10,
       "severity": "normal"
     }
   ]
