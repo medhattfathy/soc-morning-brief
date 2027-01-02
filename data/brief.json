@@ -1,12 +1,12 @@
 {
-  "generated_at": "2027-01-02T04:13:30.625766Z",
+  "generated_at": "2027-01-02T05:13:50.889441Z",
   "author": "Medhat Fathy (medhattfathy)",
   "stats": {
     "total": 225,
     "last_24h": 9,
     "critical": 23,
     "cves": 56,
-    "sources_ok": 37,
+    "sources_ok": 36,
     "sources_total": 37
   },
   "top_ids": [
@@ -342,9 +342,9 @@
       "name": "Securelist (Kaspersky)",
       "cat": "research",
       "url": "https://securelist.com/feed/",
-      "ok": true,
-      "count": 1,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "<urlopen error timed out>"
     },
     {
       "id": "arcticwolf",
