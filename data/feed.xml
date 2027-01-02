@@ -5,7 +5,15 @@
     <link>https://medhattfathy.github.io/soc-morning-brief/</link>
     <description>Hourly curated SOC, CISA KEV, vendor PSIRT, DFIR &amp; Cloud threat intelligence from 37 official feeds.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 02 Jan 2027 15:13:44 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 15:36:30 +0000</lastBuildDate>
+    <item>
+      <title>The biggest cybersecurity and cyberattack stories of 2026</title>
+      <link>https://www.bleepingcomputer.com/news/security/the-biggest-cybersecurity-and-cyberattack-stories-of-2026/</link>
+      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/the-biggest-cybersecurity-and-cyberattack-stories-of-2026/</guid>
+      <pubDate>Sat, 02 Jan 2027 15:11:21 +0000</pubDate>
+      <description>BleepingComputer: 2026 marked a transformation in cybersecurity, with the emergence of autonomous AI-powered cyberattacks, widespread software supply-chain attacks, data breaches, and an unprecedented increase in discovered security vulnerabilities. This article covers 15 of what BleepingComputer believes are the most impactful…</description>
+      <category>news</category>
+    </item>
     <item>
       <title>Alby Confirms Bitcoin Theft From Cloud Wallets, Tells Linked Self-Hosted Hubs to Shut Down</title>
       <link>https://thehackernews.com/2027/01/alby-confirms-bitcoin-theft-from-cloud.html</link>
@@ -237,14 +245,6 @@
       <pubDate>Thu, 31 Dec 2026 10:47:21 +0000</pubDate>
       <description>SecurityWeek: Other noteworthy stories that might have slipped under the radar: Pentagon unveils new cyber strategy, ZeroTier hacked via suspected zero-day, Google adds cryptanalysis safeguards. The post In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor appeared first on SecurityWeek .</description>
       <category>news</category>
-    </item>
-    <item>
-      <title>Third VMware vCenter Flaw Flagged as Exploited in Two Months</title>
-      <link>https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/</link>
-      <guid isPermaLink="true">https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/</guid>
-      <pubDate>Thu, 31 Dec 2026 10:30:44 +0000</pubDate>
-      <description>SecurityWeek: CVE-2026-149566 is a high-severity authenticated command injection in sendmail workflow that leads to arbitrary command execution. The post Third VMware vCenter Flaw Flagged as Exploited in Two Months appeared first on SecurityWeek .</description>
-      <category>news</category><category>CVE-2026-149566</category>
     </item>
   </channel>
 </rss>
